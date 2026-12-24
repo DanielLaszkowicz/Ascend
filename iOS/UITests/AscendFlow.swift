@@ -576,8 +576,13 @@ extension AscendFlow {
         home()
         print("MEASURE_GESTURES")
         for _ in 0..<10 {
-            app.buttons["node-career"].pinch(withScale:1.55,velocity:1.8)
-            app.buttons["node-career"].pinch(withScale:0.55,velocity:-1.6)
+            for scale:CGFloat in [1.55,0.55] {
+                let career=app.buttons["node-career"]
+                XCTAssertTrue(career.isHittable)
+                XCTAssertTrue(career.frame.midX.isFinite && career.frame.midY.isFinite)
+                career.pinch(withScale:scale,velocity:scale>1 ? 1.8 : -1.6)
+                usleep(220000)
+            }
         }
         home()
         for key in ["look","style","career","fitness","social"] {

@@ -28,6 +28,7 @@ final class SkillMap: UIView {
   private var symbols = [String: UIImage]()
   private var texts = [String: NSAttributedString]()
   private var glyphs = [MapGlyph]()
+  private var voiceNodes = [String: VoiceNode]()
   private var warming: Task<Void, Never>?
   private var display: CADisplayLink?
   private var begin = SkillCamera(), target = SkillCamera()
@@ -373,7 +374,7 @@ final class SkillMap: UIView {
         model.layers.links || n.domain == c.domain
       {
         nearby = true
-        point = q
+        point = layout.annotation(q, around: key, in: viewport)
         alpha = c.visibility(linked: true)
       } else {
         alpha *= c.visibility(linked: layout.context[key]?[id] != nil)
@@ -386,13 +387,13 @@ final class SkillMap: UIView {
     let focus: CGFloat = selected ? c.s : 0
     let size: CGFloat
     if nearby {
-      size = 72
+      size = min(72, max(50, (viewport.height - 240) / 3))
     } else if root {
       size = min(80, 358 * c.z) + 12 * d
     } else if branch {
       size = 7 + 61 * d
     } else {
-      size = 4 + 32 * d + 84 * focus
+      size = 4 + 32 * d + min(84, max(60, (viewport.height - 210) / 3)) * focus
     }
     let art: CGFloat =
       nearby || root ? 1 : branch ? smoothAtlas(0.30, 0.48, c.z) : smoothAtlas(0.14, 0.56, focus)
@@ -706,10 +707,13 @@ final class SkillMap: UIView {
     if let key = c.choice, let selected = items[key], selected.selected { paint(selected, ctx) }
     ctx.setAlpha(1)
     if display == nil && !touching {
-      accessibilityElements = glyphs.filter {
-        eligible($0)
-      }.map { v in
-        let el = VoiceNode(accessibilityContainer: self)
+      // Preserve the object's identity across consecutive gestures. VoiceOver
+      // and XCTest can retain the previous element while the viewport settles.
+      var current = [String: VoiceNode]()
+      let elements = glyphs.filter { eligible($0) }.map { v in
+        let id = v.n.id
+        let el = voiceNodes[id] ?? VoiceNode(accessibilityContainer: self)
+        current[id] = el
         el.accessibilityLabel = v.n.title
         el.accessibilityIdentifier = "node-" + v.n.id
         #if DEBUG
@@ -721,9 +725,14 @@ final class SkillMap: UIView {
         #endif
         el.accessibilityTraits = c.presented.id == v.n.id ? [.selected, .button] : .button
         el.accessibilityFrameInContainerSpace = v.hit.intersection(bounds)
-        el.activate = { [weak self] in self?.activate(v.n.id) }
+        el.activate = { [weak self] in
+          guard let self, self.voiceNodes[id] != nil else { return }
+          self.activate(id)
+        }
         return el
       }
+      voiceNodes = current
+      accessibilityElements = elements
     }
     #if DEBUG
       visible = glyphs.filter { bounds.intersects($0.image) }.count

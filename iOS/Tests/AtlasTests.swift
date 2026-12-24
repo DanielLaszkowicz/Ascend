@@ -66,6 +66,16 @@ import Foundation
             n.leaf && n.links.contains { Set([g[$0].domain, n.domain]) == Set([a, b]) }
           })
     }
+    let small = CGSize(width: 375, height: 410)
+    for id in SkillGraph.domains {
+      let area = layout.fitted(SkillCamera(choice: id), small)
+      precondition(area.d > 0.95 && area.screen(layout.points[id]!, small).y >= 50)
+      let bottom = layout.regions[id]!.maxY
+      var shifted = area
+      shifted.center.y = bottom + 100
+      shifted.center = layout.limited(shifted, small)
+      precondition(shifted.screen(CGPoint(x: 0, y: bottom), small).y <= small.height - 22)
+    }
     for node in g.nodes where node.kind == .branch {
       let camera = layout.fitted(SkillCamera(choice: node.id), size)
       precondition(camera.center.distance(layout.limited(camera, size)) < 0.001)

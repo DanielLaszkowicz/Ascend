@@ -203,7 +203,11 @@ struct SkillLayout {
   func region(_ key: String, _ size: CGSize) -> (center: CGPoint, zoom: CGFloat) {
     guard let r = regions[key] else { return overview(size) }
     let f = Self.fit(r, in: size, padding: CGSize(width: 32, height: 69), cap: 0.63)
-    return (f.center, max(0.41, f.zoom))
+    // Below 0.53 the icons become too small for reliable selection.
+    // On a short canvas preserve the top edge and allow vertical panning.
+    let z = max(0.53, f.zoom)
+    let top = r.minY + (size.height / 2 - 51) / z
+    return (CGPoint(x: f.center.x, y: min(f.center.y, top)), z)
   }
   func fitted(_ input: SkillCamera, _ size: CGSize) -> SkillCamera {
     var c = input
@@ -224,9 +228,15 @@ struct SkillLayout {
       }
     case .topic(let id):
       c.center = points[id] ?? .zero
-      c.z = max(0.88, min(1.04, (size.height - 134) / 374, (size.width - 178) / 214))
+      c.z = max(0.93, min(1.04, (size.height - 134) / 374, (size.width - 178) / 214))
     }
     return c
+  }
+  func annotation(_ point: CGPoint, around id: String, in size: CGSize) -> CGPoint {
+    guard let hub = points[id] else { return point }
+    // Only the callout offset depends on available height, never the node's position.
+    let range = min(187, max(135, (size.height - 120) / 1.86))
+    return hub.moved(point.x - hub.x, (point.y - hub.y) * range / 187)
   }
   func limited(_ c: SkillCamera, _ size: CGSize, rubber: Bool = false) -> CGPoint {
     let home = overview(size)
