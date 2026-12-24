@@ -97,12 +97,12 @@ struct SkillGraph {
     price|Obiekcje cenowe|atlas-price|tag|Gdy słyszysz „za drogo”, zapytaj, z czym klient porównuje cenę. Odróżnij limit budżetu od wątpliwości co do wartości oferty.|sales7 sales5 sales6|38|sales negotiate listen social value needs
     close|Domykanie|kariera-negocjacje|checkmark.circle|Sprawdź gotowość do decyzji i ustal kolejny krok bez presji.|sales8 sales10|54|agreement trust
     cross|Cross-selling|kariera-dialog|square.stack|Zanim zaproponujesz produkt uzupełniający, potwierdź drugą potrzebę.|sales9||needs upsell
-    upsell|Upselling|atlas-price|arrow.up.right|Pokaż, kiedy dopłata do wyższego wariantu daje klientowi korzyść.|sales9||value price
+    upsell|Upselling|kariera-megafon|arrow.up.right|Pokaż, kiedy dopłata do wyższego wariantu daje klientowi korzyść.|sales9||value price
     >negotiate|Negocjacje|atlas-scales|scalemass|Ustal granice, alternatywy i kryteria dobrego porozumienia.|||listen agreement
     prepare|Przygotowanie|kariera-notatnik|pencil|Spisz cel rozmowy, minimum oraz warunki odejścia od stołu.||59 64 65|batna agreement
     batna|BATNA|kariera-strategia|arrow.triangle.branch|Określ najlepszą realną alternatywę, jeśli nie dojdzie do umowy.|||prepare concessions
     anchor|Kotwiczenie|atlas-price|number|Porównaj pierwszą podaną kwotę z niezależnym punktem odniesienia.||63|price batna
-    concessions|Ustępstwa|atlas-scales|arrow.left.arrow.right|Przed zmianą warunków uzgodnij, co otrzymasz w zamian.|||agreement batna
+    concessions|Ustępstwa|kariera-dialog|arrow.left.arrow.right|Przed zmianą warunków uzgodnij, co otrzymasz w zamian.|||agreement batna
     argue|Argumentacja|kariera-ksiazki|text.quote|Połącz tezę z dowodem i przykładem z życia klienta.|sales5 sales6|57|value story
     agreement|Porozumienie|kariera-negocjacje|checkmark|Podsumuj uzgodnione warunki i potwierdź terminy z drugą stroną.|sales8 talk4||trust close
     >communication|Komunikacja|kariera-sluchawki|headphones|Pracuj nad głosem, precyzją wypowiedzi i prezentacją zawodową.|||listen social
@@ -115,7 +115,7 @@ struct SkillGraph {
     #look|Wygląd|wyglad-aparat|camera|Sprawdź, jak codzienna rutyna wpływa na wygląd w ruchu i na zdjęciach.
     >hair|Włosy|wyglad-wlosy|comb|Dopasuj cięcie i sposób suszenia do naturalnego kierunku włosów.
     texture|Struktura włosów|wyglad-grzebien|water.waves|Po wyschnięciu porównaj skręt nad czołem i na karku.|hair1||direction cut
-    +direction|Kierunek wzrostu|wyglad-wlosy|arrow.up.forward|Zlokalizuj wir i sprawdź, gdzie naturalnie powstaje przedziałek.|hair1|7|dry cut
+    +direction|Kierunek wzrostu|wyglad-lusterko|arrow.up.forward|Zlokalizuj wir i sprawdź, gdzie naturalnie powstaje przedziałek.|hair1|7|dry cut
     cut|Dobór fryzury|wyglad-nozyczki|scissors|Porównaj długość boków i objętość góry z dwóch perspektyw.|hair2||barber portrait
     dry|Modelowanie|wyglad-suszarka|wind|Wypróbuj dwa kierunki suszenia i porównaj uniesienie u nasady.|hair4|13|cosmetics direction
     cosmetics|Stylizacja|wyglad-pomada|drop|Porównaj mat i połysk przy tej samej ilości produktu.|hair5||dry
@@ -126,19 +126,19 @@ struct SkillGraph {
     smile|Uśmiech|wyglad-zgryz|face.smiling|Zapisz pytania o komfort zgryzu do omówienia ze stomatologiem.||18 36 58|consult voice
     consult|Konsultacja|wyglad-konsultacja|list.clipboard|Przygotuj pytania o wskazania, ryzyko, alternatywy i opiekę po zabiegu.||34 35 55 56 61 66|smile
     >photo|Fotogeniczność|wyglad-obiektyw|camera|Odtwórz warunki zdjęcia i zmieniaj jeden parametr naraz.
-    perspective|Perspektywa|wyglad-obiektyw|viewfinder|Porównaj dwa dystanse od obiektywu po wyrównaniu wielkości twarzy.||19|light portrait
+    perspective|Perspektywa|wyglad-okulary|viewfinder|Porównaj dwa dystanse od obiektywu po wyrównaniu wielkości twarzy.||19|light portrait
     light|Oświetlenie|kariera-lampa|lightbulb|Przesuń się względem okna i sprawdź położenie cieni.||19|perspective
     *portrait|Kadrowanie|wyglad-aparat|camera|Powtórz portret i porównaj kadr z ujęciem wyjściowym.||1 22 37|posture brand profile
     posture|Postawa|wyglad-portret|figure.stand|Nagraj kilka kroków i obejrzyj ustawienie ramion.||11|mobility portrait
     #style|Styl|styl-sweter|tshirt|Zbuduj garderobę z rzeczy, które pasują do codziennych sytuacji.
     >basics|Fundamenty|styl-wieszak|hanger|Naucz się oceniać krój, kolor i materiał.
     fit|Dopasowanie|styl-koszula|ruler|Sprawdź położenie szwów przy opuszczonych i uniesionych rękach.|style1|10|shirt ratio
-    ratio|Proporcje|styl-pasek|rectangle.split.2x1|Porównaj dwie długości nogawki z tą samą parą butów.|style2||pants shoes
+    ratio|Proporcje|styl-jeansy|rectangle.split.2x1|Porównaj dwie długości nogawki z tą samą parą butów.|style2||pants shoes
     colors|Kolorystyka|styl-szalik|paintpalette|Zestaw dwa odcienie przy twarzy w dziennym świetle.|style3|33|fabric cut
     fabric|Materiały i faktury|styl-sweter|square.grid.3x3|Porównaj splot i połysk dzianiny z gładką koszulą.|style3||colors knit
     >closet|Garderoba|styl-kurtka|tshirt|Oceń każdą część zestawu również w ruchu.
     shirt|Koszule|styl-koszula|tshirt|Sprawdź kołnierzyk i mankiet pod marynarką.|style1||fit work
-    pants|Spodnie|styl-jeansy|ruler|Obejrzyj załamanie nogawki z przodu i z boku.|style2||ratio
+    pants|Spodnie|styl-pasek|ruler|Obejrzyj załamanie nogawki z przodu i z boku.|style2||ratio
     knit|Swetry|styl-sweter|square.stack|Załóż płaszcz na sweter i sprawdź zakres ruchu barków.|style5||fabric casual
     shoes|Obuwie|styl-mokasyn|shoe|Dobierz kształt buta do szerokości nogawki.||49|pants casual
     accessories|Dodatki|styl-zegarek|watch.analog|Zbuduj zestaw wokół jednego detalu z własnej szafy.||68|elegance scent
@@ -150,37 +150,37 @@ struct SkillGraph {
     *capsule|Szafa kapsułowa|styl-wieszak|hanger|Zaplanuj tydzień zestawów i policz koszt jednego założenia.|style4|2 51|work casual
     #fitness|Forma|forma-hantel|dumbbell|Połącz plan wysiłku z posiłkami i czasem na odpoczynek.
     >training|Trening|forma-kettlebell|dumbbell|Dobierz technikę i obciążenie do obecnych możliwości.
-    strength|Trening siłowy|forma-hantel|dumbbell|Zapisz podstawowe wzorce ruchu w pierwszym tygodniu.|lift1||technique plan
+    strength|Trening siłowy|forma-talerz|dumbbell|Zapisz podstawowe wzorce ruchu w pierwszym tygodniu.|lift1||technique plan
     technique|Technika ćwiczeń|forma-mata|figure.strengthtraining.traditional|Powtórz ruch w kontrolowanym tempie i porównaj powtórzenia.|lift2||mobility load
-    plan|Plan treningu|forma-torba|calendar|Wybierz stałe dni i wariant na krótszą sesję.|lift1 lift5|16|rest strength
-    *load|Progresja obciążenia|forma-talerz|chart.line.uptrend.xyaxis|Porównaj zapas powtórzeń przed decyzją o dołożeniu ciężaru.|lift3 lift4||fatigue technique
+    plan|Plan treningu|kariera-notatnik|calendar|Wybierz stałe dni i wariant na krótszą sesję.|lift1 lift5|16|rest strength
+    *load|Progresja obciążenia|forma-hantel|chart.line.uptrend.xyaxis|Porównaj zapas powtórzeń przed decyzją o dołożeniu ciężaru.|lift3 lift4||fatigue technique
     mobility|Mobilność|forma-skakanka|figure.flexibility|Sprawdź wygodny zakres ruchu przy rozgrzewce.|lift2||posture
     >nutrition|Odżywianie|forma-jablko|fork.knife|Zaplanuj jedzenie na dni pracy i treningu.
-    energy|Bilans energii|forma-ryz|bolt|Porównaj tygodniowy rytm posiłków z zapotrzebowaniem energetycznym.||39|mass meals
+    energy|Bilans energii|forma-bidon|bolt|Porównaj tygodniowy rytm posiłków z zapotrzebowaniem energetycznym.||39|mass meals
     protein|Białko|forma-ryz|fork.knife|Wskaż źródło białka w każdym z zaplanowanych posiłków.||27|meals mass
-    meals|Plan posiłków|forma-jablko|basket|Wybierz dwie przenośne opcje na przerwę w pracy.||5 27|protein energy
+    meals|Plan posiłków|kariera-notatnik|basket|Wybierz dwie przenośne opcje na przerwę w pracy.||5 27|protein energy
     mass|Budowanie masy|forma-hantel|scalemass|Obserwuj trend masy i wyniki treningowe w dłuższym okresie.|||energy load
-    >recovery|Regeneracja|forma-sen|moon|Powiąż odpoczynek z tygodniowym obciążeniem.
+    >recovery|Regeneracja|forma-sluchawki|moon|Powiąż odpoczynek z tygodniowym obciążeniem.
     sleep|Sen|forma-sen|bed.double|Prześledź porę wstawania i komfort snu przez kilka dni.||4 17|rest fatigue
-    rest|Odpoczynek|forma-rower|bicycle|Uwzględnij czas wolny między trudnymi sesjami.||16|plan sleep
+    rest|Odpoczynek|forma-mata|pause.circle|Uwzględnij czas wolny między trudnymi sesjami.||16|plan sleep
     fatigue|Ocena zmęczenia|kariera-stoper|gauge.medium|Porównaj odczuwany wysiłek przy podobnym obciążeniu.|lift5|39|load sleep
     #social|Relacje|relacje-kawa|person.2|Ćwicz uważną rozmowę i jasne wyrażanie granic.
     >conversation|Rozmowa|relacje-rozmowa|bubble.left|Daj rozmówcy miejsce na odpowiedź i sprawdź, co usłyszałeś.
     listen|Słuchanie|kariera-sluchawki|ear|Aktywne słuchanie zaczyna się od pauzy. Sprawdź własnymi słowami sens wypowiedzi rozmówcy.|sales3 talk2||paraphrase questions negotiate sales communication trust
     +paraphrase|Parafrazowanie|kariera-dialog|quote.bubble|Oddaj sens wypowiedzi i poproś o korektę.|talk2 sales3||listen needs
-    questions|Zadawanie pytań|relacje-mikrofon|questionmark.bubble|Zamień serię zamkniętych pytań na jedno otwarte.|talk2 sales4||listen spin
+    questions|Zadawanie pytań|relacje-wiadomosc|questionmark.bubble|Zamień serię zamkniętych pytań na jedno otwarte.|talk2 sales4||listen spin
     smalltalk|Small talk|relacje-kawa|cup.and.saucer|Nawiąż do wspólnej sytuacji i pozwól rozmowie się rozwinąć.|talk1|30 45|opening invite
-    opinion|Wyrażanie opinii|relacje-rozmowa|text.bubble|Oddziel obserwację od własnej oceny sytuacji.|talk5||assertive empathy
+    opinion|Wyrażanie opinii|relacje-mikrofon|text.bubble|Oddziel obserwację od własnej oceny sytuacji.|talk5||assertive empathy
     >emotion|Emocje|relacje-profil|heart|Zwróć uwagę na reakcję przed udzieleniem odpowiedzi.
-    recognize|Rozpoznawanie emocji|relacje-profil|face.smiling|Nazwij własne odczucie i sprawdź, co je wywołało.|||empathy regulate
+    recognize|Rozpoznawanie emocji|wyglad-oko|face.smiling|Nazwij własne odczucie i sprawdź, co je wywołało.|||empathy regulate
     empathy|Empatia|relacje-kawa|heart|Zapytaj, jak druga osoba zrozumiała sytuację.|talk2||listen conflict
     regulate|Samoregulacja|forma-sen|pause|Zaproponuj przerwę i ustal czas powrotu do trudnej rozmowy.|talk4||conflict recognize
     >bonds|Znajomości|relacje-wiadomosc|person.2|Buduj zaufanie przez konkretne ustalenia i ich dotrzymywanie.
     assertive|Asertywność|relacje-mikrofon|hand.raised|Przećwicz krótką odmowę bez wymówek.|talk3||boundaries opinion
-    trust|Budowanie zaufania|relacje-kawa|checkmark|Wróć do wspólnego ustalenia w umówionym terminie.||48|agreement listen
-    conflict|Rozmowa po konflikcie|relacje-rozmowa|bubble.left.and.bubble.right|Nazwij skutek wydarzenia i zaproponuj sposób naprawy.|talk4 talk5||regulate trust
+    trust|Budowanie zaufania|relacje-rozmowa|checkmark|Wróć do wspólnego ustalenia w umówionym terminie.||48|agreement listen
+    conflict|Rozmowa po konflikcie|kariera-dialog|bubble.left.and.bubble.right|Nazwij skutek wydarzenia i zaproponuj sposób naprawy.|talk4 talk5||regulate trust
     boundaries|Granice|relacje-profil|hand.raised|Powiedz, na co masz ochotę, i przyjmij odmowę drugiej osoby.|talk3|21 47|assertive invite
-    invite|Zaproszenie|relacje-wiadomosc|paperplane|Zaproponuj konkretny termin i daj przestrzeń na odpowiedź.|talk1|29 46|smalltalk boundaries
+    invite|Zaproszenie|relacje-kawa|paperplane|Zaproponuj konkretny termin i daj przestrzeń na odpowiedź.|talk1|29 46|smalltalk boundaries
     profile|Profil randkowy|relacje-kamera|camera|Wybierz zdjęcia i opis pokazujące rzeczywiste zainteresowania.||23 76|portrait invite
     """
 }
