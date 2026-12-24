@@ -8,6 +8,10 @@ Pierwsze uruchomienie przejmuje wpisy z poprzednim znacznikiem assigned. Bez zap
 
 CourseTile i CourseReader są wspólne dla Dzisiaj i Odkrywaj. Po przeczytaniu materiału odsyłają do praktyki, quizu lub podsumowania. Na dziś korzysta z istniejących artykułów i zapisanych zakładek. Nie ma połączenia z serwisem wiadomości.
 
+## Wersja 2.1.1
+
+Zapisany punkt przewijania jest niezależny od najdalszej przeczytanej pozycji. Stan lektury, praktyki, quizu i ukończenia kursu opisuje [checkpoint](ASCEND_2_1_1_CHECKPOINT.md). Używaj Record.readingProgress do prezentowania postępu oraz Record.lastReadingPosition do przywracania miejsca w tekście. Użycie samego location.progress w pasku postępu ponownie wprowadziłoby błąd z wersji 2.1.
+
 ## Do kolejnego audytu redakcyjnego
 
 - „Pierwszy tydzień” i „Bilans miesiąca” warto doprecyzować o kontekst treningu.

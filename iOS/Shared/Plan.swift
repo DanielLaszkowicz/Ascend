@@ -73,6 +73,20 @@ struct ProgressData: Codable {
         let pool=a.topics.filter{!completed($0) && ready($0,a)}
         let ordered=pool.filter{$0.week==w}+pool.filter{$0.week<w}
         var todo=ordered.isEmpty ? Array(pool.prefix(1)) : ordered
+        // Rotate unfinished steps when another unlocked topic is available.
+        // Already frozen agendas and the explicit target keep precedence.
+        if let yesterday=Calendar.current.date(byAdding:.day,value:-1,to:date),
+           let ids=agenda[Self.key(yesterday)],!ids.isEmpty {
+            let recent=Set(ids)
+            let repeated=Set(todo.filter{topic in topic.steps.contains{recent.contains($0.id) && done[$0.id]==nil}}.map(\.id))
+            let fresh=todo.filter{!repeated.contains($0.id)}
+            if fresh.isEmpty,let last=ids.first,let pos=todo.firstIndex(where:{topic in topic.steps.contains{$0.id==last}}) {
+                // A stalled week gets one rotating step instead of the same three obligations.
+                todo=[todo[(pos+1)%todo.count]]
+            } else {
+                todo=fresh+todo.filter{repeated.contains($0.id)}
+            }
+        }
         if let t=route(a).first { todo.removeAll{$0.id==t.id};todo.insert(t,at:0) }
         return todo.prefix(3).compactMap{t in t.steps.first{done[$0.id]==nil}}
     }

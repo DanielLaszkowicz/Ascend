@@ -49,6 +49,18 @@ struct DayItem:Identifiable,Codable,Equatable {
     var original:String?
     var until:String?
     var mission:String?
+    var courseStep:String?
+    var suggestion:Bool {id.hasPrefix("study-")}
+    var duration:String {minutes>0 ? "\(minutes) min":"Czas nieokreślony"}
+    var displayName:String {
+        guard mission != nil else{return title}
+        switch title {
+        case "Sprawdź, co leży źle":return "Sprawdź dopasowanie ubrań"
+        case "Nagraj 30 sekund swojej oferty":return "Przećwicz prezentację oferty"
+        case "Zrób zdjęcia twarzy z pięciu stron":return "Przygotuj zdjęcia referencyjne"
+        default:return title
+        }
+    }
     var done:Bool {completed != nil}
     var source:String {mission != nil ? "Ascend":exercise ? "Ćwiczenie":series != nil ? "Rutyna":course.isEmpty ? "Własne":"Kurs"}
     var art:String {
@@ -63,6 +75,7 @@ struct DayReview:Codable {
 }
 struct DayState:Codable {
     var mode=DayStyle.standard
+    var budget:Int?
     var focus:String?
     var manual=false
     var hidden=Set<String>()
@@ -177,7 +190,7 @@ struct DayBook:Codable {
             routines[t.id]=t
             entries.removeValue(forKey:t.id)
         } else {
-            if t.exercise || t.mission != nil {t.completed=nil}
+            if t.exercise || t.mission != nil || t.courseStep != nil {t.completed=nil}
             entries[t.id]=t
         }
         if t.priority && !t.skipped {pin(routines[t.id] == nil ? t.id:t.id+"@"+t.day,t.day)}
@@ -205,6 +218,13 @@ extension Journal {
             let r=records[t.course]
             t.completed=r?.practiced == true ? r?.practiceDate ?? LocalDay.date(t.day):nil
         }
+        if let step=t.courseStep,let r=records[t.course] {
+            if step=="read" {
+                t.minutes=max(1,Int(ceil(Double(t.minutes)*(1-r.readingProgress))))
+                t.completed=r.readingCompleted ? r.readDate ?? r.finished ?? r.opened:nil
+            } else if step=="quiz" {t.completed=r.quizStatus ? r.opened:nil}
+            else {t.completed=r.finished}
+        }
         if let m=t.mission {t.completed=progress.done[m].map(LocalDay.date)}
         return t
     }
@@ -225,6 +245,7 @@ extension Journal {
         ["face":"Wygląd","hard":"Wygląd","body":"Forma","style":"Styl","sales":"Kariera","social":"Relacje","dating":"Relacje"][area] ?? "Osobiste"
     }
     mutating func toggle(_ t:DayItem,now:Date){
+        if t.courseStep != nil {return}
         if t.exercise {
             records[t.course,default:Record()].practiced = !t.done
             records[t.course]?.practiceDate=t.done ? nil:now
@@ -238,6 +259,26 @@ extension Journal {
 extension Academy {
     func exercise(_ c:Course,_ task:Assignment,_ d:String)->DayItem {
         DayItem(id:"practice-"+c.id,title:task.title,day:d,category:catalog.path(c)?.category ?? "Osobiste",minutes:task.minutes,notes:task.instructions,course:c.id,exercise:true)
+    }
+    func scheduleCourse(_ c:Course,day:String,from:String) {
+        let record=journal.records[c.id]
+        guard record?.courseCompleted != true else{return}
+        var item=c.activity(catalog.path(c),day,journal)
+        if record?.readingCompleted==true && record?.practiced != true {
+            guard let lesson:Lesson=Catalog.load(c.id) else{return}
+            item=exercise(c,lesson.task,day)
+        }else{
+            let step=record?.readingCompleted != true ? "read":record?.quizStatus==true ? "finish":"quiz"
+            item.id="learn-"+step+"-"+c.id
+            item.courseStep=step
+            if step=="read"{item.minutes=c.minutes}
+        }
+        var j=journal
+        if day != from {j.book.dismiss("study-"+c.id,from)}
+        if let existing=j.book.entries[item.id],!existing.skipped {item=existing;item.day=day}
+        j.book.put(item)
+        j.book.pin(item.id,day)
+        journal=j
     }
     func migrateExercises(_ date:Date) {
         guard !journal.book.migrated,!warning else{return}
@@ -265,9 +306,26 @@ struct DaySnapshot {
     var allDone:Bool {!list.isEmpty && pending.isEmpty}
     var summary:String {
         let n=pending.count
-        if n==0 {return list.isEmpty ? "Dzień bez zadań":"Wszystko gotowe · \(list.count) z \(list.count)"}
+        if n==0 {return list.isEmpty ? "Zaplanuj swój dzień":"Plan dnia ukończony ✓"}
         let noun=n==1 ? "zadanie":(2...4).contains(n%10) && !(12...14).contains(n%100) ? "zadania":"zadań"
-        return "\(n) \(noun) · \(pending.map(\.minutes).reduce(0,+)) min"
+        let known=pending.filter{$0.minutes>0}
+        let minutes=known.reduce(0){$0+$1.minutes}
+        let time=known.isEmpty ? "czas nieokreślony":(known.count<n ? "min. ":"")+"\(minutes) min"
+        if !completed.isEmpty {
+            return "\(completed.count) z \(list.count) wykonane · "+(known.isEmpty ? time:"pozostało "+time)
+        }
+        return "\(n) \(noun) · "+time
+    }
+    var explanation:String {
+        guard let t=focus else{return ""}
+        if state.manual {return "Twój wybór na ten dzień."}
+        if t.suggestion {return t.started ? "Możesz wrócić do rozpoczętej nauki.":"Propozycja na podstawie celów i ostatnich aktywności."}
+        if t.priority {return "To zadanie ma podwyższony priorytet."}
+        if t.started {return "Zadanie jest już rozpoczęte."}
+        if t.part==part {return "Zadanie zaplanowane na tę porę dnia."}
+        if t.exercise {return "Ćwiczenie z kursu dodane do planu."}
+        if let limit=state.budget,t.minutes>0,t.minutes<=limit {return "Zadanie mieści się w wybranym czasie."}
+        return t.mission != nil ? "Kolejny dostępny krok Twojej ścieżki.":"Zadanie z Twojego planu na ten dzień."
     }
     func featured(_ t:DayItem)->Bool {
         t.priority || t.id==focus?.id || t.clock != nil || t.category=="Zdrowie" || t.started
@@ -279,38 +337,73 @@ struct DaySnapshot {
     }
 }
 extension Course {
+    var exercisePrompt:String {prompt ?? goal}
+    func remaining(_ r:Record?)->Int {
+        guard let r else{return minutes}
+        if !r.readingCompleted {return max(1,Int(ceil(Double(minutes)*(1-r.readingProgress))))}
+        if r.courseCompleted {return 0}
+        return !r.practiced ? practice:r.quizStatus ? 1:3
+    }
+    func durationLabel(_ r:Record?)->String {
+        guard let r,r.readingProgress>0 else{return "\(minutes) min  ·  \(count) rozdz."}
+        if r.courseCompleted {return "Powtórka"}
+        if !r.readingCompleted {return "Pozostało \(remaining(r)) min"}
+        return !r.practiced ? "Ćwiczenie \(practice) min":r.quizStatus ? "Podsumowanie":"Quiz · ok. 3 min"
+    }
     func activity(_ path:Track?,_ d:String,_ journal:Journal)->DayItem {
         let r=journal.records[id]
-        let rest=Int(ceil(Double(minutes)*(1-(r?.location.progress ?? 0))))
-        let time=(r?.read==true || rest==0) ? (r?.practiced==true ? 3:practice):rest
-        return DayItem(id:"study-"+id,title:title,day:d,category:path?.category ?? "Osobiste",minutes:time,notes:goal,course:id,started:r != nil,completed:r?.finished)
+        let note=r?.readingCompleted==true && r?.practiced != true ? exercisePrompt:goal
+        return DayItem(id:"study-"+id,title:title,day:d,category:path?.category ?? "Osobiste",minutes:remaining(r),notes:note,course:id,started:(r?.readingProgress ?? 0)>0,completed:r?.finished)
     }
     func resumeLabel(_ r:Record)->String {
-        if r.finished != nil {return "Ukończono"}
-        if !r.read && r.location.progress<0.999 {return "Kontynuuj czytanie"}
+        if r.courseCompleted {return "Ukończono"}
+        if !r.readingCompleted {return r.readingProgress>0 ? "Kontynuuj":"Rozpocznij"}
         if !r.practiced {return "Przejdź do ćwiczenia"}
-        return r.attempts.isEmpty ? "Sprawdź swoją wiedzę":"Podsumowanie"
+        return r.quizStatus ? "Podsumowanie":"Sprawdź swoją wiedzę"
     }
 }
 extension Journal {
-    func chooseFocus(_ rows:[DayItem],_ d:String,_ catalog:Catalog)->String? {
+    func chooseFocus(_ rows:[DayItem],_ d:String,_ catalog:Catalog,part:DayPart = .day)->String? {
         let state=book.days[d] ?? DayState()
         let current=state.focus
-        if let current, !state.hidden.contains(current),
-           rows.contains(where:{$0.id==current && (state.manual || $0.done || $0.started)}) ||
-            (current.hasPrefix("study-") && catalog.courses.contains(where:{"study-"+$0.id==current && (state.manual || complete($0))})) {return current}
-        let choices=rows.filter{!$0.done && !state.hidden.contains($0.id)}
-        if let t=choices.first(where:{$0.priority}) ?? choices.first(where:{$0.mission==nil && !$0.exercise && $0.series==nil}) ?? choices.first(where:{$0.exercise}) {return t.id}
-        if !rows.isEmpty && rows.allSatisfy(\.done) {return nil}
-        if let current,choices.contains(where:{$0.id==current}) || current.hasPrefix("study-") {return current}
-        if let active=latest(catalog.courses), !state.hidden.contains("study-"+active.id),!rows.contains(where:{$0.course==active.id}) {return "study-"+active.id}
-        if book.schedule.suggestions,let previous=book.days[LocalDay.add(-1,d)]?.review,
-           let related=match(previous,catalog),!complete(related),!state.hidden.contains("study-"+related.id) {
-            return "study-"+related.id
+        if let current,!state.hidden.contains(current) {
+            if let t=rows.first(where:{$0.id==current}),state.manual || t.started && !t.done {return current}
+            if state.manual,let c=catalog.courses.first(where:{"study-"+$0.id==current}){
+                return rows.first{$0.course==c.id && ($0.courseStep != nil || $0.exercise)}?.id ?? current
+            }
         }
-        if let t=choices.first {return t.id}
+        let choices=rows.filter{!$0.done && !state.hidden.contains($0.id)}
+        let goalCategories=Set(catalog.tracks.filter{goals.contains($0.id)}.map(\.category))
+        let active=latest(catalog.courses)
+        let activeCategory=active.flatMap{catalog.path($0)?.category}
+        let work=book.working(d)
+        func score(_ t:DayItem)->Int {
+            var n=t.priority ? 200:0
+            if t.started {n+=55}
+            if t.mission==nil {n+=25}
+            if t.exercise {n+=12}
+            if t.part==part {n+=42}
+            if t.part == .morning && part == .evening {n-=65}
+            if goalCategories.contains(t.category) || state.skill==t.category {n+=34}
+            if t.category==activeCategory {n+=9}
+            if work && t.category=="Kariera" && part != .evening {n+=6}
+            if !work && ["Forma","Relacje"].contains(t.category){n+=6}
+            if let limit=state.budget,t.minutes>0 && t.minutes<=limit {n+=32}
+            if t.clock != nil {n+=10}
+            return n
+        }
+        if let t=choices.max(by:{score($0)<score($1)}) {return t.id}
+        if !rows.isEmpty {return nil}
+        func allowed(_ c:Course)->Bool {
+            !state.hidden.contains("study-"+c.id) && !complete(c) && (votes[c.id] ?? 0)>=0 &&
+            !(part == .evening && c.track=="hair") &&
+            c.remaining(records[c.id]) <= (state.budget ?? Int.max)
+        }
+        if let active,allowed(active) {return "study-"+active.id}
+        if book.schedule.suggestions,let previous=book.days[LocalDay.add(-1,d)]?.review,
+           let related=match(previous,catalog),allowed(related) {return "study-"+related.id}
         guard !goals.isEmpty || !interests.isEmpty else{return nil}
-        return rank(catalog,seed:0).first{!state.hidden.contains("study-"+$0.id)}.map{"study-"+$0.id}
+        return rank(catalog,seed:0).first(where:allowed).map{"study-"+$0.id}
     }
     func match(_ review:DayReview,_ catalog:Catalog)->Course? {
         let key=[review.good,review.hard,review.next,review.goal].joined(separator:" ").lowercased()
@@ -326,17 +419,17 @@ extension Academy {
         var j=journal
         let rows=j.rows(d,progress,.live)
         let state=j.book.days[d] ?? DayState()
-        let chosen=j.chooseFocus(rows,d,catalog)
+        let chosen=j.chooseFocus(rows,d,catalog,part:j.book.schedule.part(LocalDay.calendar.component(.hour,from:now)))
         var changed=false
         if chosen != state.focus {
             j.book.days[d,default:DayState()].focus=chosen
-            j.book.days[d]?.manual=false
+            j.book.days[d]?.manual=state.manual && state.focus?.hasPrefix("study-")==true && rows.contains{$0.id==chosen && "study-"+$0.course==state.focus}
             changed=true
         }
         if d==today && state.insights.isEmpty {
             let cards=Atlas.live.cards.filter{catalog.insights.contains($0.id)}
             let recent=Set((1...7).flatMap{j.book.days[LocalDay.add(-$0,d)]?.insights ?? []})
-            let target=rows.first{$0.id==chosen}?.category ?? catalog.courses.first{"study-"+$0.id==chosen}.flatMap{catalog.path($0)?.category} ?? catalog.tracks.first{j.goals.contains($0.id)}?.category
+            let target=catalog.tracks.first{j.goals.contains($0.id)}?.category ?? rows.first{$0.id==chosen}?.category ?? catalog.courses.first{"study-"+$0.id==chosen}.flatMap{catalog.path($0)?.category}
             let interests=Set(catalog.tracks.filter{j.interests.contains($0.id)}.map(\.category))
             func score(_ r:Resource)->Int {
                 let name=Journal.category(r.area ?? "")
@@ -344,12 +437,14 @@ extension Academy {
                 if interests.contains(name){score+=4}
                 if recent.contains(r.id){score-=15}
                 if j.book.opened.contains(r.id){score-=7}
+                if j.articlesRead?.contains(r.id)==true {score-=18}
                 if j.level=="Rozszerzony" && (r.body ?? "").count>1000 {score+=1}
                 return score
             }
             let sorted=cards.sorted{score($0)>score($1)}
             if let first=sorted.first {
-                let second=sorted.first{$0.area != first.area}
+                let different=sorted.filter{Journal.category($0.area ?? "") != Journal.category(first.area ?? "")}
+                let second=different.first{interests.contains(Journal.category($0.area ?? "")) && !recent.contains($0.id) && j.articlesRead?.contains($0.id) != true} ?? different.first ?? sorted.dropFirst().first
                 j.book.days[d,default:DayState()].insights=[first.id,second?.id].compactMap{$0}
                 changed=true
             }
@@ -361,9 +456,10 @@ extension Academy {
         let state=journal.book.days[d] ?? DayState()
         let isToday=d==LocalDay.key(date)
         let focus=rows.first{$0.id==state.focus} ?? catalog.courses.first{"study-"+$0.id==state.focus}.map{$0.activity(catalog.path($0),d,journal)}
-        let course=isToday ? journal.latest(catalog.courses):nil
+        let planned=Set(rows.filter{!$0.done && ($0.exercise || $0.courseStep != nil)}.map(\.course))
+        let course=isToday ? journal.latest(catalog.courses.filter{!planned.contains($0.id)}):nil
         let insights=state.insights.compactMap{id in Atlas.live.cards.first{$0.id==id}}
-        return DaySnapshot(day:d,list:rows,pending:rows.filter{!$0.done},completed:rows.filter(\.done),state:state,part:journal.book.schedule.part(LocalDay.calendar.component(.hour,from:date)),now:isToday,focus:focus,continuation:course?.id==focus?.course ? nil:course,insights:insights)
+        return DaySnapshot(day:d,list:rows,pending:rows.filter{!$0.done},completed:rows.filter(\.done),state:state,part:journal.book.schedule.part(LocalDay.calendar.component(.hour,from:date)),now:isToday,focus:focus,continuation:course?.id==focus?.course && focus?.done != true ? nil:course,insights:insights)
     }
     func suggestions(_ s:DaySnapshot,budget:Int)->[DayItem] {
         func score(_ t:DayItem)->Int {
@@ -376,7 +472,7 @@ extension Academy {
             else if budget>=30 {n+=min(12,t.minutes/2)}
             return n
         }
-        var tasks=s.pending.filter{$0.minutes<=budget}
+        var tasks=s.pending.filter{$0.minutes>0 && $0.minutes<=budget}
         let linked=Set(s.list.map(\.course))
         let courses=journal.rank(catalog,seed:0).filter{c in !linked.contains(c.id)}
         for c in courses {
@@ -393,6 +489,18 @@ extension Journal {
         var j=Journal()
         let d=LocalDay.key(Date())
         if scenario=="Empty" {return j}
+        if scenario=="AllDone",let catalog:Catalog=Catalog.load("index"){
+            for c in catalog.courses {j.records[c.id,default:Record()].finished=Date()}
+            return j
+        }
+        if ["Reading","Read","Finished","Suggested"].contains(scenario) {
+            var r=Record()
+            r.location=BookmarkPosition(chapter:"style1-3",progress:0.65)
+            if scenario=="Read" {r.read=true;r.location=BookmarkPosition()}
+            if scenario=="Finished"{r.finished=Date()}
+            j.records["style1"]=r
+            return j
+        }
         j.book.days[d]=DayState(mode:scenario=="Light" ? .light:scenario=="Focus" ? .focus:.standard)
         var first=DayItem(id:"warmup",title:"Rozgrzewka sprzedażowa",day:d,category:"Kariera",part:.morning,minutes:5,notes:"Przećwicz otwarcie rozmowy z klientem.",priority:true,rule:.daily)
         if scenario=="Long" {first.title="Przygotuj trzy odpowiedzi na pytania klienta o cenę i termin realizacji zamówienia"}
@@ -407,6 +515,7 @@ extension Journal {
             j.records["sales7"]?.location.progress=0.36
             j.book.pin("study-sales7",d)
         }
+        if scenario=="Partial",let first=j.book.items(d).first(where:{$0.series != nil}) {j.toggle(first,now:Date())}
         if scenario=="Completed" || scenario=="FocusDone" {
             for t in j.book.items(d) where scenario=="Completed" || t.priority {j.toggle(t,now:Date())}
         }

@@ -74,7 +74,7 @@ for track,cat,label,goal,art,skills in [
   print(cid,words,len(chapters),art)
   assert all(ch['blocks'] for ch in chapters) and task and sources and len(summary)>=2 and len(quiz)>=3,cid
   assert (900<=words<=1800 and 3<=len(chapters)<=6) or (2200<=words<=3600 and 5<=len(chapters)<=9),cid
-  courses.append(dict(id=cid,title=title,goal=goal,art=art,track=track,version=digest(raw+json.dumps(quiz,ensure_ascii=False)),words=words,minutes=math.ceil(words/195),count=len(chapters),headings=[ch['title'] for ch in chapters],practice=task['minutes']))
+  courses.append(dict(id=cid,title=title,goal=goal,art=art,track=track,version=digest(raw+json.dumps(quiz,ensure_ascii=False)),words=words,minutes=math.ceil(words/195),count=len(chapters),headings=[ch['title'] for ch in chapters],practice=task['minutes'],prompt=task['instructions'].split('. ')[0].rstrip('.')+'.'))
   dump(cid,dict(chapters=chapters,summary=summary,quiz=quiz,task=task,sources=sources))
 base=json.load(open('iOS/Shared/base.json'))
 insights=[x['id'] for x in base['cards'] if 150<=sum(len((x.get(k) or '').split()) for k in ['summary','body','action','caution','test','why'])<=350 and x.get('sources') and x.get('area')!='hard' and not x['id'].startswith('clinic')]

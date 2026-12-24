@@ -39,7 +39,7 @@ struct DayTools:View {
                             if backlog.isEmpty {Text("Nie ma zaległych zadań.")}
                             ForEach(backlog){t in
                                 Button{editor=t}label:{
-                                    VStack(alignment:.leading){Text(t.title);Text(LocalDay.label(t.day)).font(.caption).foregroundStyle(DS.detail)}
+                                    VStack(alignment:.leading){Text(t.displayName);Text(LocalDay.label(t.day)).font(.caption).foregroundStyle(DS.detail)}
                                 }
                             }
                             Button("Pokaż wcześniejsze"){depth+=30;loadBacklog()}
@@ -77,6 +77,7 @@ struct DayTools:View {
     private var timeView:some View {
         List {
             Picker("Minuty",selection:$budget){ForEach([5,15,30,60],id:\.self){Text("\($0) min").tag($0)}}.pickerStyle(.segmented)
+                .onChange(of:budget,initial:true){_,v in if school.journal.book.days[s.day]?.budget != v {school.journal.book.days[s.day,default:DayState()].budget=v}}
             let options=school.suggestions(s,budget:budget)
             ForEach(options){t in
                 if t.id.hasPrefix("study-"),let c=school.catalog.courses.first(where:{$0.id==t.course}) {
@@ -90,7 +91,7 @@ struct DayTools:View {
         HStack{
             Plate(name:school.catalog.courses.first{$0.id==t.course}?.art ?? t.art,size:70)
             VStack(alignment:.leading,spacing:6){
-                Text(t.title).font(.headline).foregroundStyle(DS.text)
+                Text(t.displayName).font(.headline).foregroundStyle(DS.text)
                 Text("\(t.category) · \(t.minutes) min").font(.subheadline).foregroundStyle(DS.detail)
                 if target == .time,budget>=15,t.id.hasPrefix("study-"),let c=school.catalog.courses.first(where:{$0.id==t.course}),school.journal.records[c.id]==nil,t.minutes+c.practice<=budget {
                     Text("Z ćwiczeniem · \(t.minutes+c.practice) min").font(.caption).foregroundStyle(DS.accent)
@@ -101,11 +102,11 @@ struct DayTools:View {
     private var focusView:some View {
         List {
             if !s.pending.isEmpty {
-                Section("Z planu"){
+                Section("Wybierz z planu"){
                     ForEach(s.pending){t in Button{school.journal.book.pin(t.id,s.day);dismiss()}label:{option(t)}}
                 }
             }
-            Section("Nauka"){
+            Section("Wybierz z kursów"){
                 ForEach(school.catalog.courses.filter{!school.journal.complete($0)}){c in
                     Button{school.journal.book.pin("study-"+c.id,s.day);dismiss()}label:{Text(c.title)}
                 }

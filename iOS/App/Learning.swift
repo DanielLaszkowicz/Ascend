@@ -8,6 +8,7 @@ struct Track: Codable, Identifiable {
 struct Course: Codable, Identifiable, Hashable {
     let id, title, goal, track, art, version: String
     let words, minutes, count, practice: Int
+    var prompt:String?
     let headings:[String]
     var deep: Bool { words >= 2200 }
     var level: String { deep ? "Rozszerzony" : "Podstawowy" }
@@ -73,15 +74,35 @@ struct Record: Codable {
         }
         version=c.version
     }
+    // Older journals only held the cursor and read flag.
+    var furthest:Double?
+    var readDate:Date?
     var read = false
+    var courseCompleted:Bool {finished != nil}
+    var lastReadingPosition:BookmarkPosition {location}
+    var readingCompleted:Bool {read || courseCompleted || (furthest ?? location.progress) >= 1}
+    var readingProgress:Double {readingCompleted ? 1:max(0,min(0.99,furthest ?? location.progress))}
+    var quizStatus:Bool {!attempts.isEmpty}
+    mutating func remember(_ cursor:BookmarkPosition, completed:Bool) {
+        let wasRead=readingCompleted
+        let peak=readingProgress
+        location=cursor
+        read=wasRead || completed
+        if read && readDate==nil && !wasRead {readDate=Date()}
+        furthest=read ? 1:max(peak,min(0.99,cursor.progress))
+    }
+    mutating func restart(){
+        location=BookmarkPosition();chapters=[];seen=[];furthest=0;read=false;readDate=nil;finished=nil
+    }
     var finished: Date?
     var attempts = [Int]()
     var assigned = false, practiced = false
     var practiceDate:Date?
     var notes = ""
     var status: String {
-        if finished != nil { return attempts.isEmpty ? "Ukończono" : "Ukończono · sprawdzono wiedzę" }
-        return read ? "Przeczytano" : "W trakcie"
+        if courseCompleted {return "Ukończono"}
+        if readingCompleted {return "Przeczytano"}
+        return readingProgress>0 ? "W trakcie":"Rozpocznij"
     }
 }
 struct RecommendationWeights {
@@ -89,6 +110,16 @@ struct RecommendationWeights {
 }
 struct Journal: Codable {
     var planning:DayBook?
+    var impressions:[String:[Date]]?
+    var articlesRead:Set<String>?
+    enum ExerciseStatus {case available, planned, done}
+    func exerciseStatus(_ id:String)->ExerciseStatus {
+        if records[id]?.practiced==true {return .done}
+        return planning?.entries["practice-"+id]?.skipped==false ? .planned:.available
+    }
+    func eligible(_ c:Course)->Bool {
+        records[c.id]?.readingCompleted != true && (votes[c.id] ?? 0)>=0
+    }
     var records = [String:Record]()
     var saved = Set<String>(), interests = Set<String>(), goals = Set<String>()
     var votes = [String:Int]()
@@ -96,19 +127,25 @@ struct Journal: Codable {
     var maxMinutes = 20
     func complete(_ c:Course) -> Bool { records[c.id]?.finished != nil }
     func latest(_ list:[Course]) -> Course? {
-        list.filter{records[$0.id] != nil && !complete($0)}.max{records[$0.id]!.opened < records[$1.id]!.opened}
+        list.filter{(records[$0.id]?.readingProgress ?? 0)>0 && !complete($0) && (votes[$0.id] ?? 0) > -2}.max{records[$0.id]!.opened < records[$1.id]!.opened}
     }
     func rank(_ catalog:Catalog, seed:Int, weights w:RecommendationWeights = .init()) -> [Course] {
-        let active = latest(catalog.courses)?.track
+        let current=latest(catalog.courses)
+        let active=current?.track
+        let cutoff=Date().addingTimeInterval(-3*86400)
+        let practicing=Set((planning?.entries.values.filter{$0.exercise && !$0.skipped && records[$0.course]?.practiced != true}.map(\.course) ?? []).compactMap{id in catalog.courses.first{$0.id==id}?.track})
         let recent = Set(catalog.courses.filter{saved.contains($0.id) || records[$0.id] != nil}.map(\.track))
         var firstByPath=[String:Course]()
-        for course in catalog.courses where firstByPath[course.track]==nil && !complete(course) {
+        for course in catalog.courses where firstByPath[course.track]==nil && eligible(course) && course != current {
             firstByPath[course.track]=course
         }
         var ranked = [(Course,Int)]()
-        for (i,c) in catalog.courses.enumerated() where !complete(c) && (votes[c.id] ?? 0) > -2 {
+        for (i,c) in catalog.courses.enumerated() where eligible(c) && c != current {
+            if (impressions?[c.id]?.filter{$0>cutoff}.count ?? 0)>=3 {continue}
             var score = goals.contains(c.track) ? w.goal:0
             if active == c.track { score += w.active }
+            if practicing.contains(c.track) {score+=w.interest}
+            if goals.contains(c.track) {score+=60}
             if interests.contains(c.track) { score += w.interest }
             if recent.contains(c.track) { score += w.history }
             if (level == "Dowolny" || c.level == level) && c.minutes <= maxMinutes { score += w.fit }
@@ -130,6 +167,13 @@ struct Journal: Codable {
 @MainActor final class Academy: ObservableObject {
     let catalog: Catalog
     private let defaults: UserDefaults
+    private var shown=Set<String>()
+    func impression(_ id:String){
+        guard shown.insert(id).inserted else{return}
+        var history=journal.impressions ?? [:]
+        history[id]=Array(((history[id] ?? [])+[Date()]).suffix(3))
+        journal.impressions=history
+    }
     let related: [String:String] = Catalog.load("links") ?? [:]
     private var key = "ascend.learning.v1"
     @Published var warning = false

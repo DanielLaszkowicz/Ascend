@@ -21,7 +21,16 @@ struct WeekStrip:View {
                     VStack(spacing:5){
                         Text(LocalDay.names[i]).font(.caption.weight(.medium))
                         Text(String(Int(d.suffix(2)) ?? 1)).font(.headline)
-                        Circle().fill(rows.isEmpty ? Color.clear:active ? Color.black.opacity(0.65):count==rows.count ? DS.success:count>0 ? DS.accent:DS.muted.opacity(0.48)).frame(width:4,height:4)
+                        ZStack {
+                            if !rows.isEmpty {
+                                Circle().stroke(active ? Color.black.opacity(0.35):DS.muted.opacity(0.56),lineWidth:1)
+                                if count>0 {
+                                    Circle().trim(from:0,to:CGFloat(count)/CGFloat(rows.count))
+                                        .stroke(active ? Color.black:DS.accent,lineWidth:2).rotationEffect(.degrees(-90))
+                                    if count==rows.count {Circle().fill(active ? Color.black:DS.accent)}
+                                }
+                            }
+                        }.frame(width:5,height:5)
                     }.foregroundStyle(active ? Color.black:d==today ? DS.accent:DS.text)
                         .padding(.vertical,7).frame(maxWidth:.infinity)
                         .background(active ? DS.accent:Color.clear,in:RoundedRectangle(cornerRadius:15))
@@ -39,6 +48,8 @@ struct DailyFocusCard:View {
     @Environment(\.dynamicTypeSize) var type
     @EnvironmentObject var school:Academy
     let t:DayItem
+    let explanation:String
+    @State private var why=false
     let open:()->Void
     let choose:()->Void
     let later:()->Void
@@ -47,23 +58,31 @@ struct DailyFocusCard:View {
         let c=school.catalog.courses.first{$0.id==t.course}
         let vertical=type >= .xxLarge
         let layout=vertical ? AnyLayout(VStackLayout(alignment:.leading,spacing:10)):AnyLayout(HStackLayout(spacing:4))
-        let action=t.done ? "Ukończono":t.exercise ? "Ćwiczenie":(t.id.hasPrefix("study-") ? c:nil).flatMap{course in school.journal.records[course.id].map{course.resumeLabel($0)}} ?? (t.started ? "Kontynuuj":"Rozpocznij")
+        let action=t.done ? "Ukończono":t.exercise ? "Ćwiczenie":(t.suggestion || t.courseStep != nil ? c:nil).flatMap{course in school.journal.records[course.id].map{course.resumeLabel($0)}} ?? (t.started ? "Kontynuuj":"Rozpocznij")
         VStack(alignment:.leading,spacing:4){
             HStack {
-                Text("PRIORYTET DNIA  ·  "+t.category.uppercased()).font(DS.meta).tracking(0.7).foregroundStyle(DS.ink(t.category))
+                Text((t.suggestion ? "PROPOZYCJA  ·  ":"PRIORYTET DNIA  ·  ")+t.category.uppercased()).font(DS.meta).tracking(0.7).foregroundStyle(DS.ink(t.category))
                 Spacer(minLength:0)
                 Menu {
                     Button("Zmień priorytet",systemImage:"arrow.triangle.2.circlepath",action:choose)
-                    if !t.done {Button("Zaplanuj na później",systemImage:"calendar",action:later)}
-                    Button("Zrezygnuj z priorytetu",systemImage:"minus.circle",action:hide)
+                    Button("Dlaczego ten wybór?",systemImage:"info.circle"){why=true}
+                    if !t.done {Button("Przełóż na jutro",systemImage:"calendar",action:later)}
+                    Button(t.suggestion ? "Ukryj dzisiejszą rekomendację":"Zrezygnuj z priorytetu",systemImage:"minus.circle",action:hide)
                 }label:{Image(systemName:"ellipsis").headerIcon().foregroundStyle(DS.text)}.accessibilityLabel("Opcje priorytetu").padding(.trailing,-10)
             }
             Button(action:open){
                 layout {
                     VStack(alignment:.leading,spacing:10){
-                        Text(t.mission=="1-0" && t.title.hasPrefix("Zrób zdjęcia twarzy") ? "Portret z pięciu stron":t.title).font(DS.feature).tracking(-0.45).fixedSize(horizontal:false,vertical:true)
+                        Group {
+                            if t.mission=="1-0" && t.displayName=="Przygotuj zdjęcia referencyjne" {
+                                ViewThatFits(in:.horizontal){
+                                    Text("Przygotuj zdjęcia\nreferencyjne").fixedSize()
+                                    Text("Zdjęcia do porównań")
+                                }
+                            }else {Text(t.displayName)}
+                        }.font(DS.feature).tracking(-0.45).fixedSize(horizontal:false,vertical:true)
                         if !t.notes.isEmpty {Text(t.mission=="1-0" ? "Stań przy oknie. Zrób zdjęcia bez filtra.":String(t.notes.prefix(while:{$0 != "."})).prefix(90).description+(t.notes.contains(".") ? ".":"")).font(.subheadline).foregroundStyle(DS.detail).lineLimit(3)}
-                        Text("\(t.minutes) min"+(t.clock.map{" · "+LocalDay.time($0)} ?? "")).font(.subheadline).foregroundStyle(DS.muted)
+                        if !t.done {Text(t.duration+(t.clock.map{" · "+LocalDay.time($0)} ?? "")).font(.subheadline).foregroundStyle(DS.muted)}
                         HStack(spacing:6){
                             Text(action).font(.headline)
                             Image(systemName:t.done ? "checkmark.circle.fill":"arrow.right")
@@ -72,10 +91,15 @@ struct DailyFocusCard:View {
                     Plate(name:c?.art ?? t.art,size:160).padding(.trailing,vertical ? 0:-10)
                 }.contentShape(Rectangle())
             }.buttonStyle(PressStyle()).multilineTextAlignment(.leading).accessibilityIdentifier("focus-action")
-            if let c,t.id.hasPrefix("study-"),let r=school.journal.records[c.id] {
-                ProgressView(value:r.location.progress).tint(DS.ink(t.category)).padding(.top,6)
+            if t.suggestion,let c,!t.done {
+                Button("Dodaj do planu",systemImage:"plus.circle"){
+                    school.scheduleCourse(c,day:t.day,from:t.day)
+                }.font(.subheadline.bold()).frame(minHeight:44)
             }
-        }.padding(.horizontal,DS.padding).padding(.top,6).padding(.bottom,20).frame(minHeight:220).editorialSurface(DS.secondary,radius:DS.hero)
+            if let c,t.suggestion || t.courseStep != nil,let r=school.journal.records[c.id],r.readingProgress>0 {
+                ProgressView(value:r.readingProgress).tint(DS.ink(t.category)).padding(.top,6)
+            }
+        }.alert("Dlaczego ten wybór?",isPresented:$why){Button("OK"){}}message:{Text(explanation)}.padding(.horizontal,DS.padding).padding(.top,6).padding(.bottom,20).frame(minHeight:220).editorialSurface(DS.secondary,radius:DS.hero)
     }
 }
 struct PlannerRow:View {
@@ -86,16 +110,20 @@ struct PlannerRow:View {
     var body:some View {
         HStack(spacing:0) {
             Button(action:toggle){
+                if t.courseStep != nil && !t.done {
+                    Image(systemName:"book").frame(width:44,height:54)
+                }else{
                 Image(systemName:t.done ? "checkmark.circle.fill":"circle").font(.title2)
                     .foregroundStyle(t.done ? DS.success:DS.detail).frame(width:44,height:54)
                     .contentTransition(.symbolEffect(.replace)).animation(reduced ? nil:DS.motion,value:t.done)
-            }.accessibilityLabel(t.done ? "Cofnij wykonanie":"Zalicz krok")
+                }
+            }.accessibilityLabel(t.courseStep != nil ? "Otwórz kurs":t.done ? "Cofnij wykonanie":"Zalicz krok")
             .accessibilityIdentifier(t.mission.map{"mission-"+$0} ?? "check-"+t.id)
             Button(action:edit){
                 HStack{
                     VStack(alignment:.leading,spacing:5){
-                        Text(t.title).font(DS.row).strikethrough(t.done).foregroundStyle(t.done ? DS.muted:DS.text)
-                        Text([t.clock.map(LocalDay.time),t.category,"\(t.minutes) min",t.source].compactMap{$0}.joined(separator:" · ")).font(.caption).foregroundStyle(DS.detail)
+                        Text(t.displayName).font(DS.row).strikethrough(t.done).foregroundStyle(t.done ? DS.muted:DS.text)
+                        Text([t.clock.map(LocalDay.time),t.category,t.done ? nil:t.duration,t.exercise || t.series != nil || t.courseStep != nil ? t.source:nil].compactMap{$0}.joined(separator:" · ")).font(.caption).foregroundStyle(DS.ink(t.category))
                     }
                     Spacer(minLength:4)
                     Image(systemName:"chevron.right").font(.caption.weight(.medium)).foregroundStyle(DS.muted)
@@ -139,37 +167,51 @@ struct TodayScreen:View {
         refresh()
     }
     func toggle(_ t:DayItem){
+        if t.courseStep != nil {launch(t);return}
         if let m=t.mission {player.change{$0.mark(m,!t.done,.live,Date())}}
         else {school.journal.toggle(t,now:Date());school.rescheduleAlerts()}
         refresh()
     }
-    func edit(_ t:DayItem){editor=t}
+    func edit(_ t:DayItem){var item=t;item.title=t.displayName;editor=item}
     func launch(_ t:DayItem){
-        if t.id.hasPrefix("study-") {
+        if t.suggestion || t.courseStep != nil {
             course=school.catalog.courses.first{$0.id==t.course}
         } else {
             var item=t
+            item.title=t.displayName
             if !item.done {item.started=true;school.journal.book.put(item)}
             editor=item
         }
     }
     func add(_ day:String){editor=DayItem(day:day)}
-    var body:some View {
+    private var content:some View {
         ScrollView{
             if let s=model {
                 LazyVStack(alignment:.leading,spacing:DS.sectionGap){
                     header(s)
-                    if s.allDone && s.focus==nil {
-                        Label("Plan wykonany",systemImage:"checkmark.circle.fill").font(DS.section).foregroundStyle(DS.success)
-                    } else if let t=s.focus {
-                        DailyFocusCard(t:t,open:{launch(t)},choose:{sheet = .focus},later:{
-                            var moved=t
-                            if t.id.hasPrefix("study-"){moved.id=UUID().uuidString}
-                            if t.id.hasPrefix("study-"){moved.day=LocalDay.add(1,s.day)}
-                            editor=moved
+                    if let t=s.focus {
+                        DailyFocusCard(t:t,explanation:s.explanation,open:{launch(t)},choose:{sheet = .focus},later:{
+                            let next=LocalDay.add(1,s.day)
+                            if t.suggestion,let c=school.catalog.courses.first(where:{$0.id==t.course}){
+                                school.scheduleCourse(c,day:next,from:s.day)
+                            } else {
+                                var moved=school.journal.book.entries[t.id] ?? t
+                                moved.day=next
+                                school.journal.book.put(moved)
+                            }
+                            school.rescheduleAlerts()
                         },hide:{school.journal.book.dismiss(t.id,s.day)})
                     }
                     plan(s)
+                    secondarySections(s)
+                    if s.day<=today {
+                        Button{add(LocalDay.add(1,selected))}label:{Label("Zaplanuj kolejny dzień",systemImage:"calendar.badge.plus").frame(minHeight:44)}
+                    }
+                }.padding(.horizontal,DS.inset).padding(.top,12).padding(.bottom,48)
+            }
+        }
+    }
+    @ViewBuilder private func secondarySections(_ s:DaySnapshot)->some View {
                     if s.now {
                         if s.state.mode == .light && !s.allDone {
                             Button{sheet = .time}label:{Label("Znajdź coś na 5 minut",systemImage:"timer").frame(minHeight:44)}
@@ -186,12 +228,9 @@ struct TodayScreen:View {
                         if s.part != .morning {insights(s)}
                         if s.part != .evening && !s.allDone {review(s)}
                     } else if s.day<today {review(s)}
-                    if s.day<=today {
-                        Button{add(LocalDay.add(1,selected))}label:{Label("Zaplanuj kolejny dzień",systemImage:"calendar.badge.plus").frame(minHeight:44)}
-                    }
-                }.padding(.horizontal,DS.inset).padding(.top,12).padding(.bottom,48)
-            }
-        }.plannerScrollEdge().background(DS.background).toolbar(.hidden,for:.navigationBar).toolbarBackground(.visible,for:.tabBar)
+    }
+    var body:some View {
+        content.plannerScrollEdge().background(DS.background).toolbar(.hidden,for:.navigationBar).toolbarBackground(.visible,for:.tabBar)
         .onAppear{
             active=true;school.migrateExercises(Date());resetClock()
             #if DEBUG && targetEnvironment(simulator)
@@ -214,6 +253,9 @@ struct TodayScreen:View {
         .onReceive(NotificationCenter.default.publisher(for:UIApplication.significantTimeChangeNotification)){_ in resetClock()}
         .onReceive(NotificationCenter.default.publisher(for:.NSCalendarDayChanged)){_ in resetClock()}
         .animation(reduced ? nil:DS.motion,value:selected)
+        .sensoryFeedback(.selection,trigger:selected)
+        .sensoryFeedback(.selection,trigger:collapsed)
+        .sensoryFeedback(.selection,trigger:model?.state.focus)
         .onChange(of:selected){_,_ in removed=nil}
         .sheet(item:$editor){t in TaskEditor(item:t,existing:model?.list.contains{$0.id==t.id} == true,removed:{removed=$0})}
         .sheet(item:$sheet){target in
@@ -235,7 +277,7 @@ struct TodayScreen:View {
                 Button{player.tab=2}label:{Monogram(name:book.profile.isEmpty ? "A":book.profile)}.accessibilityLabel("Profil")
             }
             HStack{
-                Text(s.summary).font(.subheadline).foregroundStyle(DS.detail)
+                Text(s.summary).font(.subheadline).foregroundStyle(s.allDone ? DS.success:DS.detail).fixedSize(horizontal:false,vertical:true)
                 Spacer()
                 if !s.now {Button("Dzisiaj"){selected=today}}
                 Menu{
@@ -275,7 +317,7 @@ struct TodayScreen:View {
             }
             let parts=s.now ? [s.part]+DayPart.allCases.filter{$0 != s.part}:DayPart.allCases
             ForEach(parts,id:\.self){part in
-                group(part.rawValue,rows.filter{$0.part==part},s)
+                group(part == .any ? "W dowolnym momencie":part.rawValue,rows.filter{$0.part==part},s)
             }
             if light && rows.count<s.pending.count {
                 Button("Pozostałe zadania (\(s.pending.count-rows.count))"){expanded=true}.frame(minHeight:44)
@@ -333,9 +375,10 @@ struct TodayScreen:View {
                                     let name=Journal.category(card.area ?? "")
                                     Text(name.uppercased()+" · \(card.minutes) min").font(DS.meta).foregroundStyle(DS.ink(name))
                                     Text(card.blockTitle ?? card.label).font(.headline)
+                                    if school.journal.articlesRead?.contains(card.id)==true {Label("Przeczytano",systemImage:"checkmark").font(.caption).foregroundStyle(DS.success)}
                                 }.frame(maxWidth:.infinity,alignment:.leading)
                             }
-                        }.buttonStyle(.plain).multilineTextAlignment(.leading)
+                        }.buttonStyle(.plain).multilineTextAlignment(.leading).accessibilityIdentifier("insight-"+card.id)
                         SaveCard(card:card)
                     }.padding(12).editorialSurface()
                 }

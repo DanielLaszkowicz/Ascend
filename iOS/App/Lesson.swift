@@ -58,6 +58,7 @@ private struct ReadingPage:View {
     @State private var lesson:Lesson?
     @State private var failed=false
     @State private var ready=false
+    @State private var confirmRestart=false
     @State private var location=BookmarkPosition()
     @State private var visited=Set<String>()
     @ScaledMetric var font:CGFloat=19
@@ -76,7 +77,8 @@ private struct ReadingPage:View {
             location=school.journal.records[c.id]?.location ?? BookmarkPosition()
             handle.seen=school.journal.records[c.id]?.seen ?? []
             visited=school.journal.records[c.id]?.chapters ?? []
-        }.onDisappear{save();ready=false}
+        }.onDisappear{save();ready=false;school.rescheduleAlerts()}
+        .sensoryFeedback(.selection,trigger:lesson != nil)
         .onChange(of:phase){_,p in if p != .active {save()}}
     }
     private func save(){
@@ -84,10 +86,9 @@ private struct ReadingPage:View {
         handle.pause=nil
         guard ready,let lesson else{return}
         school.update(c){
-            $0.location=location
+            $0.remember(location,completed:lesson.chapters.allSatisfy{visited.contains($0.id)})
             $0.chapters=visited
             $0.seen=handle.seen
-            $0.read = $0.read || lesson.chapters.allSatisfy{visited.contains($0.id)}
         }
     }
     private func update(_ rects:[String:CGRect],_ l:Lesson){
@@ -112,6 +113,9 @@ private struct ReadingPage:View {
             }
         }
         if end.minY<=1 {
+            if !l.chapters.allSatisfy({visited.contains($0.id)}) {
+                anchor.progress=school.journal.records[c.id]?.readingProgress ?? 0
+            }
             anchor.block="end"
             anchor.fraction=0
             for key in ["practice","quiz","finish"] {
@@ -132,7 +136,7 @@ private struct ReadingPage:View {
     private func page(_ l:Lesson)->some View {
         ScrollViewReader{proxy in
             VStack(spacing:0){
-                ProgressView(value:location.progress).animation(reduceMotion ? nil:.easeOut(duration:0.16),value:location.progress).tint(.orange).accessibilityLabel("Postęp czytania")
+                ProgressView(value:max(school.journal.records[c.id]?.readingProgress ?? 0,min(0.99,location.progress))).animation(reduceMotion ? nil:.easeOut(duration:0.16),value:location.progress).tint(.orange).accessibilityLabel("Postęp czytania")
                 ScrollView {
                     VStack(alignment:.leading,spacing:22){
                         intro.measured("intro")
@@ -147,6 +151,11 @@ private struct ReadingPage:View {
                         }
                         Text("Zapamiętaj").font(.title.bold()).measured("end")
                         ForEach(l.summary,id:\.self){point in Label(point,systemImage:"checkmark").font(.body).lineSpacing(5)}
+                        if school.journal.records[c.id]?.readingCompleted != true {
+                            Button("Oznacz jako przeczytane"){
+                                school.update(c){$0.remember(location,completed:true)}
+                            }.buttonStyle(.bordered)
+                        }
                         PracticePanel(c:c,task:l.task).measured("practice")
                         if !l.quiz.isEmpty {
                             QuizPanel(c:c,l:l){index in
@@ -164,13 +173,23 @@ private struct ReadingPage:View {
                         try? await Task.sleep(for:.milliseconds(24))
                     }
                     guard !Task.isCancelled else{return}
-                    if resume,let r=school.journal.records[c.id],r.read || r.location.progress>=0.999 {
-                        proxy.scrollTo(!r.practiced ? "practice":r.attempts.isEmpty ? "quiz":"end",anchor:.top)
+                    if resume,let r=school.journal.records[c.id],r.readingCompleted && !r.courseCompleted {
+                        proxy.scrollTo(!r.practiced ? "practice":!r.quizStatus && !l.quiz.isEmpty ? "quiz":"finish",anchor:.top)
                     } else if let rect=handle.frames[location.block] {handle.restore(rect,location.fraction)}
                     else if !location.chapter.isEmpty {proxy.scrollTo(location.chapter,anchor:.top)}
                     ready=true
                 }
-            }.toolbar{
+            }.alert("Zacząć kurs od nowa?",isPresented:$confirmRestart){
+                Button("Anuluj",role:.cancel){}
+                Button("Zacznij od nowa",role:.destructive){
+                    ready=false;handle.pause?.cancel()
+                    visited=[];handle.seen=[];location=BookmarkPosition()
+                    school.update(c){$0.restart()}
+                    proxy.scrollTo("intro",anchor:.top)
+                    DispatchQueue.main.async{ready=true}
+                }
+            }message:{Text("Wyzerujesz postęp czytania i ukończenie kursu. Zachowasz notatki, ćwiczenie i wyniki quizu.")}
+            .toolbar{
                 ToolbarItemGroup(placement:.topBarTrailing){
                     Menu {
                         ForEach(Array(l.chapters.enumerated()),id:\.element.id){i,ch in
@@ -179,6 +198,7 @@ private struct ReadingPage:View {
                             }
                         }
                         Button("Podsumowanie"){proxy.scrollTo("end",anchor:.top)}
+                        Button("Zacznij od nowa",role:.destructive){confirmRestart=true}
                     }label:{Image(systemName:"list.bullet")}.accessibilityLabel("Spis treści")
                     SaveLesson(course:c)
                 }
@@ -210,7 +230,7 @@ private struct ReadingPage:View {
         VStack(alignment:.leading,spacing:20){
             if school.journal.complete(c){Label("Kurs ukończony",systemImage:"checkmark.circle.fill").foregroundStyle(.orange)}
             else {
-                Button("Ukończ kurs"){school.update(c){$0.finished=Date()}}.buttonStyle(.borderedProminent).foregroundStyle(.black)
+                Button("Ukończ kurs"){school.update(c){$0.remember(location,completed:true);$0.finished=Date()}}.buttonStyle(.borderedProminent).foregroundStyle(.black)
             }
             if let t=school.catalog.path(c){
                 Text(t.title).font(.headline)
@@ -258,7 +278,7 @@ struct PracticePanel:View {
             Button(r.practiced ? "Cofnij wykonanie ćwiczenia":"Oznacz jako wykonane"){
                 school.update(c){$0.practiced.toggle();$0.practiceDate=$0.practiced ? Date():nil}
                 school.rescheduleAlerts()
-            }.buttonStyle(.bordered)
+            }.buttonStyle(.bordered).sensoryFeedback(.selection,trigger:r.practiced)
         }.ascendPanel().sheet(item:$planning){t in
             TaskEditor(item:t,existing:school.journal.book.entries[t.id]?.skipped==false)
         }

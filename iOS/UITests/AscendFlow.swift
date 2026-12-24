@@ -103,13 +103,14 @@ final class AscendFlow: XCTestCase {
         app.tabBars.buttons["Dzisiaj"].tap()
         XCTAssertTrue(app.buttons["focus-action"].waitForExistence(timeout:12))
         shot("Kontynuacja")
-        if app.buttons["course-sales1"].exists {reveal("course-sales1");tap("course-sales1")}
-        else {tap("focus-action")}
+        reveal("course-sales1");tap("course-sales1")
         sleep(2)
         shot("Powrot")
         tap("Spis treści")
         tap("Podsumowanie")
         shot("Wnioski")
+        if app.buttons["Oznacz jako przeczytane"].exists {tap("Oznacz jako przeczytane")}
+        shot("Praktyka")
         reveal("Dodaj do Dzisiaj")
         tap("Dodaj do Dzisiaj")
         shot("Planowanie")
@@ -249,5 +250,97 @@ final class AscendFlow: XCTestCase {
         XCTAssertTrue(app.buttons["check-warmup@"+tomorrow].exists)
         let shot=XCTAttachment(screenshot:app.screenshot())
         shot.name="Przelozenie";shot.lifetime = .keepAlways;add(shot)
+    }
+    @MainActor
+    func testPolish() throws {
+        let app=XCUIApplication()
+        continueAfterFailure=false
+        app.launchEnvironment["ASCEND_TEST_SESSION"]=UUID().uuidString
+        app.launchArguments=["-AppleLanguages","(pl)","-AppleLocale","pl_PL"]
+        app.launchEnvironment["ASCEND_DAY_PREVIEW"]="Empty"
+        app.launch()
+        func tap(_ id:String){
+            let button=app.buttons[id].firstMatch
+            XCTAssertTrue(button.waitForExistence(timeout:10),id)
+            button.tap()
+        }
+        func shot(_ name:String){
+            sleep(1)
+            let image=XCTAttachment(screenshot:app.screenshot())
+            image.name=name;image.lifetime = .keepAlways;add(image)
+        }
+        tap("Biblioteka")
+        XCTAssertTrue(app.navigationBars["Krótkie lekcje"].waitForExistence(timeout:8))
+        shot("Biblioteka")
+        app.navigationBars.buttons.firstMatch.tap()
+        let insight=app.buttons.matching(NSPredicate(format:"identifier BEGINSWITH 'insight-'")).firstMatch
+        XCTAssertTrue(insight.waitForExistence(timeout:8))
+        insight.tap()
+        tap("Zapisz")
+        tap("Usuń z zapisanych")
+        let read=app.buttons["Oznacz jako przeczytane"]
+        for _ in 0..<8 {
+            if read.exists && read.isHittable {break}
+            app.swipeUp()
+        }
+        tap("Oznacz jako przeczytane")
+        tap("Zamknij")
+        XCTAssertTrue(app.buttons.matching(NSPredicate(format:"label CONTAINS 'Przeczytano'")).firstMatch.waitForExistence(timeout:6))
+        shot("Odczyt")
+        app.terminate()
+        app.launchEnvironment["ASCEND_TEST_SESSION"]=UUID().uuidString
+        app.launchEnvironment["ASCEND_DAY_PREVIEW"]="Suggested"
+        app.launch()
+        tap("Dodaj do planu")
+        XCTAssertTrue(app.buttons["edit-learn-read-style1"].waitForExistence(timeout:8))
+        XCTAssertFalse(app.buttons["Dodaj do planu"].exists)
+        shot("Dodany")
+        app.terminate()
+        app.launch()
+        XCTAssertTrue(app.buttons["edit-learn-read-style1"].waitForExistence(timeout:8))
+    }
+
+    @MainActor
+    func testReadStatus() throws {
+        let app=XCUIApplication()
+        continueAfterFailure=false
+        app.launchEnvironment["ASCEND_TEST_SESSION"]=UUID().uuidString
+        app.launchEnvironment["ASCEND_DAY_PREVIEW"]="Read"
+        app.launchArguments=["-DiscoverPreview","-AppleLanguages","(pl)","-AppleLocale","pl_PL"]
+        func tap(_ id:String){
+            let b=app.buttons[id].firstMatch
+            XCTAssertTrue(b.waitForExistence(timeout:10),id)
+            b.tap()
+        }
+        func shot(_ name:String){
+            sleep(1)
+            let image=XCTAttachment(screenshot:app.screenshot())
+            image.name=name;image.lifetime = .keepAlways;add(image)
+        }
+        app.launch()
+        let tile=app.buttons["course-style1"].firstMatch
+        XCTAssertTrue(tile.waitForExistence(timeout:12))
+        XCTAssertTrue(tile.label.contains("Przeczytano"))
+        tap("course-style1")
+        XCTAssertTrue(app.buttons["Dodaj do Dzisiaj"].waitForExistence(timeout:10))
+        shot("Koszula")
+        tap("Spis treści")
+        app.buttons.matching(NSPredicate(format:"label BEGINSWITH '1. '")).firstMatch.tap()
+        sleep(1)
+        app.navigationBars.buttons.firstMatch.tap()
+        XCTAssertTrue(tile.waitForExistence(timeout:8))
+        XCTAssertTrue(tile.label.contains("Przeczytano"))
+        XCTAssertFalse(tile.label.contains("Rozdział 1"))
+        shot("PoCofnieciu")
+        app.terminate()
+        app.launch()
+        XCTAssertTrue(tile.waitForExistence(timeout:12))
+        XCTAssertTrue(tile.label.contains("Przeczytano"))
+        tap("Kariera")
+        tap("path-sales")
+        shot("Sciezka")
+        app.swipeUp(velocity:.fast)
+        app.swipeUp(velocity:.fast)
+        shot("KoniecSciezki")
     }
 }

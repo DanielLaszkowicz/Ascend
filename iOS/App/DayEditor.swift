@@ -41,7 +41,7 @@ extension Academy {
         }
     }
     private func rowIsDone(_ t:DayItem)->Bool {
-        t.exercise ? journal.records[t.course]?.practiced == true:t.done
+        journal.row(t,ProgressData()).done
     }
 }
 private extension UNNotificationTrigger {
@@ -83,6 +83,7 @@ struct TaskEditor:View {
         if t.id.hasPrefix("mission-"),let old=j.book.entries.values.first(where:{$0.mission==t.mission && $0.day==t.day && $0.id != t.id && !$0.skipped}){
             j.book.skip(old)
         }
+        if t.courseStep != nil {t.minutes=j.book.entries[t.id]?.minutes ?? t.minutes}
         j.book.put(t,scope:range)
         school.journal=j
         school.rescheduleAlerts(request:t.reminder)
@@ -107,6 +108,7 @@ struct TaskEditor:View {
                 }
                 if existing || t.exercise {
                     Section {
+                        LabeledContent("Źródło",value:t.source)
                         if !t.notes.isEmpty {Text(t.notes).lineSpacing(4)}
                         if let c=school.catalog.courses.first(where:{$0.id==t.course}) {
                             NavigationLink{CourseReader(c:c,resume:true)}label:{Label(c.title,systemImage:"book")}
@@ -116,11 +118,11 @@ struct TaskEditor:View {
                             Text("Zmiana terminu dotyczy planera. Widżet nadal pokazuje kroki programu Ascend.").font(.footnote).foregroundStyle(DS.detail)
                         }
                         if existing {
-                            Button(t.done ? "Cofnij wykonanie":"Oznacz jako wykonane"){
+                            if t.courseStep==nil {Button(t.done ? "Cofnij wykonanie":"Oznacz jako wykonane"){
                                 if let m=t.mission {player.change{$0.mark(m,!original.done,.live,Date())}}
                                 else {school.journal.toggle(original,now:Date())}
                                 school.rescheduleAlerts();dismiss()
-                            }
+                            }}
                             Button("Ustaw jako priorytet"){school.journal.book.pin(t.id,original.day);dismiss()}
                         }
                     }
@@ -130,14 +132,14 @@ struct TaskEditor:View {
                 }
                 Section {
                     DisclosureGroup("Więcej opcji",isExpanded:$advanced) {
-                        Stepper("\(t.minutes) min",value:$t.minutes,in:1...480)
+                        if t.courseStep==nil {Stepper("\(t.minutes) min",value:$t.minutes,in:1...480)}
                         Toggle("Priorytet",isOn:$t.priority)
                         Toggle("Ustal godzinę",isOn:Binding(get:{t.clock != nil},set:{v in t.clock=v ? 540:nil;if !v {t.reminder=false}}))
                         if t.clock != nil {
                             DatePicker("Godzina",selection:clockBinding,displayedComponents:.hourAndMinute)
                             if t.mission==nil {Toggle("Przypomnienie",isOn:$t.reminder)}
                         }
-                        if !t.exercise && t.mission==nil && (t.series==nil || range != .one) {
+                        if t.courseStep==nil && !t.exercise && t.mission==nil && (t.series==nil || range != .one) {
                             Picker("Powtarzaj",selection:$t.rule){
                                 ForEach(Frequency.allCases.filter{t.series==nil || $0 != .once},id:\.self){Text($0.rawValue)}
                             }
@@ -146,7 +148,7 @@ struct TaskEditor:View {
                             if t.rule == .weekly {Stepper("\(min(7,t.interval)) razy w tygodniu",value:$t.interval,in:1...7)}
                         }
                         TextField("Powiązany cel",text:$t.goal)
-                        if !t.exercise && t.mission==nil {CoursePicker(id:$t.course)}
+                        if t.courseStep==nil && !t.exercise && t.mission==nil {CoursePicker(id:$t.course)}
                         TextField("Notatka",text:$t.notes,axis:.vertical)
                     }
                 }

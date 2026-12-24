@@ -113,6 +113,76 @@ import Foundation
     precondition(before.list.filter{$0.id != quick.id}==after.list.filter{$0.id != quick.id})
     precondition(!preview.suggestions(after,budget:5).contains{$0.id==quick.id})
     print("OK · ukończenie propozycji na 5 minut nie zmienia pozostałych zadań")
+    var record=Record()
+    record.read=true
+    record.location=BookmarkPosition()
+    precondition(record.readingProgress==1 && record.status=="Przeczytano")
+    record.remember(BookmarkPosition(chapter:"x",progress:0.1),completed:false)
+    precondition(record.readingProgress==1 && record.location.progress==0.1)
+    record.restart()
+    precondition(record.readingProgress==0 && !record.readingCompleted && c.resumeLabel(record)=="Rozpocznij")
+    record.remember(BookmarkPosition(chapter:"3",progress:0.65),completed:false)
+    record.remember(BookmarkPosition(chapter:"1",progress:0.2),completed:false)
+    precondition(record.readingProgress==0.65 && record.lastReadingPosition.chapter=="1")
+    preview.journal=Journal()
+    preview.journal.records[c.id]=record
+    preview.prepare(d,ProgressData(),LocalDay.date(d))
+    let proposal=preview.snapshot(d,ProgressData(),LocalDay.date(d))
+    precondition(proposal.focus?.suggestion==true && proposal.summary=="Zaplanuj swój dzień")
+    precondition(!preview.journal.rank(catalog,seed:0).contains(c))
+    preview.scheduleCourse(c,day:d,from:d)
+    preview.scheduleCourse(c,day:d,from:d)
+    let added=preview.snapshot(d,ProgressData(),LocalDay.date(d))
+    precondition(added.list.count==1 && added.focus?.id==added.list.first?.id && added.pending.first?.minutes==c.remaining(record))
+    preview.update(c){$0.remember(BookmarkPosition(progress:1),completed:true)}
+    precondition(preview.snapshot(d,ProgressData(),LocalDay.date(d)).allDone)
+    preview.scheduleCourse(c,day:d,from:d)
+    preview.scheduleCourse(c,day:d,from:d)
+    let withPractice=preview.snapshot(d,ProgressData(),LocalDay.date(d))
+    precondition(withPractice.pending.count==1 && withPractice.summary=="1 z 2 wykonane · pozostało \(c.practice) min")
+    precondition(preview.journal.exerciseStatus(c.id) == .planned)
+    preview.journal.toggle(withPractice.pending[0],now:LocalDay.date(d))
+    preview.update(c){$0.attempts=[1];$0.finished=LocalDay.date(d)}
+    let reloaded=Academy(defaults:ud,catalog:catalog)
+    precondition(reloaded.done(catalog.path(c)!)==1 && reloaded.journal.exerciseStatus(c.id) == .done)
+    precondition(reloaded.snapshot(d,ProgressData(),LocalDay.date(d)).summary=="Plan dnia ukończony ✓")
+    var feed=Journal()
+    feed.records[c.id]=Record();feed.records[c.id]?.read=true
+    feed.impressions=["hair1":[Date(),Date(),Date()]]
+    feed.votes["style1"] = -1
+    let ids=feed.rank(catalog,seed:0).map(\.id)
+    precondition(Set(ids).isDisjoint(with:[c.id,"hair1","style1"]))
+    for course in catalog.courses {feed.records[course.id,default:Record()].finished=Date()}
+    precondition(feed.rank(catalog,seed:0).isEmpty)
+    var context=Journal()
+    let am=DayItem(title:"Rano",day:d,part:.morning)
+    let pm=DayItem(title:"Wieczór",day:d,part:.evening)
+    precondition(context.chooseFocus([am,pm],d,catalog,part:.evening)==pm.id)
+    context.book.pin(am.id,d)
+    precondition(context.chooseFocus([am,pm],d,catalog,part:.evening)==am.id)
+    let custom=DayItem(title:"Sprawdź, co leży źle",day:d,minutes:-5)
+    precondition(custom.displayName==custom.title)
+    preview.journal=Journal();preview.journal.book.put(custom)
+    precondition(preview.snapshot(d,ProgressData(),LocalDay.date(d)).summary=="1 zadanie · czas nieokreślony")
+    precondition(LocalDay.add(7,"2026-01-30")=="2026-02-06")
+    print("OK 2.1.1 · pozycja i postęp, restart, rekomendacje, propozycja, liczniki, plan, praktyka, quiz, ścieżka, priorytet")
+    preview.journal=Journal()
+    preview.journal.goals=["sales"]
+    preview.journal.interests=["style"]
+    preview.prepare(d,ProgressData(),LocalDay.date(d))
+    let reads=preview.snapshot(d,ProgressData(),LocalDay.date(d)).insights
+    precondition(reads.map{$0.area ?? ""}==["sales","style"])
+    preview.journal.articlesRead=[reads[0].id]
+    preview.prepare(d,ProgressData(),LocalDay.date(d))
+    precondition(preview.snapshot(d,ProgressData(),LocalDay.date(d)).insights.map(\.id)==reads.map(\.id))
+    preview.prepare(tomorrow,ProgressData(),LocalDay.date(tomorrow))
+    precondition(!preview.snapshot(tomorrow,ProgressData(),LocalDay.date(tomorrow)).insights.map(\.id).contains(reads[0].id))
+    var rotation=ProgressData()
+    rotation.start=d
+    rotation.freeze(a,LocalDay.date(d))
+    rotation.freeze(a,LocalDay.date(tomorrow))
+    precondition(rotation.agenda[d] != rotation.agenda[tomorrow])
+    print("OK 2.1.1 · cele, zainteresowania, stałe materiały dnia, rotacja misji i artykułów")
     var read=Record()
     read.location.progress=1
     precondition(c.resumeLabel(read)=="Przejdź do ćwiczenia")

@@ -52,21 +52,21 @@ struct CourseTile:View {
             CourseReader(c:c,resume:resume)
         } label:{
             VStack(alignment:.leading,spacing:4){
-                Text((path?.category.uppercased() ?? "")+"  ·  \(c.minutes) min  ·  \(c.count) rozdz.")
+                Text((path?.category.uppercased() ?? "")+"  ·  "+c.durationLabel(record))
                     .font(.caption.weight(.semibold)).tracking(0.7).foregroundStyle(ink).padding(.trailing,34)
                 row {
                     VStack(alignment:.leading,spacing:9) {
                         Text(c.title).font(.system(size:title*(feature ? 1.16:1),weight:.semibold)).tracking(-0.45)
                         if resume,let r=record {
-                            Text(path?.title ?? "").font(.subheadline)
-                            let n=Int(r.location.chapter.split(separator:"-").last ?? "1") ?? 1
-                            if c.headings.indices.contains(n-1) {
-                                Text("\(n). "+c.headings[n-1]).font(.subheadline).foregroundStyle(Color(white:0.77))
+                            if r.readingCompleted {
+                                Text(!r.practiced ? c.exercisePrompt:r.quizStatus ? "Podsumuj naukę i zakończ kurs.":"Odpowiedz na pytania z kursu.").font(.subheadline).foregroundStyle(DS.detail)
+                            } else {
+                                Text(path?.title ?? "").font(.subheadline)
+                                if let n=Int(r.lastReadingPosition.chapter.split(separator:"-").last ?? ""), (1...c.count).contains(n) {
+                                    Text("Rozdział \(n) z \(c.count)").font(.subheadline).foregroundStyle(DS.detail)
+                                }
                             }
                             Label(c.resumeLabel(r),systemImage:"arrow.right").font(.caption.bold()).foregroundStyle(ink)
-                            if !r.read && r.location.progress<0.999 {
-                                Text("Pozostało ok. \(max(1,Int(ceil(Double(c.minutes)*(1-r.location.progress))))) min").font(.caption).foregroundStyle(DS.detail)
-                            }
                         } else {
                             Text(c.goal).font(.callout).foregroundStyle(DS.detail)
                             if c.deep {Text("Pogłębienie").font(.caption.bold()).foregroundStyle(ink)}
@@ -74,10 +74,12 @@ struct CourseTile:View {
                     }.frame(maxWidth:.infinity,alignment:.leading).fixedSize(horizontal:false,vertical:true).padding(.top,vertical ? 0:14)
                     Plate(name:c.art,size:resume ? 110:feature ? 190:164).padding(.trailing,vertical ? 0:-10)
                 }
-                if let record {
+                if let record,record.readingProgress>0 {
                     HStack {
-                        ProgressView(value:record.location.progress).tint(ink)
-                        Text(record.finished == nil && !record.read ? record.location.progress.formatted(.percent.precision(.fractionLength(0))):record.status).font(.caption)
+                        ProgressView(value:record.readingProgress).tint(ink)
+                        if record.readingCompleted {
+                            Label(record.status,systemImage:"checkmark").font(.caption)
+                        }else {Text(record.readingProgress.formatted(.percent.precision(.fractionLength(0)))).font(.caption)}
                     }
                 }
             }.multilineTextAlignment(.leading).padding(19)
@@ -130,7 +132,7 @@ struct Curriculum:View {
                 Text("Od podstaw · \(list.map(\.minutes).reduce(0,+)) min czytania").foregroundStyle(.secondary)
                 ProgressView(value:Double(school.done(t)),total:Double(max(1,list.count))){Text("Ukończone kursy  \(school.done(t)) / \(list.count)")}
                 if let current {
-                    NavigationLink(school.journal.records[current.id] == nil ? "Rozpocznij kurs":"Kontynuuj naukę"){CourseReader(c:current)}
+                    NavigationLink(school.journal.records[current.id].map{current.resumeLabel($0)} ?? "Rozpocznij kurs"){CourseReader(c:current,resume:true)}
                         .buttonStyle(.borderedProminent).foregroundStyle(.black).accessibilityIdentifier("start")
                 }
                 Text("Kolejność jest dowolna. Pierwsze lekcje wprowadzają pojęcia używane w dalszych ćwiczeniach.").font(.subheadline).foregroundStyle(.secondary)
@@ -143,7 +145,7 @@ struct Curriculum:View {
                             Image(systemName:school.journal.complete(c) ? "checkmark.circle.fill":"\(i+1).circle").font(.title2)
                             VStack(alignment:.leading,spacing:5){
                                 Text(c.title).font(.headline)
-                                Text("\(c.minutes) min · "+(school.journal.records[c.id]?.status ?? c.level)).font(.caption)
+                                Text(school.journal.records[c.id].map{$0.readingCompleted ? $0.status:c.durationLabel($0)} ?? c.durationLabel(nil)).font(.caption)
                             }
                             Spacer()
                             Image(systemName:"chevron.right")
@@ -151,7 +153,7 @@ struct Curriculum:View {
                     }
                 }
             }.padding(22)
-        }.navigationTitle(t.category).navigationBarTitleDisplayMode(.inline)
+        }.safeAreaPadding(.bottom,16).plannerScrollEdge().navigationTitle(t.category).navigationBarTitleDisplayMode(.inline)
     }
 }
 struct Discover:View {
@@ -165,10 +167,10 @@ struct Discover:View {
         let selected=tracks.indices.contains(group-1) ? tracks[group-1]:nil
         let list=selected.map{school.catalog.list($0.id)} ?? school.catalog.courses
         let current=school.journal.latest(list)
-        let rankedIDs=Set(ranked.map(\.id))
-        let picks=Array(ranked.filter{(selected == nil || selected?.id==$0.track) && $0 != current && !school.journal.complete($0) && (school.journal.votes[$0.id] ?? 0) > -2}.prefix(3))
-        let ordered = selected == nil ? ranked + list.filter{!rankedIDs.contains($0.id)} : list
-        let more=ordered.filter{$0 != current && !picks.contains($0) && (school.journal.votes[$0.id] ?? 0) > -2}
+        let picks=Array(ranked.filter{(selected == nil || selected?.id==$0.track) && $0 != current && school.journal.eligible($0)}.prefix(3))
+        let ordered = selected == nil ? ranked:list
+        let more=ordered.filter{$0 != current && !picks.contains($0) && school.journal.eligible($0)}
+        let reviews=list.filter{$0 != current && school.journal.records[$0.id]?.readingCompleted==true && (school.journal.votes[$0.id] ?? 0) >= 0}
         VStack(spacing:10){
             PageHeader(title:"Odkrywaj",magazine:true){
                 NavigationLink{CourseLibrary()}label:{Image(systemName:"magnifyingglass").headerIcon()}.accessibilityLabel("Szukaj")
@@ -188,7 +190,12 @@ struct Discover:View {
                     if let selected {TrackLink(t:selected)}
                     if !picks.isEmpty {
                         Text("Polecane dla Ciebie").font(DS.section)
-                        ForEach(picks){c in CourseTile(c:c,feature:current==nil && selected==nil && picks.first==c)}
+                        ForEach(picks){c in CourseTile(c:c,feature:current==nil && selected==nil && picks.first==c)
+                            .task(id:c.id){
+                                try? await Task.sleep(for:.milliseconds(800))
+                                if !Task.isCancelled {school.impression(c.id)}
+                            }
+                        }
                     }
                     if selected==nil && !tracks.isEmpty {
                         Text("Ścieżki rozwoju").font(DS.section)
@@ -200,11 +207,18 @@ struct Discover:View {
                         Text("Odkrywaj więcej").font(DS.section)
                         ForEach(more){c in CourseTile(c:c)}
                     }
+                    if !reviews.isEmpty {
+                        Text("Powtórki").font(DS.section)
+                        ForEach(reviews){c in CourseTile(c:c)}
+                    }
                     NavigationLink("Biblioteka artykułów"){Shelf()}
                 }.padding(.horizontal,DS.inset).padding(.vertical,12)
-            }.plannerScrollEdge().id(group).transition(.opacity).refreshable{seed+=1;ranked=school.journal.rank(school.catalog,seed:seed)}
+            }.safeAreaPadding(.bottom,16).plannerScrollEdge().id(group).transition(.opacity).refreshable{seed+=1;ranked=school.journal.rank(school.catalog,seed:seed)}
         }.background(DS.background.ignoresSafeArea()).toolbarBackground(.visible,for:.tabBar).toolbar(.hidden,for:.navigationBar)
         .onAppear{if ranked.isEmpty {ranked=school.journal.rank(school.catalog,seed:seed)}}
+        .onChange(of:school.journal.votes){_,_ in ranked=school.journal.rank(school.catalog,seed:seed)}
+        .onChange(of:school.journal.goals){_,_ in ranked=school.journal.rank(school.catalog,seed:seed)}
+        .onChange(of:school.journal.interests){_,_ in ranked=school.journal.rank(school.catalog,seed:seed)}
         .animation(reduced ? nil:.easeOut(duration:0.18),value:group)
         .sensoryFeedback(.selection,trigger:group)
     }
@@ -225,7 +239,7 @@ struct CourseLibrary:View {
                 if list.isEmpty{ContentUnavailableView(saved ? "Brak zapisanych kursów":"Brak wyników",systemImage:"books.vertical")}
                 ForEach(list){c in CourseTile(c:c)}
             }.padding(17)
-        }.navigationTitle(saved ? "Zakładki":"Kursy").searchable(text:$query,prompt:"Szukaj kursu lub ścieżki")
+        }.safeAreaPadding(.bottom,16).plannerScrollEdge().navigationTitle(saved ? "Zakładki":"Kursy").searchable(text:$query,prompt:"Szukaj kursu lub ścieżki")
     }
 }
 
@@ -237,7 +251,7 @@ struct ShortReads:View{
             LazyVStack(spacing:16){
                 ForEach(cards){card in EditorialBlock(c:card){selected=card}}
             }.padding(17)
-        }.navigationTitle("Krótkie lekcje").sheet(item:$selected){Reader(card:$0)}
+        }.safeAreaPadding(.bottom,16).plannerScrollEdge().navigationTitle("Krótkie lekcje").sheet(item:$selected){Reader(card:$0)}
     }
 }
 struct StudyHistory:View {
@@ -291,7 +305,7 @@ struct StudyHistory:View {
                     }
                 }
             }
-        }.navigationTitle("Nauka").navigationBarTitleDisplayMode(.inline)
+        }.safeAreaPadding(.bottom,16).plannerScrollEdge().navigationTitle("Nauka").navigationBarTitleDisplayMode(.inline)
     }
     private func toggle(_ name:String,_ id:String,_ ids:Binding<Set<String>>)->some View {
         Toggle(name,isOn:Binding(get:{ids.wrappedValue.contains(id)},set:{yes in

@@ -295,6 +295,12 @@ struct Reader:View {
                     if let id=school.related[card.id],let c=school.catalog.courses.first(where:{$0.id==id}) {
                         NavigationLink {CourseReader(c:c)} label:{Label("Powiązany kurs · "+c.title,systemImage:"book")}
                     }
+                    let read=school.journal.articlesRead?.contains(card.id)==true
+                    Button(read ? "Cofnij przeczytanie":"Oznacz jako przeczytane"){
+                        var ids=school.journal.articlesRead ?? []
+                        if read {ids.remove(card.id)}else{ids.insert(card.id)}
+                        school.journal.articlesRead=ids
+                    }.sensoryFeedback(.selection,trigger:read)
                     DisclosureGroup("Źródła i kontekst"){
                         ForEach(Atlas.live.sources.filter{card.sources?.contains($0.id)==true}) { src in
                             if let url=src.url.flatMap({URL(string:$0)}) {Link(src.label,destination:url).padding(.vertical,8)}
@@ -351,7 +357,7 @@ struct Shelf:View {
                             EditorialBlock(c:c){selection=c}
                         }
                     }.padding(.horizontal,17).padding(.bottom,32)
-                }.id(filter).scrollDismissesKeyboard(.immediately)
+                }.plannerScrollEdge().id(filter).scrollDismissesKeyboard(.immediately)
             }
         }.background(.black).navigationTitle("Biblioteka").navigationBarTitleDisplayMode(.inline)
         .sheet(item:$selection){Reader(card:$0)}

@@ -16,7 +16,8 @@
     "Jedno mycie jako punkt odniesienia",
     "Co z obserwacji wynika dla cięcia"
    ],
-   "practice": 5
+   "practice": 5,
+   "prompt": "Obejrzyj przód, skronie i koronę."
   },
   {
    "id": "hair2",
@@ -34,7 +35,8 @@
     "Gdzie wędruje wzrok",
     "Jak przełożyć obraz na wizytę"
    ],
-   "practice": 8
+   "practice": 8,
+   "prompt": "Zrób zdjęcie bazowe, wersję z odsłoniętym czołem i wersję z wygładzonymi bokami."
   },
   {
    "id": "hair3",
@@ -52,7 +54,8 @@
     "Uzgodnij plan w lustrze",
     "Ostatnie pięć minut wizyty"
    ],
-   "practice": 4
+   "practice": 4,
+   "prompt": "Nagraj krótką wiadomość do fryzjera."
   },
   {
    "id": "hair4",
@@ -74,7 +77,8 @@
     "Jak zbudować krótszą wersję rutyny",
     "Co zrobić, kiedy próby dają sprzeczne wyniki"
    ],
-   "practice": 6
+   "practice": 6,
+   "prompt": "Na suchych włosach przećwicz dłonią dwa kierunki przodu."
   },
   {
    "id": "hair5",
@@ -92,7 +96,8 @@
     "Porcja i miejsce pierwszego kontaktu",
     "Test w zwykłym dniu pracy"
    ],
-   "practice": 5
+   "practice": 5,
+   "prompt": "Odczytaj instrukcję swojego produktu."
   },
   {
    "id": "style1",
@@ -110,7 +115,8 @@
     "Rękawy przy zegarku i przy biurku",
     "Dół koszuli i ostateczna decyzja"
    ],
-   "practice": 6
+   "practice": 6,
+   "prompt": "Zapnij koszulę, usiądź, wyciągnij ręce i sięgnij po telefon."
   },
   {
    "id": "style2",
@@ -128,7 +134,8 @@
     "Dlaczego dwie pary o tej samej długości leżą inaczej",
     "Dwie pary butów i jedna poprawka"
    ],
-   "practice": 7
+   "practice": 7,
+   "prompt": "Załóż te same spodnie z dwoma rodzajami butów."
   },
   {
    "id": "style3",
@@ -146,7 +153,8 @@
     "Faktura, którą widać z drugiego końca pokoju",
     "Trzy wersje na ten sam dzień"
    ],
-   "practice": 6
+   "practice": 6,
+   "prompt": "Zmień spodnie z jasnych na ciemne."
   },
   {
    "id": "style4",
@@ -168,7 +176,8 @@
     "Poniedziałek bez decyzji w ostatniej chwili",
     "Kiedy zmienia się miejsce pracy"
    ],
-   "practice": 10
+   "practice": 10,
+   "prompt": "Rozpisz ubrania na pięć kolejnych dni pracy."
   },
   {
    "id": "style5",
@@ -186,7 +195,8 @@
     "Trzy kołnierze przy jednej szyi",
     "Co widać po zdjęciu płaszcza"
    ],
-   "practice": 6
+   "practice": 6,
+   "prompt": "Załóż sweter i płaszcz."
   },
   {
    "id": "sales1",
@@ -204,7 +214,8 @@
     "Oddziel warunek konieczny od preferencji",
     "Sprawdź, z czym naprawdę konkurujesz"
    ],
-   "practice": 5
+   "practice": 5,
+   "prompt": "Odtwórz z pamięci ostatnią rozmowę bez danych osobowych."
   },
   {
    "id": "sales2",
@@ -222,7 +233,8 @@
     "Daj klientowi wpływ na przebieg",
     "Wiarygodność w trudnym otwarciu"
    ],
-   "practice": 4
+   "practice": 4,
+   "prompt": "Nagraj własny głos w dwóch wersjach otwarcia zamówionej rozmowy."
   },
   {
    "id": "sales3",
@@ -240,7 +252,8 @@
     "Zapisz to, co zmienia rekomendację",
     "Co zrobić, kiedy źle zrozumiesz"
    ],
-   "practice": 6
+   "practice": 6,
+   "prompt": "Napisz zdanie klienta o opóźnionych wiadomościach."
   },
   {
    "id": "sales4",
@@ -259,7 +272,8 @@
     "Konsekwencje bez wyolbrzymiania",
     "Wartość rozwiązania i próba"
    ],
-   "practice": 7
+   "practice": 7,
+   "prompt": "Wyobraź sobie salon, w którym dwie osoby umawiają klientów w telefonach."
   },
   {
    "id": "sales5",
@@ -278,7 +292,8 @@
     "Oddziel czas od pieniędzy",
     "Zaproponuj próbę z kryterium przerwania"
    ],
-   "practice": 5
+   "practice": 5,
+   "prompt": "Przyjmij 24 proste odbiory po 1,5 minuty oszczędności, pięć minut kontroli i trzy nowe telefony po dwie minuty."
   },
   {
    "id": "sales6",
@@ -297,7 +312,8 @@
     "Oddaj ster osobie, która będzie używać produktu",
     "Przygotuj krótkie podsumowanie dla nieobecnych"
    ],
-   "practice": 7
+   "practice": 7,
+   "prompt": "Wybierz funkcję telefonu."
   },
   {
    "id": "sales7",
@@ -319,7 +335,8 @@
     "Negocjacje z właścicielem firmy",
     "Zamknij wątek z jasnym wynikiem"
    ],
-   "practice": 9
+   "practice": 9,
+   "prompt": "Nagraj trzy odpowiedzi na „u konkurencji mam 20 zł taniej”."
   },
   {
    "id": "sales8",
@@ -338,7 +355,8 @@
     "„Muszę się zastanowić”",
     "Sprawdź, co ma się wydarzyć po rozmowie"
    ],
-   "practice": 5
+   "practice": 5,
+   "prompt": "Odegraj rozmowę o zakupie telefonu."
   },
   {
    "id": "sales9",
@@ -357,7 +375,8 @@
     "Policz cenę całego wyboru",
     "Daj klientowi prosty wybór"
    ],
-   "practice": 6
+   "practice": 6,
+   "prompt": "Przygotuj dwie propozycje dla osoby montującej film o objętości 420 GB."
   },
   {
    "id": "sales10",
@@ -376,7 +395,8 @@
     "Odtwórz moment zwrotny",
     "Zmień jeden warunek i sprawdź elastyczność"
    ],
-   "practice": 8
+   "practice": 8,
+   "prompt": "Odegraj jeden scenariusz i zanotuj najważniejszy fragment."
   },
   {
    "id": "talk1",
@@ -395,7 +415,8 @@
     "Kiedy odpuścić",
     "Jak wrócić do znajomości"
    ],
-   "practice": 4
+   "practice": 4,
+   "prompt": "Do zdania „Przyszedłem dla siostry, otwiera pracownię” dopisz dwa różne pytania i jedno krótkie zdanie o sobie."
   },
   {
    "id": "talk2",
@@ -414,7 +435,8 @@
     "Jak uznać emocje bez wydawania wyroku",
     "Ustal swoją rolę"
    ],
-   "practice": 5
+   "practice": 5,
+   "prompt": "Do zdania „Mam dość tej pracy” zapisz dwie możliwe przyczyny."
   },
   {
    "id": "talk3",
@@ -433,7 +455,8 @@
     "Gdy wcześniej powiedziałeś „tak”",
     "Sprawdź, czy umiesz przyjąć odmowę"
    ],
-   "practice": 5
+   "practice": 5,
+   "prompt": "Napisz odmowę, odroczenie do konkretnej godziny i ograniczoną propozycję pomocy."
   },
   {
    "id": "talk4",
@@ -455,7 +478,8 @@
     "Ustalenie odporne na kolejny skrót",
     "Przenieś metodę do innej sytuacji"
    ],
-   "practice": 9
+   "practice": 9,
+   "prompt": "Napisz pierwszą wiadomość dotyczącą rezerwacji."
   },
   {
    "id": "talk5",
@@ -474,7 +498,8 @@
     "Wpływ, który możesz uzasadnić",
     "Zrób miejsce na wyjaśnienie"
    ],
-   "practice": 6
+   "practice": 6,
+   "prompt": "Przerób „więcej profesjonalizmu” na wypowiedź o konkretnym zdarzeniu."
   },
   {
    "id": "lift1",
@@ -493,7 +518,8 @@
     "Pierwsza wizyta krok po kroku",
     "Co zabrać na drugi trening"
    ],
-   "practice": 6
+   "practice": 6,
+   "prompt": "Wpisz dwa terminy, dojazdy i termin rezerwowy."
   },
   {
    "id": "lift2",
@@ -511,7 +537,8 @@
     "Pompka przy ścianie",
     "Jak poprosić o użyteczną korektę"
    ],
-   "practice": 4
+   "practice": 4,
+   "prompt": "Wybierz wstawanie lub pompkę."
   },
   {
    "id": "lift3",
@@ -530,7 +557,8 @@
     "Dlaczego kończysz?",
     "Decyzja przed następną wizytą"
    ],
-   "practice": 5
+   "practice": 5,
+   "prompt": "Zapisz dwie wersje serii dwunastu powtórzeń."
   },
   {
    "id": "lift4",
@@ -552,7 +580,8 @@
     "Jak zauważyć pozorny zastój",
     "Decyzja, którą da się sprawdzić"
    ],
-   "practice": 8
+   "practice": 8,
+   "prompt": "Rozpisz cztery spotkania Kuby."
   },
   {
    "id": "lift5",
@@ -571,7 +600,8 @@
     "Wybierz jeden ruch do porównania",
     "Umowa na kolejne cztery tygodnie"
    ],
-   "practice": 7
+   "practice": 7,
+   "prompt": "Zaznacz wykonane i pominięte wizyty."
   }
  ],
  "tracks": [
