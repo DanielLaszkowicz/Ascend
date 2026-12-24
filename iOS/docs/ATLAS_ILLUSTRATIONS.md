@@ -1,0 +1,2 @@
+# Ilustracje
+EditorialStore odczytuje manifest Editorial2A i buforuje pliki 320 i 480 px. Obiekty atlas-price, atlas-case i atlas-scales powstały osobno na przezroczystym tle. Oryginały są w Atlas/Originals, wersje 336 i 504 px w Assets.xcassets. Atlas korzysta z istniejących motywów aparatu, swetra, hantli i kawy. Przy dodawaniu ilustracji nadaj jej stałe ID, sprawdź przezroczyste marginesy i dodaj je do testu zasobów. Małe symbole to SF Symbols.
