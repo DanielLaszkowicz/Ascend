@@ -51,3 +51,7 @@ Sekcja zawiera lokalny katalog z 22.12.2026. Ceny pochodzą z ofert DOZ i cennik
 Odkrywaj zawiera przewijane karty, kategorie oraz dostęp do pełnej biblioteki pod lupą i zakładką. W Ascend wybierz temat z planu dnia i otwórz go dolnym przyciskiem. Ikona warstw otwiera pełne drzewo. Połączenia na ekranie skrótu grupują dzisiejsze tematy. Właściwe wymagania sprawdzisz w pełnym drzewie.
 
 Odkrywaj zawiera 89 artykułów offline. Przewijaj pionowo i stuknij blok, aby przeczytać tekst. Źródła znajdziesz po rozwinięciu sekcji pod tekstem.
+
+## Atlas kompetencji w 2.2
+
+W zakładce Ascend stuknij obszar, symbol kompetencji i strzałkę w panelu. Możesz też wyszukać nazwę lupką. Celownik przywraca środek, dłuższe przytrzymanie pozwala wrócić do całej mapy albo ostatniej kompetencji. W Warstwach są filtry, lista i starsze tematy. W szczegółach kompetencji można otworzyć kurs i zaplanować praktykę. [Checkpoint 2.2](docs/ASCEND_2_2_CHECKPOINT.md) zawiera opis implementacji i wyniki testów.

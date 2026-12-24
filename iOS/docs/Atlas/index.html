@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ascend 2.2 · Mapa rozwoju</title>
+<style>
+*{box-sizing:border-box}body{background:#08090a;color:#f5f5f7;max-width:1120px;padding:4vw;margin:auto;font:17px/1.5 system-ui}
+h1{font-size:clamp(34px,6vw,66px);letter-spacing:-.05em;line-height:1.04;margin:.4em 0}small,a{color:#f59d43}
+p{color:#b6b6be;max-width:68ch}main{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:36px 0}
+img,video{width:100%;border-radius:20px;border:1px solid #343438;display:block;margin:12px auto}
+video{max-width:380px}section{display:grid;grid-template-columns:1fr 1fr;gap:6vw;border-top:1px solid #343438;padding:24px 0}
+section img{max-width:330px}h2{letter-spacing:-.03em}a{text-decoration:none}a:hover{text-decoration:underline}figure{margin:0}
+@media(max-width:680px){main{grid-template-columns:1fr}section{grid-template-columns:1fr}}
+</style>
+<small>ASCEND 2.2　 /　 IPHONE 16 PRO MAX</small>
+<h1>Mapa rozwoju</h1>
+<p>Od pięciu obszarów do ćwiczenia w planie dnia. Wybierz zrzut, żeby obejrzeć go w pełnej rozdzielczości.</p>
+<main id="three"></main>
+<section><div><h2>Od mapy do praktyki</h2><p>Nagranie z symulatora pokazuje wejście do Atlasu, przesunięcie grafu, wybór kompetencji, czytnik kursu i powrót. Przerwy między gestami wynikają z automatyzacji testu.</p><a href="QA/Atlas.mp4">Otwórz nagranie ↗</a></div><video controls playsinline preload="metadata" src="QA/Atlas.mp4"></video></section>
+<h2>Porównanie z opisem</h2>
+<p>Trzy pliki PNG wymienione w specyfikacji były niedostępne. Lewa kolumna zawiera wymagania z opisów kompozycji w sekcjach 11–13. Po prawej są zrzuty z aplikacji.</p>
+<div id="compare"></div>
+<h2>Galeria testowa</h2><main id="gallery"></main>
+<script>
+const frames=[["01-atlas","25% · Cała mapa","Aparat i sweter u góry, aktówka na środku, hantla i kawa u dołu. Zaznaczenie widoczne po powrocie do całego grafu."],["03-career","60% · Kariera","Aktówka nad mikrofonem i wagą. Niżej słuchawki, symbole umiejętności i zaznaczona metka. Panel prowadzi do Sprzedaży konsultacyjnej."],["05-price","100% · Obiekcje cenowe","Pośrodku metka, dookoła Sprzedaż, Negocjacje, Słuchanie i Relacje. Licznik pochodzi z trzech powiązanych kursów."]]
+function shot([file,title]){return '<figure><a href="QA/'+file+'.png">'+title+'<img alt="'+title+'" src="QA/'+file+'.png"></a></figure>'}
+document.querySelector('#three').innerHTML=frames.map(shot).join('')
+document.querySelector('#compare').innerHTML=frames.map(f=>'<section><div><h2>'+f[1]+'</h2><p>'+f[2]+'</p></div>'+shot([f[0],"Implementacja"])+'</section>').join('')
+document.querySelector('#gallery').innerHTML=[["02-transition","40%"],["04-transition","80%"],["06-listen","Słuchanie"],["07-detail","Szczegóły"],["08-search","Wyszukiwanie"],["09-layers","Warstwy"],["10-progress","Postęp · profil testowy"],["11-filter","Dostępne do nauki"],["12-return","Powrót z kursu"],["13-first-launch","Pierwsze wejście"],["14-course","Czytnik"],["15-practice","Dzisiaj"]].map(shot).join('')
+</script></html>
