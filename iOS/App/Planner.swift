@@ -50,6 +50,7 @@ struct DayItem:Identifiable,Codable,Equatable {
     var until:String?
     var mission:String?
     var courseStep:String?
+    var skillID:String?
     var suggestion:Bool {id.hasPrefix("study-")}
     var duration:String {minutes>0 ? "\(minutes) min":"Czas nieokreślony"}
     var displayName:String {
