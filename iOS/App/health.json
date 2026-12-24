@@ -1,0 +1,228 @@
+[
+  {
+    "group": 0,
+    "title": "Moje Zdrowie",
+    "tag": "Profilaktyka od 20 lat",
+    "price": "0 zł",
+    "product": "NFZ · przez wybraną przychodnię POZ",
+    "plus": "W wieku 20–49 lat bilans przysługuje co 5 lat. Obejmuje morfologię, glukozę, kreatyninę z eGFR, lipidogram, TSH i ogólne badanie moczu. Dla osób w wieku 20–40 lat także lipoproteina(a) raz w życiu w programie.",
+    "minus": "Zakres dodatkowy zależy od ankiety. Jeśli masz objawy, umów wizytę bez czekania na kolejny bilans.",
+    "ask": "Wypełnij ankietę w IKP, mojeIKP lub w POZ. Ustal termin pobrania i omówienia wyników z przychodnią.",
+    "market": "https://pacjent.gov.pl/program-moje-zdrowie/",
+    "sources": [
+      "https://pacjent.gov.pl/program-moje-zdrowie/"
+    ]
+  },
+  {
+    "group": 0,
+    "title": "Morfologia krwi",
+    "tag": "W bilansie NFZ",
+    "price": "29 zł",
+    "product": "Synevo Łódź · prywatnie. W programie Moje Zdrowie 0 zł.",
+    "plus": "Pokazuje m.in. liczbę krwinek i stężenie hemoglobiny.",
+    "minus": "Pojedyncze odchylenie nie przesądza o chorobie. Interpretacja zależy od objawów i innych wyników.",
+    "ask": "Czy wynik i objawy uzasadniają ocenę zapasów żelaza?",
+    "market": "https://synevo.pl/cennik/lodz/",
+    "sources": [
+      "https://pacjent.gov.pl/program-moje-zdrowie/"
+    ]
+  },
+  {
+    "group": 0,
+    "title": "Glukoza",
+    "tag": "W bilansie NFZ",
+    "price": "19 zł",
+    "product": "Synevo Łódź · prywatnie. W programie Moje Zdrowie 0 zł.",
+    "plus": "Pomaga ocenić gospodarkę cukrową.",
+    "minus": "Pojedyncze odchylenie nie przesądza o chorobie. Interpretacja zależy od objawów i innych wyników.",
+    "ask": "Jak przygotować się do pobrania i czy trzeba potwierdzić wynik?",
+    "market": "https://synevo.pl/cennik/lodz/",
+    "sources": [
+      "https://pacjent.gov.pl/program-moje-zdrowie/"
+    ]
+  },
+  {
+    "group": 0,
+    "title": "Lipidogram",
+    "tag": "W bilansie NFZ",
+    "price": "70 zł",
+    "product": "Synevo Łódź · prywatnie. W programie Moje Zdrowie 0 zł.",
+    "plus": "Pokazuje LDL, HDL, cholesterol całkowity i triglicerydy.",
+    "minus": "Pojedyncze odchylenie nie przesądza o chorobie. Interpretacja zależy od objawów i innych wyników.",
+    "ask": "Czy w rodzinie były wczesne zawały i czy oznaczono już lipoproteinę(a)?",
+    "market": "https://synevo.pl/cennik/lodz/",
+    "sources": [
+      "https://pacjent.gov.pl/program-moje-zdrowie/"
+    ]
+  },
+  {
+    "group": 0,
+    "title": "TSH",
+    "tag": "W bilansie NFZ",
+    "price": "40 zł",
+    "product": "Synevo Łódź · prywatnie. W programie Moje Zdrowie 0 zł.",
+    "plus": "Pomaga ocenić pracę tarczycy.",
+    "minus": "Pojedyncze odchylenie nie przesądza o chorobie. Interpretacja zależy od objawów i innych wyników.",
+    "ask": "Czy wynik wymaga dodatkowego oznaczenia FT4?",
+    "market": "https://synevo.pl/cennik/lodz/",
+    "sources": [
+      "https://pacjent.gov.pl/program-moje-zdrowie/"
+    ]
+  },
+  {
+    "group": 0,
+    "title": "Badanie ogólne moczu",
+    "tag": "W bilansie NFZ",
+    "price": "32 zł",
+    "product": "Synevo Łódź · prywatnie. W programie Moje Zdrowie 0 zł.",
+    "plus": "Pozwala wykryć m.in. obecność białka lub krwi w moczu.",
+    "minus": "Pojedyncze odchylenie nie przesądza o chorobie. Interpretacja zależy od objawów i innych wyników.",
+    "ask": "Jak prawidłowo pobrać i dostarczyć próbkę?",
+    "market": "https://synevo.pl/cennik/lodz/",
+    "sources": [
+      "https://pacjent.gov.pl/program-moje-zdrowie/"
+    ]
+  },
+  {
+    "group": 0,
+    "title": "Kreatynina i eGFR",
+    "tag": "W bilansie NFZ",
+    "price": "0 zł w NFZ",
+    "product": "Moje Zdrowie · brak potwierdzonej ceny prywatnej",
+    "plus": "Pomagają ocenić filtrację nerek.",
+    "minus": "Pojedyncze odchylenie nie przesądza o chorobie. Interpretacja zależy od objawów i innych wyników.",
+    "ask": "Powiedz o suplementacji kreatyną i intensywnym treningu przed interpretacją wyniku.",
+    "market": "https://pacjent.gov.pl/program-moje-zdrowie/",
+    "sources": [
+      "https://pacjent.gov.pl/program-moje-zdrowie/"
+    ]
+  },
+  {
+    "group": 0,
+    "title": "Ferrytyna",
+    "tag": "Przy podejrzeniu niedoboru",
+    "price": "55 zł",
+    "product": "Synevo Łódź · prywatnie",
+    "plus": "Pomaga ocenić zapasy żelaza, np. przy nieprawidłowej morfologii.",
+    "minus": "Stan zapalny może podnieść wynik. Samo zmęczenie nie dowodzi niedoboru.",
+    "ask": "Czy potrzebuję tego badania przed rozważeniem żelaza?",
+    "market": "https://synevo.pl/cennik/lodz/",
+    "sources": [
+      "https://www.medlineplus.gov/lab-tests/ferritin-blood-test/"
+    ]
+  },
+  {
+    "group": 0,
+    "title": "Testosteron całkowity",
+    "tag": "Przy objawach niedoboru",
+    "price": "54 zł",
+    "product": "Synevo Łódź · jedno oznaczenie",
+    "plus": "Ma sens przy objawach sugerujących niedobór, np. utrzymującym się spadku libido.",
+    "minus": "Nie zaleca się rutynowego przesiewu zdrowych mężczyzn. Jeden niski wynik nie wystarcza do rozpoznania.",
+    "ask": "Czy wykonać poranne oznaczenie na czczo i potwierdzić niski wynik w innym dniu?",
+    "market": "https://synevo.pl/cennik/lodz/",
+    "sources": [
+      "https://www.endocrine.org/clinical-practice-guidelines/testosterone-therapy/"
+    ]
+  },
+  {
+    "group": 1,
+    "title": "Kreatyna",
+    "tag": "Wysiłek siłowy",
+    "price": "35,49 zł",
+    "product": "Olimp Creatine 1250 Mega Caps · 120 kapsułek",
+    "plus": "Może poprawić osiągi przy krótkich, powtarzanych wysiłkach o dużej intensywności.",
+    "minus": "Masa ciała może wzrosnąć wskutek zatrzymania wody. Możliwe dolegliwości żołądkowe.",
+    "ask": "Czy przy moim stanie nerek i rodzaju treningu suplement ma sens?",
+    "market": "https://www.doz.pl/p/olimp-creatine-1250-mega-caps--kapsulki-120-szt-161574",
+    "sources": [
+      "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/"
+    ]
+  },
+  {
+    "group": 1,
+    "title": "Omega-3",
+    "tag": "EPA i DHA",
+    "price": "42,39 zł",
+    "product": "Olimp Gold Omega 3 · 60 kapsułek",
+    "plus": "Uzupełnia EPA i DHA, gdy w diecie jest mało tłustych ryb.",
+    "minus": "Może powodować odbijanie. Suplement nie zastępuje leczenia wysokich triglicerydów.",
+    "ask": "Czy przyjmuję leki przeciwkrzepliwe? Porównaj ilość EPA i DHA zamiast samej masy oleju.",
+    "market": "https://www.doz.pl/p/olimp-gold-omega-3-kapsulki-60-szt-6530",
+    "sources": [
+      "https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/"
+    ]
+  },
+  {
+    "group": 1,
+    "title": "Witamina D3",
+    "tag": "Zdrowie kości",
+    "price": "38,49 zł",
+    "product": "D-Vitum Forte 2000 j.m. · 150 kapsułek (120 + 30)",
+    "plus": "Pomaga pokryć zapotrzebowanie na witaminę D, potrzebną do wchłaniania wapnia.",
+    "minus": "Nadmiar może prowadzić do hiperkalcemii i uszkodzenia nerek. Moc na opakowaniu nie jest zaleceniem.",
+    "ask": "Czy D3 jest już w innych preparatach, które biorę?",
+    "market": "https://www.doz.pl/k/witamina-d-4317_18",
+    "sources": [
+      "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/"
+    ]
+  },
+  {
+    "group": 2,
+    "title": "Sertralina",
+    "tag": "Depresja · SSRI",
+    "price": "0–14,24 zł",
+    "product": "Asentra 50 mg · 28 tabletek",
+    "plus": "Może łagodzić objawy depresji i niektórych zaburzeń lękowych. Efekt rozwija się stopniowo.",
+    "minus": "Możliwe nudności, zaburzenia snu i funkcji seksualnych. Nagłe odstawienie może wywołać objawy odstawienne.",
+    "ask": "Ustal kontrolę po rozpoczęciu leczenia. Przy myślach samobójczych szukaj pilnej pomocy, przy bezpośrednim zagrożeniu dzwoń pod 112.",
+    "market": "https://www.doz.pl/p/asentra-50-mg-tabletki-powlekane-28-szt-11721",
+    "sources": [
+      "https://www.nhs.uk/medicines/sertraline/"
+    ]
+  },
+  {
+    "group": 2,
+    "title": "Escytalopram",
+    "tag": "Depresja · SSRI",
+    "price": "28,49 zł",
+    "product": "Escitil 10 mg · 28 tabletek",
+    "plus": "Może zmniejszać objawy depresji i zaburzeń lękowych.",
+    "minus": "Możliwe nudności, ból głowy i zaburzenia seksualne. Nie zmieniaj samodzielnie leczenia.",
+    "ask": "Jak szybko mam się zgłosić na kontrolę? Przy nasileniu myśli samobójczych potrzebna jest pilna pomoc.",
+    "market": "https://www.doz.pl/p/escitil-10-mg-tabletki-powlekane-28-szt-49675",
+    "sources": [
+      "https://www.nhs.uk/medicines/escitalopram/"
+    ]
+  },
+  {
+    "group": 2,
+    "title": "Metylofenidat",
+    "tag": "ADHD · lek stymulujący",
+    "price": "0–38,11 zł",
+    "product": "Medikinet CR 10 mg · 30 kapsułek",
+    "plus": "U osób z rozpoznanym ADHD może poprawiać koncentrację i ograniczać impulsywność.",
+    "minus": "Może obniżyć apetyt, zaburzać sen oraz podnosić tętno i ciśnienie. Istnieje ryzyko nadużywania.",
+    "ask": "Jak monitorować ciśnienie, tętno, masę ciała i sen? Omów z lekarzem choroby serca i inne leki.",
+    "market": "https://www.doz.pl/p/medikinet-cr-10-mg-kapsulki-o-zmodyfikowanym-uwalnianiu-twarde30-szt-59310",
+    "sources": [
+      "https://www.nhs.uk/medicines/methylphenidate/",
+      "https://www.nice.org.uk/guidance/ng87/chapter/Recommendations"
+    ]
+  },
+  {
+    "group": 2,
+    "title": "Testosteron",
+    "tag": "Steryd anaboliczny · leczenie niedoboru",
+    "price": "131,99 zł",
+    "product": "Testosteronum Prolongatum Jelfa 100 mg/ml · 5 ampułek",
+    "plus": "Przy potwierdzonym hipogonadyzmie leczenie może łagodzić objawy niedoboru.",
+    "minus": "Może hamować produkcję plemników i zwiększać hematokryt. Stosowanie anaboliczne poza wskazaniami wiąże się m.in. z ryzykiem sercowo-naczyniowym i zmianami nastroju.",
+    "ask": "Przed decyzją omów plany dotyczące płodności, przyczynę niedoboru i przeciwwskazania. Nie jest to terapia kosmetyczna.",
+    "market": "https://www.doz.pl/p/testosteronum-prolongatum-jelfa-100-mg1-ml-roztwor-do-wstrzykiwan-5-ampulek-51996",
+    "sources": [
+      "https://www.endocrine.org/clinical-practice-guidelines/testosterone-therapy/",
+      "https://www.nhs.uk/conditions/anabolic-steroid-misuse/"
+    ]
+  }
+]

@@ -1,0 +1,796 @@
+[
+  {
+    "id": "wyglad-aparat",
+    "category": "wyglad",
+    "file": "Ascend-2A-podglad.jpg",
+    "cell": 0,
+    "tags": [
+      "zdjęcia",
+      "fotografia",
+      "sesja",
+      "selfie",
+      "portrety",
+      "zdjęcie",
+      "kadry",
+      "kadr"
+    ]
+  },
+  {
+    "id": "wyglad-portret",
+    "category": "wyglad",
+    "file": "Ascend-2A-podglad.jpg",
+    "cell": 1,
+    "tags": [
+      "twarz",
+      "twarzy",
+      "facecard",
+      "rysy",
+      "portret"
+    ],
+    "synonyms": [
+      "portretowy"
+    ]
+  },
+  {
+    "id": "wyglad-grzebien",
+    "category": "wyglad",
+    "file": "Ascend-2A-podglad.jpg",
+    "cell": 2,
+    "tags": [
+      "czesanie",
+      "rozczesywanie",
+      "grzebień",
+      "fryzura"
+    ]
+  },
+  {
+    "id": "wyglad-krem",
+    "category": "wyglad",
+    "file": "Ascend-2A-podglad.jpg",
+    "cell": 3,
+    "tags": [
+      "pielęgnacyjne",
+      "pielęgnacja",
+      "spf",
+      "krem",
+      "kosmetyku"
+    ]
+  },
+  {
+    "id": "wyglad-lusterko",
+    "category": "wyglad",
+    "file": "Ascend-2A-podglad.jpg",
+    "cell": 4,
+    "tags": [
+      "makijaż",
+      "korektor",
+      "makeup",
+      "lustro"
+    ]
+  },
+  {
+    "id": "wyglad-maszynka",
+    "category": "wyglad",
+    "file": "Ascend-2A-podglad.jpg",
+    "cell": 5,
+    "tags": [
+      "golenie",
+      "golenia",
+      "zarost",
+      "broda"
+    ]
+  },
+  {
+    "id": "wyglad-nozyczki",
+    "category": "wyglad",
+    "file": "Ascend-2A-podglad.jpg",
+    "cell": 6,
+    "tags": [
+      "barber",
+      "barberowi",
+      "barbera",
+      "strzyżenie",
+      "fryzjer"
+    ]
+  },
+  {
+    "id": "wyglad-obiektyw",
+    "category": "wyglad",
+    "file": "Ascend-2A-podglad.jpg",
+    "cell": 7,
+    "tags": [
+      "perspektywa",
+      "aparatu",
+      "obiektyw",
+      "odległość",
+      "ogniskowa"
+    ]
+  },
+  {
+    "id": "wyglad-oko",
+    "category": "wyglad",
+    "file": "Ascend-2A-podglad.jpg",
+    "cell": 8,
+    "tags": [
+      "brwi",
+      "uee",
+      "browmaxxing",
+      "powieki",
+      "oko"
+    ]
+  },
+  {
+    "id": "wyglad-okulary",
+    "category": "wyglad",
+    "file": "Ascend-2A-podglad.jpg",
+    "cell": 9,
+    "tags": [
+      "okulary",
+      "oprawki",
+      "wzrok",
+      "okularów"
+    ]
+  },
+  {
+    "id": "wyglad-pedzel",
+    "category": "wyglad",
+    "file": "Ascend-2A-podglad.jpg",
+    "cell": 10,
+    "tags": [
+      "pędzel",
+      "piana",
+      "goleniu"
+    ]
+  },
+  {
+    "id": "wyglad-pomada",
+    "category": "wyglad",
+    "file": "Ascend-2A-podglad.jpg",
+    "cell": 11,
+    "tags": [
+      "pomady",
+      "pomadą",
+      "pomada",
+      "pasta",
+      "wosk"
+    ],
+    "synonyms": [
+      "stylizacja włosów",
+      "pomadę"
+    ]
+  },
+  {
+    "id": "wyglad-wlosy",
+    "category": "wyglad",
+    "file": "Ascend-2A-podglad.jpg",
+    "cell": 12,
+    "tags": [
+      "włosy",
+      "włosów",
+      "hairmaxxing",
+      "fryzury"
+    ]
+  },
+  {
+    "id": "wyglad-recznik",
+    "category": "wyglad",
+    "file": "Ascend-2A-podglad.jpg",
+    "cell": 13,
+    "tags": [
+      "ręcznik",
+      "kąpiel",
+      "osuszanie"
+    ]
+  },
+  {
+    "id": "wyglad-serum",
+    "category": "wyglad",
+    "file": "Ascend-2A-podglad.jpg",
+    "cell": 14,
+    "tags": [
+      "serum",
+      "krople",
+      "olejek",
+      "perfum",
+      "perfumy"
+    ]
+  },
+  {
+    "id": "wyglad-suszarka",
+    "category": "wyglad",
+    "file": "Ascend-2A-podglad.jpg",
+    "cell": 15,
+    "tags": [
+      "suszarka",
+      "suszenie",
+      "objętość",
+      "przegrzewania"
+    ]
+  },
+  {
+    "id": "styl-jeansy",
+    "category": "styl",
+    "file": "Ascend-2A-podglad.jpg",
+    "cell": 16,
+    "tags": [
+      "dżinsy",
+      "denim",
+      "jeans",
+      "spodnie",
+      "spodni"
+    ]
+  },
+  {
+    "id": "styl-koszula",
+    "category": "styl",
+    "file": "Ascend-2A-podglad.jpg",
+    "cell": 17,
+    "tags": [
+      "koszula",
+      "krawat",
+      "kołnierzyk",
+      "rękaw"
+    ]
+  },
+  {
+    "id": "styl-kurtka",
+    "category": "styl",
+    "file": "Ascend-2A-podglad.jpg",
+    "cell": 18,
+    "tags": [
+      "bomberka",
+      "kurtka",
+      "skóra"
+    ]
+  },
+  {
+    "id": "styl-mokasyn",
+    "category": "styl",
+    "file": "Ascend-2A-podglad.jpg",
+    "cell": 19,
+    "tags": [
+      "mokasyny",
+      "mokasyn",
+      "mokasynów",
+      "loafers"
+    ]
+  },
+  {
+    "id": "styl-okulary",
+    "category": "styl",
+    "file": "Ascend-2A-podglad.jpg",
+    "cell": 20,
+    "tags": [
+      "przeciwsłoneczne",
+      "przeciwsłonecznych",
+      "sunglasses"
+    ]
+  },
+  {
+    "id": "styl-pasek",
+    "category": "styl",
+    "file": "Ascend-2A-podglad.jpg",
+    "cell": 21,
+    "tags": [
+      "pasek",
+      "klamra",
+      "paskiem"
+    ]
+  },
+  {
+    "id": "styl-plaszcz",
+    "category": "styl",
+    "file": "Ascend-2A-podglad.jpg",
+    "cell": 22,
+    "tags": [
+      "płaszcz",
+      "golf",
+      "płaszcza"
+    ]
+  },
+  {
+    "id": "styl-marynarka",
+    "category": "styl",
+    "file": "Ascend-2A-podglad.jpg",
+    "cell": 23,
+    "tags": [
+      "marynarka",
+      "garnitur",
+      "poszetka",
+      "klapy"
+    ]
+  },
+  {
+    "id": "styl-sneakers",
+    "category": "styl",
+    "file": "Ascend-2A-podglad.jpg",
+    "cell": 24,
+    "tags": [
+      "sneakersy",
+      "trampki",
+      "buty",
+      "obuwie"
+    ]
+  },
+  {
+    "id": "styl-spinki",
+    "category": "styl",
+    "file": "Ascend-2A-podglad.jpg",
+    "cell": 25,
+    "tags": [
+      "spinki",
+      "mankiet"
+    ]
+  },
+  {
+    "id": "styl-sweter",
+    "category": "styl",
+    "file": "Ascend-2A-podglad.jpg",
+    "cell": 26,
+    "tags": [
+      "sweter",
+      "dzianina",
+      "wełna"
+    ]
+  },
+  {
+    "id": "styl-szalik",
+    "category": "styl",
+    "file": "Ascend-2A-podglad.jpg",
+    "cell": 27,
+    "tags": [
+      "szalik",
+      "szal",
+      "szalików"
+    ]
+  },
+  {
+    "id": "styl-sztyblet",
+    "category": "styl",
+    "file": "Ascend-2A-podglad.jpg",
+    "cell": 28,
+    "tags": [
+      "sztyblety",
+      "botki"
+    ]
+  },
+  {
+    "id": "styl-teczka",
+    "category": "styl",
+    "file": "Ascend-2A-podglad.jpg",
+    "cell": 29,
+    "tags": [
+      "teczka",
+      "aktówka"
+    ]
+  },
+  {
+    "id": "styl-wieszak",
+    "category": "styl",
+    "file": "Ascend-2A-podglad.jpg",
+    "cell": 30,
+    "tags": [
+      "szafa",
+      "garderoba",
+      "stylizacja",
+      "fit",
+      "przymierzalnia",
+      "outfit"
+    ]
+  },
+  {
+    "id": "styl-zegarek",
+    "category": "styl",
+    "file": "Ascend-2A-podglad.jpg",
+    "cell": 31,
+    "tags": [
+      "zegarek",
+      "nadgarstek"
+    ]
+  },
+  {
+    "id": "kariera-budzik",
+    "category": "kariera",
+    "file": "Ascend-2A-podglad.jpg",
+    "cell": 32,
+    "tags": [
+      "przebudzeniu",
+      "poranek",
+      "pobudka"
+    ]
+  },
+  {
+    "id": "kariera-dialog",
+    "category": "kariera",
+    "file": "Ascend-2A-podglad.jpg",
+    "cell": 33,
+    "tags": [
+      "rozmowa",
+      "rozmowie",
+      "obiekcje",
+      "obiekcjami",
+      "klienta",
+      "dopytanie",
+      "socialmaxxing"
+    ],
+    "synonyms": [
+      "rozmowę",
+      "konwersacja",
+      "dyskusja"
+    ]
+  },
+  {
+    "id": "kariera-headset",
+    "category": "kariera",
+    "file": "Ascend-2A-podglad.jpg",
+    "cell": 34,
+    "tags": [
+      "sprzedażową",
+      "sprzedażowa",
+      "sprzedaży",
+      "klient",
+      "sprzedaż",
+      "call"
+    ],
+    "synonyms": [
+      "sprzedawać",
+      "handlowiec",
+      "telemarketing"
+    ]
+  },
+  {
+    "id": "kariera-ksiazki",
+    "category": "kariera",
+    "file": "Ascend-2A-podglad.jpg",
+    "cell": 35,
+    "tags": [
+      "książki",
+      "nauka",
+      "czytanie",
+      "lektura"
+    ]
+  },
+  {
+    "id": "kariera-lampa",
+    "category": "kariera",
+    "file": "Ascend-2A-podglad.jpg",
+    "cell": 36,
+    "tags": [
+      "skupienie",
+      "biurko",
+      "koncentracja"
+    ]
+  },
+  {
+    "id": "kariera-laptop",
+    "category": "kariera",
+    "file": "Ascend-2A-podglad.jpg",
+    "cell": 37,
+    "tags": [
+      "laptop",
+      "montaż",
+      "komputer",
+      "publikacja",
+      "materiały"
+    ]
+  },
+  {
+    "id": "kariera-megafon",
+    "category": "kariera",
+    "file": "Ascend-2A-podglad.jpg",
+    "cell": 38,
+    "tags": [
+      "clout",
+      "zasięg",
+      "widza",
+      "widz",
+      "widownia"
+    ]
+  },
+  {
+    "id": "kariera-mikrofon",
+    "category": "kariera",
+    "file": "Ascend-2A-podglad.jpg",
+    "cell": 39,
+    "tags": [
+      "głosem",
+      "głosu",
+      "głos",
+      "dykcja",
+      "intonacja",
+      "pauza"
+    ],
+    "synonyms": [
+      "przemówienie",
+      "wymowa"
+    ]
+  },
+  {
+    "id": "kariera-negocjacje",
+    "category": "kariera",
+    "file": "Ascend-2A-podglad.jpg",
+    "cell": 40,
+    "tags": [
+      "negocjować",
+      "negocjacje",
+      "wynagrodzenie",
+      "negocjacji"
+    ],
+    "synonyms": [
+      "podwyżka",
+      "negocjować"
+    ]
+  },
+  {
+    "id": "kariera-notatnik",
+    "category": "kariera",
+    "file": "Ascend-2A-podglad.jpg",
+    "cell": 41,
+    "tags": [
+      "planować",
+      "plan",
+      "planowanie",
+      "tygodnia",
+      "notatki",
+      "dziennik"
+    ],
+    "synonyms": [
+      "harmonogram",
+      "planuję"
+    ]
+  },
+  {
+    "id": "kariera-maszyna",
+    "category": "kariera",
+    "file": "Ascend-2A-podglad.jpg",
+    "cell": 42,
+    "tags": [
+      "copywriting",
+      "scenariusz",
+      "pisanie",
+      "opis"
+    ]
+  },
+  {
+    "id": "kariera-sluchawki",
+    "category": "kariera",
+    "file": "Ascend-2A-podglad.jpg",
+    "cell": 43,
+    "tags": [
+      "podcast",
+      "słuchanie",
+      "odsłuch"
+    ]
+  },
+  {
+    "id": "kariera-kawa",
+    "category": "kariera",
+    "file": "Ascend-2A-podglad.jpg",
+    "cell": 44,
+    "tags": [
+      "spotkanie",
+      "randka",
+      "wyjścia",
+      "kawę"
+    ]
+  },
+  {
+    "id": "kariera-stoper",
+    "category": "kariera",
+    "file": "Ascend-2A-podglad.jpg",
+    "cell": 45,
+    "tags": [
+      "czas",
+      "sekund",
+      "minuty"
+    ]
+  },
+  {
+    "id": "kariera-strategia",
+    "category": "kariera",
+    "file": "Ascend-2A-podglad.jpg",
+    "cell": 46,
+    "tags": [
+      "strategia",
+      "szachy",
+      "taktyka"
+    ]
+  },
+  {
+    "id": "kariera-telefon",
+    "category": "kariera",
+    "file": "Ascend-2A-podglad.jpg",
+    "cell": 47,
+    "tags": [
+      "telefon",
+      "follow-up",
+      "oddzwonić",
+      "telefoniczna"
+    ]
+  },
+  {
+    "id": "forma-bidon",
+    "category": "forma",
+    "file": "Ascend-2A-podglad.jpg",
+    "cell": 48,
+    "tags": [
+      "nawodnienie",
+      "woda",
+      "bidon"
+    ]
+  },
+  {
+    "id": "forma-but",
+    "category": "forma",
+    "file": "Ascend-2A-podglad.jpg",
+    "cell": 49,
+    "tags": [
+      "bieganie",
+      "bieg",
+      "biegania",
+      "marsz"
+    ]
+  },
+  {
+    "id": "forma-rekawica",
+    "category": "forma",
+    "file": "Ascend-2A-podglad.jpg",
+    "cell": 50,
+    "tags": [
+      "boks",
+      "sparing"
+    ]
+  },
+  {
+    "id": "forma-hantel",
+    "category": "forma",
+    "file": "Ascend-2A-podglad.jpg",
+    "cell": 51,
+    "tags": [
+      "siłowy",
+      "siłowego",
+      "treningu",
+      "siłownia",
+      "trening"
+    ]
+  },
+  {
+    "id": "forma-jablko",
+    "category": "forma",
+    "file": "Ascend-2A-podglad.jpg",
+    "cell": 52,
+    "tags": [
+      "owoce",
+      "dieta",
+      "odżywianie",
+      "tortilla",
+      "talerza"
+    ]
+  },
+  {
+    "id": "forma-kettlebell",
+    "category": "forma",
+    "file": "Ascend-2A-podglad.jpg",
+    "cell": 53,
+    "tags": [
+      "kettlebell",
+      "wymachy"
+    ]
+  },
+  {
+    "id": "forma-mata",
+    "category": "forma",
+    "file": "Ascend-2A-podglad.jpg",
+    "cell": 54,
+    "tags": [
+      "rozciąganie",
+      "mobilność",
+      "joga"
+    ]
+  },
+  {
+    "id": "forma-talerz",
+    "category": "forma",
+    "file": "Ascend-2A-podglad.jpg",
+    "cell": 55,
+    "tags": [
+      "obciążenie",
+      "ciężar",
+      "sztanga"
+    ]
+  },
+  {
+    "id": "forma-okulary",
+    "category": "forma",
+    "file": "Ascend-2A-podglad.jpg",
+    "cell": 56,
+    "tags": [
+      "pływanie",
+      "basen",
+      "pływackie"
+    ]
+  },
+  {
+    "id": "forma-rower",
+    "category": "forma",
+    "file": "Ascend-2A-podglad.jpg",
+    "cell": 57,
+    "tags": [
+      "rower",
+      "kolarstwo"
+    ]
+  },
+  {
+    "id": "forma-ryz",
+    "category": "forma",
+    "file": "Ascend-2A-podglad.jpg",
+    "cell": 58,
+    "tags": [
+      "ryż",
+      "kaloryczność",
+      "posiłków",
+      "kalorie",
+      "węglowodany"
+    ]
+  },
+  {
+    "id": "forma-sen",
+    "category": "forma",
+    "file": "Ascend-2A-podglad.jpg",
+    "cell": 59,
+    "tags": [
+      "snu",
+      "sen",
+      "zasypianie",
+      "regeneracja",
+      "bezsenność"
+    ],
+    "synonyms": [
+      "zasnąć",
+      "wysypiać",
+      "wyspać"
+    ]
+  },
+  {
+    "id": "forma-skakanka",
+    "category": "forma",
+    "file": "Ascend-2A-podglad.jpg",
+    "cell": 60,
+    "tags": [
+      "cardio",
+      "skakanka"
+    ]
+  },
+  {
+    "id": "forma-sluchawki",
+    "category": "forma",
+    "file": "Ascend-2A-podglad.jpg",
+    "cell": 61,
+    "tags": [
+      "biegu",
+      "muzyka",
+      "słuchawki"
+    ]
+  },
+  {
+    "id": "forma-rakieta",
+    "category": "forma",
+    "file": "Ascend-2A-podglad.jpg",
+    "cell": 62,
+    "tags": [
+      "tenis",
+      "kort"
+    ]
+  },
+  {
+    "id": "forma-torba",
+    "category": "forma",
+    "file": "Ascend-2A-podglad.jpg",
+    "cell": 63,
+    "tags": [
+      "torba",
+      "pakowanie",
+      "siłownię"
+    ]
+  }
+]
