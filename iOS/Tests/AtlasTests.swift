@@ -67,8 +67,17 @@ import Foundation
           })
     }
     let small = CGSize(width: 375, height: 410)
+    precondition(SkillLayout.scopeShift(size) == 0)
+    let scope = CGRect(
+      x: small.width - 60, y: small.height - 49 + SkillLayout.scopeShift(small), width: 44,
+      height: 44)
     for id in SkillGraph.domains {
       let area = layout.fitted(SkillCamera(choice: id), small)
+      for node in g.nodes where node.domain == id {
+        let p = area.screen(layout.points[node.id]!, small)
+        let side: CGFloat = node.leaf ? 44 : node.kind == .branch ? 68 : 92
+        precondition(!p.box(side, side).intersects(scope), node.id)
+      }
       precondition(area.d > 0.95 && area.screen(layout.points[id]!, small).y >= 50)
       let bottom = layout.regions[id]!.maxY
       var shifted = area

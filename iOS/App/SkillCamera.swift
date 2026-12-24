@@ -234,7 +234,7 @@ struct SkillLayout {
   }
   // Keep the scope clear of the last row when the region needs scrolling.
   static func scopeShift(_ size: CGSize) -> CGFloat {
-    size.height < 525 ? 27 - size.height * 0.55 : 0
+    size.height < 525 ? 27 - size.height * 0.60 : 0
   }
   func annotation(_ point: CGPoint, around id: String, in size: CGSize) -> CGPoint {
     guard let hub = points[id] else { return point }
