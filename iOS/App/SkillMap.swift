@@ -456,7 +456,9 @@ final class SkillMap: UIView {
   }
   private func visibleGlyphs() -> [MapGlyph] {
     var items = g.nodes.compactMap { glyph($0) }
-    let scope = CGRect(x: bounds.maxX - 64, y: bounds.maxY - 54, width: 56, height: 54)
+    let scope = CGRect(
+      x: bounds.maxX - 64, y: bounds.maxY - 54 + SkillLayout.scopeShift(viewport), width: 56,
+      height: 54)
     var reserved = [scope]
     let order = items.indices.sorted { a, b in
       let v = items[a]

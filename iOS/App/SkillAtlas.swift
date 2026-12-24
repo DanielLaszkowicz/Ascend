@@ -138,30 +138,35 @@ struct SkillAtlasView: View {
         }
         .accessibilityLabel("Warstwy mapy").accessibilityIdentifier("atlas-layers")
       }
-      ZStack(alignment: .bottomTrailing) {
-        LiveAtlas(model: model).frame(maxWidth: .infinity, maxHeight: .infinity)
-        VStack(alignment: .trailing, spacing: 9) {
-          if model.matches.isEmpty {
-            Button("Brak wyników · Wyczyść filtry") { model.layers = MapLayers() }.buttonStyle(
-              .bordered)
-          }
-          Button {
-            model.canvas?.recenter()
-          } label: {
-            Image(systemName: "scope").font(.title3).foregroundStyle(.white).frame(
-              width: 44, height: 44
-            )
-            .background(DS.secondary, in: Circle()).overlay(Circle().stroke(.white.opacity(0.23)))
-          }.accessibilityLabel("Wycentruj mapę").accessibilityIdentifier("atlas-center")
-            .contextMenu {
-              Button("Cała mapa") { model.canvas?.home() }
-              if let n = model.graph.byID[model.snapshot.last] {
-                Button(n.title) { model.focus(n.id) }
+      LiveAtlas(model: model).frame(maxWidth: .infinity, maxHeight: .infinity)
+        .overlay {
+          GeometryReader { proxy in
+            VStack(alignment: .trailing, spacing: 9) {
+              if model.matches.isEmpty {
+                Button("Brak wyników · Wyczyść filtry") { model.layers = MapLayers() }.buttonStyle(
+                  .bordered)
               }
-            }
+              Button {
+                model.canvas?.recenter()
+              } label: {
+                Image(systemName: "scope").font(.title3).foregroundStyle(.white).frame(
+                  width: 44, height: 44
+                )
+                .background(DS.secondary, in: Circle()).overlay(
+                  Circle().stroke(.white.opacity(0.23)))
+              }.accessibilityLabel("Wycentruj mapę").accessibilityIdentifier("atlas-center")
+                .contextMenu {
+                  Button("Cała mapa") { model.canvas?.home() }
+                  if let n = model.graph.byID[model.snapshot.last] {
+                    Button(n.title) { model.focus(n.id) }
+                  }
+                }
 
-        }.padding(.horizontal, 16).padding(.bottom, 5)
-      }
+            }.padding(.horizontal, 16).padding(.bottom, 5)
+              .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
+              .offset(y: SkillLayout.scopeShift(proxy.size))
+          }
+        }
       panel.opacity(model.muted ? 0.7 : 1).padding(.horizontal, 16).padding(.vertical, 6)
     }.background(DS.rgb(0x08090A)).toolbar(.hidden, for: .navigationBar)
       .onAppear {
