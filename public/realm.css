@@ -1,0 +1,881 @@
+.realm #main {
+  margin: 0;
+}
+.realm main {
+  padding: 0;
+  max-width: none;
+}
+.realm header {
+  display: none;
+}
+.realm aside {
+  transform: translateX(-101%);
+  transition: transform 0.23s;
+  z-index: 10;
+}
+.realm.menu aside {
+  transform: none;
+}
+.realm.menu #shade {
+  display: block;
+  position: fixed;
+  inset: 0;
+  background: #0009;
+  z-index: 9;
+}
+.atlasgame {
+  --gold: #ffda99;
+  --amber: #ff994b;
+  --diam: clamp(62px, min(7.6vw, 10vh), 128px);
+  position: relative;
+  isolation: isolate;
+  color: #fff4db;
+  min-height: 630px;
+  height: 100dvh;
+  background: #0b0a09;
+  overflow: hidden;
+}
+.atlasgame:before,
+.previewSky {
+  background:
+    linear-gradient(180deg, #07060599, transparent 28%, transparent 62%, #070605ae 90%, #070605),
+    radial-gradient(ellipse 42% 70% at 50% 43%, transparent 16%, #120c0850 44%, #070608bc 94%),
+    url(/assets/realm.png) center 44% / cover;
+}
+.atlasgame:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  animation: arrival 0.8s ease-out;
+}
+.gamebar,
+.gamefoot {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0 3vw;
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 4;
+  height: 86px;
+  background: linear-gradient(#050505e6, transparent);
+}
+.worldTitle small,
+.gamefoot small,
+.xp,
+.topnote {
+  font: 500 11px Mono;
+  letter-spacing: 1.55px;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+.worldTitle h1,
+.skillinfo h2 {
+  font:
+    normal clamp(23px, 2.1vw, 39px) Georgia,
+    serif;
+  letter-spacing: 0.02em;
+  margin-top: 3px;
+}
+.gamebar .icon,
+.hudicon {
+  border: 1px solid #b88d5a77;
+  border-radius: 50%;
+  height: 39px;
+  width: 39px;
+  color: var(--gold);
+  background: #100e0cd9;
+}
+.gamebar button:hover,
+.gamefoot button:hover,
+.switcher button:hover {
+  color: white;
+  filter: brightness(1.45);
+}
+.xp {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px 26px;
+  margin-right: 8px;
+}
+.xp i {
+  grid-column: span 2;
+  height: 3px;
+  background: linear-gradient(90deg, #ff912e var(--pct), #665542 var(--pct));
+}
+.xp span {
+  color: #d8b284;
+}
+.gamefoot {
+  inset: auto 0 0;
+  height: 76px;
+  background: linear-gradient(transparent, #070605 48%);
+  gap: 26px;
+}
+.footbtn,
+.quest {
+  font-size: 13px;
+  font-weight: 720;
+  color: #c3b9ab;
+  letter-spacing: 0.02em;
+  position: relative;
+}
+.footbtn.on,
+.footbtn:hover {
+  color: var(--gold);
+}
+.footbtn.on:after {
+  content: '';
+  position: absolute;
+  bottom: -13px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #ffb759, transparent);
+  box-shadow: 0 0 9px #ff8c2288;
+}
+.quest {
+  background: linear-gradient(120deg, #ffce85, #f69c4c);
+  color: #28150b;
+  padding: 12px 24px;
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+  font-weight: 850;
+}
+.gamefoot .quest:hover {
+  color: #090706;
+  filter: brightness(1.12);
+}
+.land,
+.threads,
+.embers {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+}
+.threads path {
+  fill: none;
+  stroke: #e3b47899;
+  vector-effect: non-scaling-stroke;
+  stroke-width: 1;
+}
+.threads path.sparkline {
+  stroke: #ffe7ab;
+  stroke-width: 1.6;
+  stroke-dasharray: 1 136;
+  animation: stream 13s linear infinite;
+}
+.sig {
+  position: absolute;
+  width: var(--diam);
+  height: var(--diam);
+  transform: translate(-50%, -50%);
+  flex-direction: column;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+}
+.seal {
+  width: 100%;
+  height: 100%;
+  display: block;
+  position: relative;
+  border-radius: 50%;
+  background: radial-gradient(circle, #3b2111 0, #100c0a 70%);
+  border: 1px solid #f4c278;
+  box-shadow:
+    0 0 0 3px #100b08,
+    0 0 0 4px #aa7849,
+    0 0 30px 4px #000b,
+    inset 0 0 14px #f2893545;
+  transition: 0.24s;
+}
+.sig .seal:before,
+.sig .seal:after {
+  content: '';
+  position: absolute;
+  inset: 3%;
+  transform: rotate(45deg);
+  border: 1px solid #e8ab65;
+  z-index: -1;
+  background: linear-gradient(135deg, #402613, #0c0806 55%, #5f3415);
+  box-shadow:
+    0 0 0 3px #17100b,
+    0 0 0 4px #ba935686;
+}
+.sig .seal:after {
+  inset: -10%;
+  border-radius: 50%;
+  background: none;
+  box-shadow: none;
+  border: 1px dashed #deb77a88;
+  animation: wheel 95s linear infinite;
+}
+.seal > span {
+  display: block;
+  position: absolute;
+  inset: 7%;
+  background: url(/assets/sigils.png) 0 0/400% 200%;
+  mix-blend-mode: screen;
+  filter: saturate(0.74);
+}
+.siglabel {
+  position: absolute;
+  white-space: nowrap;
+  top: 125%;
+  font:
+    normal clamp(13px, 1.22vw, 21px) Georgia,
+    serif;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  text-align: center;
+  text-shadow:
+    0 2px 3px #000,
+    0 0 8px #000,
+    0 0 13px #000;
+}
+.siglabel:before {
+  content: '';
+  position: absolute;
+  inset: -5px -25px;
+  z-index: -1;
+  background: radial-gradient(ellipse, #0c0806eb, transparent 72%);
+}
+.siglabel small {
+  display: block;
+  margin-top: 4px;
+  font: 500 11px Mono;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+}
+.sig:hover .seal,
+.sig:focus-visible .seal,
+.switcher .here .seal {
+  box-shadow:
+    0 0 22px #ff8d32,
+    inset 0 0 19px #ff932e80;
+  transform: scale(1.1);
+  filter: brightness(1.3);
+}
+.sig:hover .siglabel {
+  color: var(--gold);
+}
+.star {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 22px;
+  height: 22px;
+  z-index: 1;
+}
+.star:before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border: 1px solid #d6ae77;
+  background: #23180f;
+  transform: rotate(45deg);
+  box-shadow: 0 0 7px black;
+}
+.star.lit:before,
+.star:hover:before,
+.star.earned:before {
+  background: #ffde9a;
+  box-shadow: 0 0 11px 2px #ff8b21;
+}
+.star.earned:before {
+  background: white;
+  border: 2px solid orange;
+}
+.star span {
+  display: none;
+  position: absolute;
+  bottom: 110%;
+  padding: 7px 10px;
+  background: #120d0af5;
+  border: 1px solid #af7944;
+  white-space: nowrap;
+  font-size: 12px;
+}
+.star:hover,
+.star:focus-visible {
+  z-index: 5;
+}
+.star:hover span,
+.star:focus-visible span {
+  display: block;
+}
+.embers {
+  pointer-events: none;
+  overflow: hidden;
+}
+.embers i {
+  position: absolute;
+  width: 2px;
+  height: 3px;
+  border-radius: 50%;
+  background: #ffcf77;
+  box-shadow: 0 0 7px 2px #ff5e05;
+  animation: ember 7s linear infinite;
+  opacity: 0;
+}
+@keyframes ember {
+  0% {
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(24px, -140px);
+  }
+}
+@keyframes stream {
+  to {
+    stroke-dashoffset: -274;
+  }
+}
+@keyframes arrival {
+  from {
+    opacity: 0.5;
+    transform: scale(1.03);
+  }
+}
+@keyframes wheel {
+  to {
+    transform: rotate(405deg);
+  }
+}
+.previewSky {
+  position: absolute;
+  inset: 2% 0;
+  --diam: 23px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.previewSky .siglabel {
+  display: none;
+}
+.previewSky .threads path {
+  stroke-width: 0.7;
+}
+.previewSky .sig .seal:after {
+  display: none;
+}
+.branchview:before {
+  filter: brightness(0.34) saturate(0.65);
+  background-position: 30% center;
+}
+.gamegrid {
+  position: absolute;
+  inset: 89px 3vw 78px;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 3vw;
+  max-width: 1590px;
+  margin: auto;
+}
+.skillpanel {
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.switcher {
+  display: flex;
+  justify-content: center;
+  gap: clamp(11px, 2vw, 34px);
+  padding: 10px 0 16px;
+}
+.switcher button {
+  width: clamp(32px, 3.8vw, 60px);
+  aspect-ratio: 1;
+  opacity: 0.62;
+}
+.switcher .here,
+.switcher button:hover {
+  opacity: 1;
+}
+.skillscroll,
+.skillinfo {
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: #91633c44 transparent;
+  scrollbar-width: thin;
+}
+.track {
+  position: relative;
+  max-width: 820px;
+  margin: auto;
+}
+.track > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.track > svg path {
+  stroke: #d9b786a3;
+  stroke-width: 1.4;
+  vector-effect: non-scaling-stroke;
+  fill: none;
+  stroke-dasharray: 5 4;
+}
+.track .activepath {
+  stroke: #ffc75a;
+  stroke-dasharray: none;
+  stroke-width: 2;
+}
+.skillnode {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  flex-direction: column;
+  width: 165px;
+  gap: 12px;
+}
+.skillnode > span {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid #e9b46b;
+  background: #23170e;
+  color: #ffe1a2;
+  box-shadow:
+    0 0 0 3px #140b06,
+    0 0 0 4px #c38947;
+  position: relative;
+  font: 500 16px Mono;
+}
+.skillnode > span:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: rotate(45deg);
+  border: 1px solid #f1ba6d;
+  z-index: -1;
+  background: #29180d;
+}
+.skillnode b {
+  font-size: 13px;
+  text-shadow:
+    0 0 5px #000,
+    0 0 10px #000;
+  background: #100b08d1;
+  padding: 3px 8px;
+}
+.skillnode small {
+  font: 10px Mono;
+  display: block;
+  color: #dbb076;
+  margin-top: 2px;
+}
+.skillnode.waiting > span {
+  filter: grayscale(0.95);
+  color: #bcb5af;
+}
+.skillnode.won > span {
+  background: #ffcf78;
+  color: #351b09;
+}
+.skillnode.chosen > span,
+.skillnode:hover > span {
+  box-shadow:
+    0 0 0 4px #ffb858,
+    0 0 32px 9px #ff732b;
+  filter: none;
+}
+.skillnode.chosen b {
+  color: #ffdc92;
+}
+.skillinfo {
+  background: linear-gradient(130deg, #231911ed, #100e0df7 57%);
+  border: 1px solid #9a6f42a3;
+  outline: 1px solid #654629;
+  outline-offset: 4px;
+  padding: clamp(19px, 2.3vw, 42px);
+}
+.skillinfo h2 {
+  margin: 10px 0 23px;
+}
+.skillinfo p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #c3b9aa;
+  margin: 6px 0 10px;
+}
+.skillinfo .eyebrow,
+.skillinfo .ghost {
+  color: var(--gold);
+}
+.skilltask {
+  display: flex;
+  gap: 15px;
+  align-items: start;
+  padding: 17px 0 9px;
+  border-top: 1px solid #57412c88;
+}
+.skilltask > svg {
+  margin: 3px;
+  color: #b29b7a;
+}
+.skilltask .check {
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-size: 17px;
+}
+.skilltask .checked {
+  background: var(--gold);
+  color: #111;
+}
+.dep {
+  width: 100%;
+  padding: 9px 0;
+  justify-content: start;
+  color: #ffcd8b;
+  font-size: 13px;
+}
+.dep svg:last-child {
+  margin-left: auto;
+}
+.reward {
+  animation: win 0.72s ease-out;
+}
+@keyframes win {
+  from {
+    box-shadow:
+      0 0 50px #ffa34188,
+      inset 0 0 40px #ff8c234d;
+  }
+}
+@media (max-width: 900px) {
+  .gamebar,
+  .gamefoot {
+    gap: 12px;
+  }
+  .gamefoot small {
+    display: none;
+  }
+  .gamegrid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .skillnode {
+    width: 136px;
+  }
+  .xp {
+    gap: 7px 12px;
+  }
+  .land .star {
+    pointer-events: none;
+  }
+  .star:before {
+    width: 5px;
+    height: 5px;
+  }
+}
+@media (max-width: 700px) {
+  .atlasgame {
+    --diam: clamp(45px, 12vw, 69px);
+  }
+  .atlasgame:before {
+    background-size:
+      cover,
+      cover,
+      auto 83%;
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+  .gamebar {
+    gap: 10px;
+    height: 66px;
+    background: #090706c4;
+  }
+  .worldTitle h1 {
+    font-size: 18px;
+  }
+  .worldTitle small {
+    font-size: 8px;
+  }
+  .gamebar button {
+    height: 30px;
+    width: 30px;
+  }
+  .gamebar svg {
+    width: 16px;
+  }
+  .xp {
+    font-size: 9px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    letter-spacing: 0.4px;
+    margin: 0;
+  }
+  .xp i {
+    display: none;
+  }
+  .gamefoot {
+    height: 62px;
+    background: #0e0a07;
+    gap: 12px;
+    justify-content: space-between;
+  }
+  .footbtn {
+    font-size: 10px;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .footbtn.on:after {
+    bottom: -5px;
+  }
+  .quest {
+    font-size: 12px;
+    padding: 10px 12px;
+    gap: 4px;
+  }
+  .siglabel {
+    font-size: 11px;
+    letter-spacing: 0.04em;
+  }
+  .siglabel small {
+    font-size: 9px;
+  }
+  .land {
+    top: 3%;
+    height: 96%;
+  }
+  .star {
+    display: none;
+  }
+  .gamegrid {
+    inset: 67px 10px 70px;
+    grid-template-columns: 100%;
+    grid-template-rows: 45% 55%;
+    gap: 0;
+  }
+  .switcher button {
+    width: 28px;
+  }
+  .switcher {
+    padding: 7px 0 10px;
+  }
+  .skillnode {
+    width: 124px;
+    gap: 8px;
+  }
+  .skillnode b {
+    font-size: 11px;
+  }
+  .skillnode > span {
+    width: 31px;
+    height: 31px;
+    font-size: 12px;
+  }
+  .skillinfo {
+    padding: 15px;
+    outline: none;
+  }
+  .skillinfo h2 {
+    font-size: 23px;
+    margin: 6px 0 13px;
+  }
+  .topnote {
+    font-size: 9px;
+  }
+  .gamefoot .spacer {
+    display: none;
+  }
+  .skilltask {
+    padding-top: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .atlasgame *,
+  .atlasgame:before,
+  .sig .seal:after {
+    animation: none !important;
+  }
+}
+
+.sig .seal {
+  position: absolute;
+  inset: 0;
+}
+.siglabel {
+  left: 50%;
+  transform: translateX(-50%);
+}
+.switcher button {
+  height: clamp(32px, 3.8vw, 60px);
+}
+@media (max-width: 700px) {
+  .switcher button {
+    height: 28px;
+  }
+}
+@media (max-width: 700px) {
+  .land .threads path:nth-child(n + 13) {
+    display: none;
+  }
+  .land .sig {
+    transform: translate(-50%, -50%) translateZ(0);
+  }
+}
+@media (min-width: 701px) and (max-height: 765px) {
+  .land {
+    top: 3%;
+    height: 92%;
+  }
+  .siglabel {
+    font-size: 13px;
+  }
+}
+.star span {
+  max-width: 175px;
+  white-space: normal;
+}
+
+.gamefoot .journey {
+  display: grid;
+  gap: 3px;
+  justify-items: end;
+  font-size: 12px;
+}
+.trailname,
+.follow {
+  color: var(--gold);
+  font-weight: 750;
+}
+.trailstep {
+  color: #d8cab7;
+}
+.follow {
+  font-size: 12px;
+  margin: 0 12px 15px 0;
+  padding: 7px 12px;
+  border: 1px solid #aa865c7f;
+  background: #f9b3500c;
+  border-radius: 4px;
+}
+.follow:hover,
+.trailname:hover,
+.trailstep:hover {
+  color: white;
+}
+.sig.marked .seal {
+  box-shadow:
+    0 0 34px 7px #ed761799,
+    inset 0 0 28px #f2893566;
+}
+.star.tracked:before {
+  background: #ff922b;
+  box-shadow: 0 0 10px 3px #f87e35;
+  border-color: #fff;
+}
+.track > svg .road {
+  stroke: #ffb34e;
+  stroke-width: 2;
+  animation: travel 5s linear infinite;
+}
+@keyframes travel {
+  to {
+    stroke-dashoffset: -90;
+  }
+}
+.skillnode.enroute:not(.chosen) > span {
+  box-shadow:
+    0 0 0 3px #c38947,
+    0 0 20px #ffaa31;
+}
+.skillnode .glyph i {
+  position: absolute;
+  bottom: -6px;
+  right: -5px;
+  padding: 3px;
+  background: #15100b;
+  border-radius: 100%;
+  border: 1px solid #a08869;
+  display: grid;
+  place-items: center;
+}
+.skillnode .glyph:after {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  background: conic-gradient(#fff0af var(--sweep), transparent 0);
+  mask: radial-gradient(closest-side, transparent 87%, black 90%);
+}
+.skillnode .glyph svg {
+  pointer-events: none;
+}
+#dialog.loot {
+  border: 1px solid #d6ac6c;
+  padding: 35px;
+  background: radial-gradient(ellipse at 50% 10%, #67341488, transparent 52%), #100e0b;
+  box-shadow: 0 0 70px #fd932b42;
+  animation: appear 0.38s ease-out;
+}
+@keyframes appear {
+  from {
+    transform: translateY(25px) scale(0.93);
+    opacity: 0.2;
+  }
+}
+.victory {
+  text-align: center;
+}
+.victory .seal {
+  width: 88px;
+  height: 88px;
+  margin: 12px auto;
+  box-shadow:
+    0 0 38px #eb8c2c7a,
+    inset 0 0 18px #ee9d224d;
+}
+.victory h2 {
+  font: normal 32px Georgia;
+  color: #ffebc3;
+}
+.loot .eyebrow {
+  color: #ffcb83;
+}
+.loot .primary {
+  margin-top: 20px;
+  background: #ffd18d;
+  width: 100%;
+}
+@media (max-width: 1050px) {
+  .journey .trailstep {
+    display: none;
+  }
+  .gamefoot .journey {
+    max-width: 180px;
+  }
+}
+@media (max-width: 750px) {
+  .gamefoot .journey {
+    max-width: 100%;
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    right: 0;
+    background: #130b06e8;
+    padding: 6px;
+    justify-items: center;
+    font-size: 11px;
+  }
+  .branchview:has(.journey) .gamegrid {
+    bottom: 96px;
+  }
+  .overworld:has(.journey) .land {
+    height: 90%;
+  }
+  .skillnode .glyph > svg {
+    width: 16px;
+  }
+}

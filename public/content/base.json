@@ -1,0 +1,4482 @@
+{
+ "sources": [
+  {
+   "id": "med-lid",
+   "title": "Ptosis Correction (Adults)",
+   "url": "https://www.cuh.nhs.uk/patient-information/ptosis-correction-adults/",
+   "publisher": "Cambridge University Hospitals",
+   "kind": "Kliniczne",
+   "note": "Opadanie górnej powieki, przyczyny, cel korekcji i ryzyko niedomykania oka."
+  },
+  {
+   "id": "med-alarm",
+   "title": "Eyelid problems",
+   "url": "https://www.nhs.uk/symptoms/eyelid-problems/",
+   "publisher": "NHS",
+   "kind": "Kliniczne",
+   "note": "Kiedy problem z powieką wymaga pilnej pomocy."
+  },
+  {
+   "id": "med-bleph",
+   "title": "Blepharoplasty",
+   "url": "https://www.cuh.nhs.uk/patient-information/blepharoplasty/",
+   "publisher": "Cambridge University Hospitals",
+   "kind": "Kliniczne",
+   "note": "Nadmiar skóry, położenie brwi, suchość oka i możliwe powikłania."
+  },
+  {
+   "id": "med-bleph2",
+   "title": "Eyelid surgery",
+   "url": "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/eyelid-surgery/",
+   "publisher": "NHS",
+   "kind": "Kliniczne",
+   "note": "Zakres blefaroplastyki, koszty opieki, ograniczenia i możliwe powikłania."
+  },
+  {
+   "id": "med-implant",
+   "title": "Facial Implants",
+   "url": "https://www.plasticsurgery.org/cosmetic-procedures/facial-implants",
+   "publisher": "American Society of Plastic Surgeons",
+   "kind": "Kliniczne",
+   "note": "Różnice między implantami brody i żuchwy. Informacja towarzystwa chirurgów o wykonywanych zabiegach."
+  },
+  {
+   "id": "med-risk",
+   "title": "Facial Implants Risks and Safety",
+   "url": "https://www.plasticsurgery.org/cosmetic-procedures/facial-implants/safety",
+   "publisher": "American Society of Plastic Surgeons",
+   "kind": "Kliniczne",
+   "note": "Ryzyko przemieszczenia implantu, infekcji i uszkodzenia nerwów."
+  },
+  {
+   "id": "med-genio",
+   "title": "Genioplasty",
+   "url": "https://www.cuh.nhs.uk/patient-information/genioplasty/",
+   "publisher": "Cambridge University Hospitals",
+   "kind": "Kliniczne",
+   "note": "Zmiana położenia części kostnej brody i powrót do sprawności."
+  },
+  {
+   "id": "med-jaws",
+   "title": "Jaw or chin corrective surgery (orthognathic surgery) Patient information and consent",
+   "url": "https://www.cuh.nhs.uk/patient-information/patient-information-and-consent-to-jaw-or-chin-corrective-surgery-orthognathic-surgery/",
+   "publisher": "Cambridge University Hospitals",
+   "kind": "Kliniczne",
+   "note": "Korekcja zgryzu, plan ortodontyczny, rekonwalescencja i powikłania."
+  },
+  {
+   "id": "med-tmd",
+   "title": "TMD",
+   "url": "https://www.nidcr.nih.gov/health-info/tmd",
+   "publisher": "NIDCR / NIH",
+   "kind": "Kliniczne",
+   "note": "Ból mięśni żucia, trzaski, blokowanie żuchwy i ostrożność przy nieodwracalnym leczeniu."
+  },
+  {
+   "id": "med-mewing",
+   "title": "What is Mewing, and Does it Work?",
+   "url": "https://aaoinfo.org/whats-trending/is-mewing-bad-for-you/",
+   "publisher": "American Association of Orthodontists",
+   "kind": "Kliniczne",
+   "note": "Ocena dowodów na mewing i ryzyka samodzielnego nacisku na zęby."
+  },
+  {
+   "id": "med-yoga",
+   "title": "Efficacy of Conservative Techniques for Mechanical Facial Rejuvenation: A Systematic Review",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/41322034/",
+   "publisher": "Seraj i wsp. • Aesthetic Surgery Journal Open Forum, 2025",
+   "kind": "Kliniczne",
+   "note": "Przegląd systematyczny badań ćwiczeń i masażu twarzy. Włączone badania objęły wyłącznie kobiety."
+  },
+  {
+   "id": "med-white",
+   "title": "Teeth whitening",
+   "url": "https://www.nhs.uk/tests-and-treatments/teeth-whitening/",
+   "publisher": "NHS",
+   "kind": "Kliniczne",
+   "note": "Kwalifikacja do wybielania, ograniczenia przy koronach i ryzyko nadwrażliwości."
+  },
+  {
+   "id": "med-braces",
+   "title": "Braces",
+   "url": "https://www.nhs.uk/tests-and-treatments/braces/",
+   "publisher": "NHS",
+   "kind": "Kliniczne",
+   "note": "Rodzaje aparatu, utrzymanie higieny i retencja po leczeniu."
+  },
+  {
+   "id": "med-ortho",
+   "title": "Benefits and risks of Orthodontic Dentistry",
+   "url": "https://www.leedsth.nhs.uk/services/orthodontic-dentistry/benefits-and-risks-of-orthodontic-dentistry/",
+   "publisher": "Leeds Teaching Hospitals",
+   "kind": "Kliniczne",
+   "note": "Korzyści oraz możliwe powikłania leczenia ortodontycznego."
+  },
+  {
+   "id": "med-filler",
+   "title": "Dermal Fillers (Soft Tissue Fillers)",
+   "url": "https://www.fda.gov/medical-devices/aesthetic-cosmetic-devices/dermal-fillers-soft-tissue-fillers",
+   "publisher": "FDA",
+   "kind": "Kliniczne",
+   "note": "Ryzyko naczyniowe wypełniaczy i objawy alarmowe. Informacje regulacyjne dotyczą USA."
+  },
+  {
+   "id": "med-nose",
+   "title": "Nose reshaping (rhinoplasty)",
+   "url": "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/nose-reshaping-rhinoplasty/",
+   "publisher": "NHS",
+   "kind": "Kliniczne",
+   "note": "Wpływ operacji nosa na wygląd, oddychanie i węch."
+  },
+  {
+   "id": "med-check",
+   "title": "Sprawdź, komu powierzasz swoje zdrowie",
+   "url": "https://pacjent.gov.pl/sprawdz-komu-powierzasz-swoje-zdrowie",
+   "publisher": "Pacjent.gov.pl",
+   "kind": "Kliniczne",
+   "note": "Weryfikacja uprawnień pracownika medycznego w Polsce przez mojeIKP."
+  },
+  {
+   "id": "med-budget",
+   "title": "Choosing who will do your cosmetic procedure",
+   "url": "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/advice/choosing-who-will-do-your-procedure/",
+   "publisher": "NHS",
+   "kind": "Kliniczne",
+   "note": "Pytania do wykonującego zabieg o doświadczenie, koszty i opiekę po zabiegu. Rejestry dotyczą Wielkiej Brytanii."
+  },
+  {
+   "id": "med-decision",
+   "title": "Is a cosmetic procedure right for me?",
+   "url": "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/advice/cosmetic-procedure-right-for-me/",
+   "publisher": "NHS",
+   "kind": "Kliniczne",
+   "note": "Motywacja, koszty utrzymania efektu i czas do namysłu."
+  },
+  {
+   "id": "med-mind",
+   "title": "Body dysmorphic disorder (BDD)",
+   "url": "https://www.nhs.uk/mental-health/conditions/body-dysmorphia/",
+   "publisher": "NHS",
+   "kind": "Kliniczne",
+   "note": "Wpływ uporczywych zmartwień o wygląd na codzienne funkcjonowanie i dostępne formy wsparcia."
+  },
+  {
+   "id": "med-photo",
+   "title": "Quantifying Facial Distortion in Modern Digital Photography",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/37543968/",
+   "publisher": "PubMed • PMID 37543968",
+   "kind": "Kliniczne",
+   "note": "Badanie zdjęć 12 osób z różnych odległości. Krótki dystans zmieniał proporcje na fotografii."
+  },
+  {
+   "id": "med-hair",
+   "title": "Hair loss: Diagnosis and treatment",
+   "url": "https://www.aad.org/public/diseases/hair-loss/treatment/diagnosis-treat",
+   "publisher": "American Academy of Dermatology",
+   "kind": "Kliniczne",
+   "note": "Różne przyczyny utraty włosów i dobór postępowania po ocenie dermatologicznej."
+  },
+  {
+   "id": "med-transplant",
+   "title": "Hair transplant",
+   "url": "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/hair-transplant/",
+   "publisher": "NHS",
+   "kind": "Kliniczne",
+   "note": "Kwalifikacja, gojenie i możliwe dalsze przerzedzanie włosów po przeszczepie."
+  },
+  {
+   "id": "med-styling",
+   "title": "How to stop damaging your hair",
+   "url": "https://www.aad.org/public/diseases/hair-loss/insider/stop-damage",
+   "publisher": "American Academy of Dermatology",
+   "kind": "Kliniczne",
+   "note": "Ograniczanie uszkodzeń włosów w czasie suszenia i stylizacji."
+  },
+  {
+   "id": "med-skin",
+   "title": "Skin care tips for men",
+   "url": "https://www.aad.org/public/everyday-care/skin-care-basics/care/skin-care-for-men",
+   "publisher": "American Academy of Dermatology",
+   "kind": "Kliniczne",
+   "note": "Mycie, golenie, nawilżanie i ochrona przed promieniowaniem UV."
+  },
+  {
+   "id": "med-test",
+   "title": "How to test skin care products",
+   "url": "https://www.aad.org/public/everyday-care/skin-care-secrets/prevent-skin-problems/test-skin-care-products",
+   "publisher": "American Academy of Dermatology",
+   "kind": "Kliniczne",
+   "note": "Próba tolerancji nowego kosmetyku na niewielkim obszarze skóry."
+  },
+  {
+   "id": "med-makeup",
+   "title": "I have acne! Is it okay to wear makeup?",
+   "url": "https://www.aad.org/public/diseases/acne/causes/makeup",
+   "publisher": "American Academy of Dermatology",
+   "kind": "Kliniczne",
+   "note": "Dobór kosmetyków kolorowych do skóry trądzikowej, demakijaż i higiena pędzli."
+  },
+  {
+   "id": "med-brows",
+   "title": "Using Cosmetics Safely",
+   "url": "https://www.fda.gov/cosmetics/resources-consumers-cosmetics/using-cosmetics-safely",
+   "publisher": "FDA",
+   "kind": "Kliniczne",
+   "note": "Bezpieczne stosowanie kosmetyków w okolicach oczu i brwi. Informacje regulacyjne dotyczą USA."
+  },
+  {
+   "id": "med-posture",
+   "title": "Neck pain",
+   "url": "https://www.nhs.uk/symptoms/neck-pain-and-stiff-neck/",
+   "publisher": "NHS",
+   "kind": "Kliniczne",
+   "note": "Ułożenie głowy podczas snu, przerwy od siedzenia i objawy do konsultacji."
+  },
+  {
+   "id": "med-move",
+   "title": "Physical activity",
+   "url": "https://www.who.int/europe/news-room/fact-sheets/item/physical-activity/",
+   "publisher": "WHO Europe",
+   "kind": "Kliniczne",
+   "note": "Zalecenia dotyczące aktywności aerobowej i wzmacniania mięśni u dorosłych."
+  },
+  {
+   "id": "med-sleep",
+   "title": "About Sleep",
+   "url": "https://www.cdc.gov/sleep/about/index.html",
+   "publisher": "CDC",
+   "kind": "Kliniczne",
+   "note": "Zapotrzebowanie na sen u dorosłych, jakość snu i sposób prowadzenia dziennika."
+  },
+  {
+   "id": "med-food",
+   "title": "Talerz zdrowego żywienia",
+   "url": "https://pacjent.gov.pl/aktualnosc/talerz-zdrowego-zywienia",
+   "publisher": "Pacjent.gov.pl",
+   "kind": "Kliniczne",
+   "note": "Przykłady produktów i orientacyjne proporcje w całodziennym jadłospisie."
+  },
+  {
+   "id": "cult-black",
+   "title": "What exactly is the ‘Blackpill’?",
+   "url": "https://looksmax.org/threads/what-exactly-is-the-blackpill.170186/",
+   "publisher": "Looksmax.org",
+   "kind": "Forum",
+   "note": "Spór o definicję. Jedni uczestnicy uznają znaczenie wyglądu, inni przypisują mu niemal wszystko. Wątek zawiera obraźliwy język."
+  },
+  {
+   "id": "cult-luo",
+   "title": "What Leads to Romantic Attraction?",
+   "url": "https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1467-6494.2009.00570.x",
+   "publisher": "Luo i Zhang · Journal of Personality, 2009",
+   "kind": "Badanie",
+   "note": "Szybkie randki. W tej próbie atrakcyjność fizyczna partnera najsilniej przewidywała zainteresowanie na starcie."
+  },
+  {
+   "id": "cult-baxter",
+   "title": "Initial impressions of compatibility and mate value predict later dating and romantic interest",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9659375/pdf/#page=1",
+   "publisher": "Baxter i in. · PNAS, 2022",
+   "kind": "Badanie",
+   "note": "Trzy badania, 559 osób i ponad 6600 szybkich randek. Analiza uwzględniała też kontakt po spotkaniu."
+  },
+  {
+   "id": "cult-camera",
+   "title": "What affects your rating picture",
+   "url": "https://looksmax.org/threads/what-affects-your-rating-picture.449654/",
+   "publisher": "Looksmax.org",
+   "kind": "Forum",
+   "note": "Punkt wyjścia do testu perspektywy. Oceny atrakcyjności w komentarzach są subiektywne."
+  },
+  {
+   "id": "cult-perspective",
+   "title": "Quantifying Facial Distortion in Modern Digital Photography",
+   "url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/lary.30935#page=1",
+   "publisher": "Derakhshan i in. · The Laryngoscope",
+   "kind": "Badanie",
+   "note": "Badanie zdjęć 12 osób z sześciu odległości. Mierzono odwzorowanie proporcji, bez ocen atrakcyjności."
+  },
+  {
+   "id": "cult-eyes",
+   "title": "Upper eyelid exposure",
+   "url": "https://looksmax.org/threads/upper-eyelid-exposure.2153984/",
+   "publisher": "Looksmax.org",
+   "kind": "Forum",
+   "note": "Komentujący różnie interpretują dwa zdjęcia. Nie wiadomo, czy autor metamorfozy w ogóle coś zmienił."
+  },
+  {
+   "id": "cult-brows",
+   "title": "Eye Area Softmaxxing",
+   "url": "https://forum.looksmaxxing.com/threads/eye-area-softmaxxing.176668/",
+   "publisher": "Looksmaxxing Forum",
+   "kind": "Forum",
+   "note": "Inspiracja stylizacją brwi. Autor miesza preferencje estetyczne z twierdzeniami bez potwierdzenia."
+  },
+  {
+   "id": "cult-makeup",
+   "title": "Makeupfrauding Made Easy",
+   "url": "https://forum.looksmaxxing.com/threads/makeupfrauding-made-easy-men-actually-everyone-gtfih.196653/",
+   "publisher": "Looksmaxxing Forum",
+   "kind": "Forum",
+   "note": "Wątek o doborze odcienia, korektorze i pudrze. Linki do sklepów i opinie o kosmetykach wymagają własnej weryfikacji."
+  },
+  {
+   "id": "cult-hair",
+   "title": "Hairmaxxing",
+   "url": "https://forum.looksmaxxing.com/threads/hairmaxxing.179444/",
+   "publisher": "Looksmaxxing Forum",
+   "kind": "Forum",
+   "note": "Galeria cięć i sposobów układania według tekstury włosa. Reguły doboru do kształtu twarzy to gust autora."
+  },
+  {
+   "id": "cult-style",
+   "title": "The Ultimate Fashion and Style Maxxing Guide",
+   "url": "https://looksmax.org/threads/the-ultimate-fashion-and-style-maxxing-guide-includes-pictures.1467416/",
+   "publisher": "Looksmax.org",
+   "kind": "Forum",
+   "note": "Katalog krojów i zestawów. Podany przez autora próg tkanki tłuszczowej to arbitralna opinia."
+  },
+  {
+   "id": "cult-perfume",
+   "title": "Fragrance guide",
+   "url": "https://looksmax.org/threads/fragrance-guide.1429193/",
+   "publisher": "Looksmax.org",
+   "kind": "Forum",
+   "note": "Podstawowe słownictwo o zapachach oraz subiektywne oceny. Trwałość sprawdź osobiście."
+  },
+  {
+   "id": "cult-tinder",
+   "title": "Ultimate Tinder guide by Niklaus",
+   "url": "https://looksmax.org/threads/ultimate-tinder-guide-by-niklaus-still-in-progress.596671/",
+   "publisher": "Looksmax.org",
+   "kind": "Forum",
+   "note": "Poglądy autora na pierwszy kadr i opowiadanie historii. Brak danych, które potwierdzałyby uniwersalne zasady doboru zdjęć."
+  },
+  {
+   "id": "cult-selfies",
+   "title": "Guide to make your Tinder profile worthy with only selfies",
+   "url": "https://looksmax.org/threads/guide-to-make-your-tinder-profile-worthy-with-only-selfies.520581/",
+   "publisher": "Looksmax.org",
+   "kind": "Forum",
+   "note": "Kontrprzykład dla kategorycznego zakazu selfie. Autor promuje też retusz, który pomijamy."
+  },
+  {
+   "id": "cult-bumble",
+   "title": "Adding profile prompts",
+   "url": "https://support.bumble.com/hc/en-us/articles/31602664871453-Adding-profile-prompts",
+   "publisher": "Bumble Support",
+   "kind": "Platforma",
+   "note": "Instrukcja łączenia odpowiedzi z fotografią. Dokumentacja funkcji od dostawcy aplikacji."
+  },
+  {
+   "id": "cult-social",
+   "title": "Guide to socialmaxxing (revised)",
+   "url": "https://looksmax.org/threads/guide-to-socialmaxxing-revised.1513828/",
+   "publisher": "Looksmax.org",
+   "kind": "Forum",
+   "note": "Pożyteczne uwagi o pauzach i słuchaniu obok stereotypowych reguł o głosie i statusie."
+  },
+  {
+   "id": "cult-follow",
+   "title": "It Doesn’t Hurt to Ask. Question-Asking Increases Liking",
+   "url": "https://www.hbs.edu/ris/Publication%20Files/Huang%20et%20al%202017_6945bc5e-3b3e-4c0a-addd-254c9e603c60.pdf#page=1",
+   "publisher": "Huang i in. · JPSP, 2017",
+   "kind": "Badanie",
+   "note": "Trzy badania rozmów w parach. Korekta z 2025 r. dotyczyła raportowania części wyników i zachowała wnioski."
+  },
+  {
+   "id": "cult-jaw",
+   "title": "Takeaways from my jaw surgery",
+   "url": "https://looksmax.org/threads/takeaways-from-my-jaw-surgery.936077/",
+   "publisher": "Looksmax.org",
+   "kind": "Forum",
+   "note": "Osobista relacja po operacji obu szczęk. Autor opisuje satysfakcję i utrzymujące się dolegliwości. Nie potwierdzono dokumentacji."
+  },
+  {
+   "id": "cult-hex",
+   "title": "Hexumlite · JawHacks #99",
+   "url": "https://podcasts.apple.com/us/podcast/99-hexumlite-looksmaxxer-talks-about-his-insane-transformation/id1779530583?i=1000747996252",
+   "publisher": "JawHacks / Apple Podcasts",
+   "kind": "Twórca",
+   "note": "Wywiad z Hexumlite. Opis odcinka wymienia koszt i komplikacje. Prowadzący sprzedaje coaching. Nie wiadomo, czy o tę osobę chodzi w haśle „Hexum”."
+  },
+  {
+   "id": "cult-clav",
+   "title": "Inside Clavicular’s Thirsty Tour of New York City",
+   "url": "https://www.gq.com/story/inside-claviculars-thirsty-tour-of-new-york-city",
+   "publisher": "Kieran Press-Reynolds · GQ",
+   "kind": "Reportaż",
+   "note": "Obserwacje reportera i wypowiedzi streamera o kulisach viralowych klipów. Materiał opisuje także agresję i ryzykowne zachowania."
+  },
+  {
+   "id": "cult-safety",
+   "title": "Looksmaxxing’s Negative Effects on Teens",
+   "url": "https://health.clevelandclinic.org/looksmaxxing",
+   "publisher": "Cleveland Clinic",
+   "kind": "Kliniczne",
+   "note": "Materiał dla opiekunów nastolatków, przywołany w kwestii braku dowodów na skuteczność celowych urazów twarzy."
+  },
+  {
+   "id": "cult-marlon",
+   "title": "American Style Today, in Photos · The Face",
+   "url": "https://www.vanityfair.com/story/american-style-portfolio-pictures",
+   "publisher": "Vanity Fair",
+   "kind": "Reportaż",
+   "note": "Portret Marlona Lundgrena Garcii w redakcyjnym przeglądzie stylu. To jedna możliwa interpretacja imienia „Marlon”."
+  },
+  {
+   "id": "cult-shorts",
+   "title": "Analiza zaangażowania w YouTube",
+   "url": "https://support.google.com/youtube/answer/9313698?hl=PL",
+   "publisher": "YouTube, Pomoc",
+   "kind": "Platforma",
+   "note": "Dokumentacja wskaźników w YouTube Studio, w tym średniego czasu oglądania."
+  },
+  {
+   "id": "cult-pose",
+   "title": "How to look good in school pictures",
+   "url": "https://looksmax.org/threads/how-to-look-good-in-school-pictures-gtfih-guide.1380256/",
+   "publisher": "Looksmax.org",
+   "kind": "Forum",
+   "note": "Post o testowaniu pozy z perspektywy aparatu. Inspiracja do ćwiczenia przed sesją, bez zastosowań medycznych."
+  },
+  {
+   "id": "src-spin",
+   "title": "The SPIN Methodology",
+   "url": "https://www.huthwaiteinternational.com/spin-methodology",
+   "publisher": "Huthwaite International",
+   "kind": "Poradnik",
+   "note": "Metoda jej twórców. To również dostawca szkoleń."
+  },
+  {
+   "id": "src-ig",
+   "title": "Best Practices, an Education Hub for Creators",
+   "url": "https://about.fb.com/news/2024/10/best-practices-education-hub-creators-instagram/",
+   "publisher": "Instagram",
+   "kind": "Platforma",
+   "note": "Oficjalny opis panelu dla twórców."
+  },
+  {
+   "id": "src-yt",
+   "title": "Measure key moments for audience retention",
+   "url": "https://support.google.com/youtube/answer/9314415",
+   "publisher": "YouTube Help",
+   "kind": "Platforma",
+   "note": "Jak czytać wykres i kiedy pojawiają się dane."
+  },
+  {
+   "id": "src-fit",
+   "title": "Does It Fit? Checklist",
+   "url": "https://www.putthison.com/does-it-fit-checklist-a-friend-of-mine-recently/",
+   "publisher": "Put This On",
+   "kind": "Poradnik",
+   "note": "Poradnik redakcyjny o klasycznych krojach."
+  },
+  {
+   "id": "src-consent",
+   "title": "Consent 101",
+   "url": "https://rainn.org/share-the-facts/consent-101-respect-boundaries-and-building-trust",
+   "publisher": "RAINN",
+   "kind": "Poradnik",
+   "note": "Wzajemność, zakomunikowane granice i zgoda."
+  }
+ ],
+ "cards": [
+  {
+   "id": "clinic-lid",
+   "area": "hard",
+   "title": "Widoczność górnej powieki a ptoza",
+   "summary": "Ilość widocznej skóry nad rzęsami i wysokość brzegu powieki to dwie różne cechy.",
+   "body": "W dyskusjach o „upper eyelid exposure” chodzi zwykle o pasek skóry widoczny między rzęsami a załamaniem powieki. Na jego wygląd wpływa też położenie brwi. Ptoza oznacza opadanie górnej powieki, a operacja ptozy ma unieść jej brzeg. Ze zdjęcia nie da się ustalić wskazań do takiej operacji.",
+   "action": "Zapisz, czy chodzi o wygląd fałdu, zasłanianie pola widzenia, czy zmianę po jednej stronie. Przy wątpliwościach omów to z okulistą zajmującym się powiekami.",
+   "caution": "Nagłe opadnięcie powieki wymaga pilnej oceny medycznej. Nie czekaj na planową konsultację estetyczną.",
+   "sources": [
+    "med-lid",
+    "med-alarm",
+    "med-bleph"
+   ]
+  },
+  {
+   "id": "clinic-bleph",
+   "area": "hard",
+   "title": "Blefaroplastyka i ryzyko suchego oka",
+   "summary": "Usunięcie nadmiaru skóry może odsłonić część powieki, którą chcesz mniej eksponować.",
+   "body": "Przy blefaroplastyce chirurg usuwa lub przemieszcza tkanki powiek. Wynik zależy m.in. od położenia brwi i obecności nadmiaru skóry. Zgłoś wcześniejsze pieczenie, uczucie piasku pod powiekami i trudności z domykaniem oczu.",
+   "action": "Zapytaj okulistę, jak zmieni się widoczny fałd, czy domykanie oka jest pełne, jakie masz alternatywy i co się stanie, jeśli niczego nie zmienisz.",
+   "caution": "Możliwe są suchość, asymetria, trudność z domknięciem oka i blizny. Rzadko występuje krwawienie w oczodole lub pogorszenie widzenia.",
+   "sources": [
+    "med-bleph",
+    "med-bleph2"
+   ]
+  },
+  {
+   "id": "clinic-implant",
+   "area": "hard",
+   "title": "Implanty kątów żuchwy czy brody?",
+   "summary": "Szerokość dolnej części twarzy i wysunięcie brody w profilu to osobne cele.",
+   "body": "Implanty w okolicy kątów żuchwy mogą zwiększyć szerokość dolnej części twarzy. Implant brody zmienia jej rozmiar i wysunięcie. Jeżeli problem dotyczy kontaktu zębów, potrzebna jest osobna ocena zgryzu.",
+   "action": "Na konsultacji z chirurgiem szczękowo-twarzowym zapytaj, co zmieni się z przodu i z boku, jakiego materiału używa oraz jak wygląda usunięcie lub wymiana implantu.",
+   "caution": "Ryzyko obejmuje zakażenie, przemieszczenie implantu, zmianę czucia, uszkodzenie nerwu i konieczność kolejnej operacji.",
+   "sources": [
+    "med-implant",
+    "med-risk",
+    "med-jaws"
+   ]
+  },
+  {
+   "id": "clinic-genio",
+   "area": "hard",
+   "title": "Genioplastyka kostna",
+   "summary": "Chirurg zmienia położenie kostnej części brody. Samo przesunięcie brody nie koryguje kontaktu zębów.",
+   "body": "Operacja polega na przemieszczeniu fragmentu kości i ustabilizowaniu go płytkami oraz śrubami. W razie wady zgryzu plan może wymagać odrębnego leczenia ortodontycznego i chirurgicznego. Obie decyzje warto omówić łącznie.",
+   "action": "Zapytaj, co w Twoim przypadku dałoby pozostawienie obecnego profilu, jak oceniono zgryz i jakie ryzyko dla czucia wargi niesie zmiana położenia brody.",
+   "caution": "Drętwienie brody lub dolnej wargi może utrzymywać się długo, czasem trwale. Możliwe jest też zakażenie wymagające usunięcia elementów mocujących.",
+   "sources": [
+    "med-genio",
+    "med-jaws"
+   ]
+  },
+  {
+   "id": "clinic-jaws",
+   "area": "hard",
+   "title": "Chirurgia ortognatyczna i zgryz",
+   "summary": "Przy wadach szkieletowych ortodonta i chirurg wspólnie oceniają, czy wystarczy przesunięcie zębów.",
+   "body": "Operacja ortognatyczna zmienia położenie szczęki lub żuchwy. Często wymaga leczenia ortodontycznego przed operacją i po niej. W pracy opartej na mówieniu znaczenie ma też moment powrotu do całego dnia rozmów.",
+   "action": "Zapytaj o rozpoznanie, wariant bez operacji, kolejność etapów, kontrole zgryzu oraz prognozowany powrót do jedzenia i prowadzenia rozmów handlowych.",
+   "caution": "Oprócz obrzęku i przerwy w pracy trzeba uwzględnić krwawienie, zakażenie, możliwe trwałe zaburzenia czucia i ewentualną ponowną korekcję zgryzu.",
+   "sources": [
+    "med-jaws",
+    "med-ortho"
+   ]
+  },
+  {
+   "id": "clinic-ortho",
+   "area": "hard",
+   "title": "Aparat, nakładki i retencja",
+   "summary": "Całkowity koszt leczenia obejmuje też utrzymanie efektu po zdjęciu aparatu.",
+   "body": "Ortodonta ocenia ustawienie zębów, zgryz oraz stan dziąseł. Przed leczeniem trzeba zadbać o higienę i wyleczyć próchnicę. Po zakończeniu aktywnej korekty aparat retencyjny pomaga utrzymać ustawienie zębów.",
+   "action": "Poproś o rozpisanie badań, aparatu lub nakładek, kontroli, napraw i retencji. Zapytaj, które cele da się osiągnąć każdą z metod.",
+   "caution": "Możliwe są m.in. cofanie się dziąseł, skrócenie korzeni i ponowne przesunięcie zębów. Ryzyko zależy od stanu wyjściowego i przebiegu leczenia.",
+   "sources": [
+    "med-braces",
+    "med-ortho"
+   ]
+  },
+  {
+   "id": "clinic-whitening",
+   "area": "hard",
+   "title": "Wybielanie zębów",
+   "summary": "Zacznij od badania zębów i dziąseł. Korony i inne uzupełnienia mogą zachować obecny kolor.",
+   "body": "Dentysta może ocenić, czy wybielanie jest właściwe i porównać metodę gabinetową z indywidualnymi nakładkami stosowanymi pod jego kontrolą. Efekt z czasem słabnie. Odcień zębów warto oceniać w tym samym świetle.",
+   "action": "Zapytaj o wpływ wybielania na istniejące uzupełnienia, przewidywany zakres zmiany, postępowanie przy nadwrażliwości i łączny koszt wizyt.",
+   "caution": "Nadwrażliwość i podrażnienie dziąseł to możliwe działania niepożądane. Nie używaj preparatów niewiadomego pochodzenia ani domowych mieszanek.",
+   "sources": [
+    "med-white"
+   ]
+  },
+  {
+   "id": "clinic-filler",
+   "area": "hard",
+   "title": "Wypełniacze a ryzyko naczyniowe",
+   "summary": "Nawet czasowy efekt estetyczny może wiązać się z trwałym powikłaniem.",
+   "body": "Wypełniacz może zmienić kontur tkanek miękkich. Przypadkowe podanie do naczynia może doprowadzić do martwicy, utraty wzroku lub udaru. Nie każdy materiał można łatwo usunąć.",
+   "action": "Jeśli rozważasz zabieg, zapytaj lekarza o nazwę i pochodzenie preparatu, wskazania do zastosowania w tej okolicy, sposób postępowania przy powikłaniach i kontakt po zabiegu.",
+   "caution": "Nietypowy ból, zblednięcie lub sinienie skóry, objawy neurologiczne albo zmiany widzenia podczas zabiegu lub krótko po nim wymagają natychmiastowej pomocy medycznej.",
+   "sources": [
+    "med-filler",
+    "med-budget"
+   ]
+  },
+  {
+   "id": "clinic-nose",
+   "area": "hard",
+   "title": "Operacja nosa a oddychanie",
+   "summary": "Przy ocenie nosa uwzględnij drożność i wpływ odległości aparatu na zdjęcie.",
+   "body": "Krótki dystans przy selfie może zmienić widoczne proporcje środkowej części twarzy. Jeśli masz trudności z oddychaniem przez nos, opisz je laryngologowi. Ostateczny efekt operacji można ocenić dopiero po ustąpieniu obrzęku, co może trwać miesiące.",
+   "action": "Oddziel opis objawów od oczekiwań wizualnych. Zapytaj o wpływ proponowanej zmiany na przepływ powietrza i o wariant bez zabiegu.",
+   "caution": "Możliwe są trwałe trudności z oddychaniem, uszkodzenie przegrody i zmiana węchu. Wizualizacja nie gwarantuje wyniku.",
+   "sources": [
+    "med-nose",
+    "med-photo"
+   ]
+  },
+  {
+   "id": "clinic-transplant",
+   "area": "hard",
+   "title": "Przeszczep włosów i dalsze przerzedzanie",
+   "summary": "Przeszczep przenosi włosy z innej okolicy. Pozostałe włosy nadal mogą się przerzedzać.",
+   "body": "Przed decyzją dermatolog powinien ustalić przyczynę utraty włosów. Nie każdy rodzaj łysienia nadaje się do leczenia chirurgicznego. Planowanie linii włosów wymaga uwzględnienia zmian, które mogą nastąpić w kolejnych latach.",
+   "action": "Zapytaj o alternatywy po rozpoznaniu, jakość okolicy dawczej, spodziewaną gęstość, wygląd blizn przy krótkim cięciu i plan na wypadek dalszej utraty włosów.",
+   "caution": "Część przeszczepów może się nie przyjąć. Możliwe są widoczne blizny, krwawienie i zakażenie.",
+   "sources": [
+    "med-hair",
+    "med-transplant"
+   ]
+  },
+  {
+   "id": "clinic-check",
+   "area": "hard",
+   "title": "Jak sprawdzić lekarza w Polsce",
+   "summary": "Zweryfikuj nazwisko osoby wykonującej zabieg i jej kwalifikacje przed wpłatą zaliczki.",
+   "body": "W aplikacji mojeIKP przejdź do zakładki „Zdrowie” i wybierz „Zweryfikuj pracownika medycznego”. Sprawdź dane konkretnego lekarza i specjalizację. Na konsultacji poproś o opis doświadczenia z rozważaną procedurą i postępowania w razie powikłań.",
+   "action": "Zapisz nazwisko, specjalizację, miejsce zabiegu, osobę odpowiedzialną za kontrole i sposób uzyskania pilnej pomocy po wyjściu z placówki.",
+   "caution": "Sam wpis w rejestrze nie określa doświadczenia z daną procedurą. Wstrzymaj decyzję, jeśli nie możesz porozmawiać z operatorem lub oferta wymaga natychmiastowej wpłaty.",
+   "sources": [
+    "med-check",
+    "med-budget"
+   ]
+  },
+  {
+   "id": "clinic-budget",
+   "area": "hard",
+   "title": "Budżet zabiegu i powrotu do pracy",
+   "summary": "Do wyceny dolicz czas bez prowizji, dojazdy, opiekę po zabiegu i ewentualne poprawki.",
+   "body": "Poproś o pisemne zestawienie kosztów konsultacji, badań, znieczulenia, pobytu, materiałów, leków i kontroli. Osobno oszacuj możliwy spadek dochodu w okresie rekonwalescencji. Przy każdej pozycji oznacz, czy jest wliczona w cenę.",
+   "action": "Przygotuj dwa warianty budżetu w złotych. W drugim uwzględnij dłuższą przerwę w pracy i koszty, których klinika nie pokrywa. Nieznane kwoty zostaw puste.",
+   "caution": "Nie traktuj braku wyceny jako kosztu zerowego. Zapytaj o odpowiedzialność za koszty powikłań oraz warunki rezygnacji.",
+   "sources": [
+    "med-budget",
+    "med-decision",
+    "med-jaws"
+   ]
+  },
+  {
+   "id": "clinic-decision",
+   "area": "hard",
+   "title": "Decyzja o trwałej zmianie",
+   "summary": "Zapisz efekt, który miałby dla Ciebie wartość nawet bez zmiany liczby dopasowań, zasięgów i wyników sprzedaży.",
+   "body": "Wynik operacji może odbiegać od wyobrażeń. Przed decyzją spisz spodziewaną korzyść, najmniejszy akceptowalny efekt i powikłania, których nie zaakceptujesz. Uwzględnij możliwość pozostania przy obecnym wyglądzie.",
+   "action": "Po konsultacji daj sobie czas na spokojne przeczytanie zgody. Przy rozbieżnych zaleceniach zasięgnij niezależnej opinii przed podjęciem zobowiązania.",
+   "caution": "Jeśli presja na zmianę rośnie po gorszym dniu lub komentarzu w sieci, odłóż decyzję. Wróć do niej, gdy możesz swobodnie zrezygnować.",
+   "sources": [
+    "med-decision",
+    "med-budget"
+   ]
+  },
+  {
+   "id": "clinic-photo",
+   "area": "face",
+   "title": "Facecard i perspektywa aparatu",
+   "summary": "Z bliska telefon może zmienić widoczne proporcje twarzy. Powtarzalne warunki ułatwiają porównanie fryzury i stylizacji.",
+   "body": "W badaniu 12 osób przy małej odległości od aparatu zmieniły się widoczne proporcje środkowej części twarzy. Jako punkt odniesienia badacze przyjęli zdjęcia z około 1,5 m. Taki dystans jest użytecznym punktem startowym do domowej sesji.",
+   "action": "Ustaw aparat na wysokości oczu, zaznacz miejsce na podłodze i wyłącz filtry. Zrób przód, oba półprofile oraz profile w rozproszonym świetle. Kadruj dopiero potem.",
+   "caution": "Fotografia nie służy do rozpoznawania wad zgryzu ani do kwalifikowania do zabiegu. Jedna sesja porównawcza wystarczy do oceny konkretnej zmiany.",
+   "sources": [
+    "med-photo"
+   ]
+  },
+  {
+   "id": "clinic-mewing",
+   "area": "face",
+   "title": "Mewing i obietnice zmiany kości",
+   "summary": "Brakuje wiarygodnych dowodów, że samodzielny nacisk językiem wymodeluje linię żuchwy.",
+   "body": "American Association of Orthodontists zwraca uwagę na ryzyko nieprawidłowego nacisku na zęby. Zdjęcia z uniesioną brodą i innym oświetleniem nie pozwalają ocenić zmiany kości. Pozycję języka i zgryz można ocenić w gabinecie, jeśli pojawiają się trudności z funkcją.",
+   "action": "W materiale „przed i po” sprawdź wiek, odstęp czasu, ustawienie głowy i obiektyw. Zanotuj, jak zmierzono efekt i jakie inne zmiany zaszły po drodze.",
+   "caution": "Nie próbuj przesuwać zębów ani kości siłą. Możliwe konsekwencje obejmują zmianę zgryzu, ból stawów żuchwy i problemy z mową.",
+   "sources": [
+    "med-mewing",
+    "med-photo"
+   ]
+  },
+  {
+   "id": "clinic-tmd",
+   "area": "face",
+   "title": "Trenażer szczęki a ból przy żuciu",
+   "summary": "Bezbolesne kliknięcie stawu jest częste. Ból i blokowanie żuchwy wymagają innego podejścia.",
+   "body": "Przy dolegliwościach stawów skroniowo-żuchwowych NIDCR zaleca ograniczenie nawyków takich jak zaciskanie zębów i żucie gumy. Dokładanie oporu do żucia przy bólu jest złym pomysłem. Sam dźwięk bez bólu zwykle nie wymaga leczenia.",
+   "action": "Zapisz, czy ból występuje po przebudzeniu, podczas jedzenia czy po celowym zaciskaniu. Przy bólu lub ograniczeniu otwierania ust skonsultuj się z dentystą lub lekarzem.",
+   "caution": "Przerwij ćwiczenie wywołujące ból. Nie zgadzaj się na trwałą zmianę zgryzu z powodu samych bezbolesnych trzasków.",
+   "sources": [
+    "med-tmd"
+   ]
+  },
+  {
+   "id": "clinic-yoga",
+   "area": "face",
+   "title": "Face yoga pod lupą",
+   "summary": "W przeglądzie z 2025 r. wszystkie 321 uczestniczek miało od 30 do 70 lat. Brakuje danych dla 21-letnich mężczyzn.",
+   "body": "Autorzy połączyli w przeglądzie 12 badań ćwiczeń, terapii mięśniowej i masażu. Część wykazała lokalne zmiany wyglądu, ale badania były małe i stosowały różne metody pomiaru. Nie dają podstaw do obiecywania przebudowy żuchwy ani przewidywalnej zmiany powiek.",
+   "action": "Przed zakupem kursu sprawdź, czy podano grupę kontrolną, wiek i płeć badanych, metodę pomiaru oraz trwałość efektu. Brak danych zaznacz w notatce.",
+   "caution": "Nie przenoś wyników dotyczących odmładzania skóry na zmianę kształtu kości. Unikaj bólu, intensywnego ucisku i obciążania powiek.",
+   "sources": [
+    "med-yoga"
+   ]
+  },
+  {
+   "id": "clinic-skin",
+   "area": "face",
+   "title": "Minimum pielęgnacyjne i SPF",
+   "summary": "Przygotuj delikatny preparat do mycia, krem nawilżający i filtr o szerokim spektrum ochrony UVA i UVB.",
+   "body": "American Academy of Dermatology zaleca przed wyjściem na zewnątrz wodoodporny filtr SPF 30 lub wyższy na odsłoniętą skórę, w tym uszy i szyję. Przy dłuższym pobycie na zewnątrz ponawiaj aplikację co dwie godziny oraz po pływaniu lub spoceniu. Po myciu na lekko wilgotną skórę nałóż krem nawilżający.",
+   "action": "Przejrzyj kosmetyczkę. Zaznacz, które trzy funkcje już pokrywają posiadane produkty. Uzupełnij wyłącznie braki.",
+   "caution": "Przy podrażnieniu odstaw podejrzany kosmetyk. Jeśli pojawiają się bolesne zmiany, blizny lub nawracający stan zapalny, omów to z dermatologiem.",
+   "sources": [
+    "med-skin",
+    "med-test",
+    "med-makeup"
+   ]
+  },
+  {
+   "id": "clinic-test",
+   "area": "face",
+   "title": "Próba tolerancji kosmetyku",
+   "summary": "Jeden nowy produkt naraz ułatwia znalezienie przyczyny reakcji skóry.",
+   "body": "Dla zwykłego kosmetyku pielęgnacyjnego AAD opisuje próbę na niewielkim fragmencie skóry po wewnętrznej stronie ramienia dwa razy dziennie przez 7–10 dni. Zachowaj czas kontaktu przewidziany dla danego preparatu i przestrzegaj instrukcji producenta. Preparat do zmywania trzeba spłukać.",
+   "action": "Zapisz nazwę produktu, datę i zaobserwowaną reakcję. W razie zaczerwienienia, świądu lub obrzęku zmyj kosmetyk i odstaw go.",
+   "caution": "Brak reakcji na ramieniu nie gwarantuje tolerancji na twarzy. Przy silnych lub utrzymujących się objawach zasięgnij porady medycznej.",
+   "sources": [
+    "med-test"
+   ]
+  },
+  {
+   "id": "clinic-makeup",
+   "area": "face",
+   "title": "Męski makijaż przy skórze trądzikowej",
+   "summary": "Punktowy korektor pozwala sprawdzić krycie i odcień bez nakładania podkładu na całą twarz.",
+   "body": "Przy skłonności do zaskórników szukaj oznaczenia „niekomedogenny”. Nakładaj kosmetyk delikatnie i oceń odcień w świetle dziennym. Przed snem dokładnie usuń makijaż i umyj skórę łagodnym preparatem bez szorowania.",
+   "action": "Po próbie tolerancji przetestuj małą ilość korektora na pojedynczym obszarze. Sprawdź, czy po kilku godzinach kolor nadal pasuje do skóry.",
+   "caution": "Używaj własnych aplikatorów, myj pędzle co tydzień i odstaw kosmetyk, po którym nasilają się zmiany.",
+   "sources": [
+    "med-makeup",
+    "med-test"
+   ]
+  },
+  {
+   "id": "clinic-brows",
+   "area": "face",
+   "title": "Blond brwi i intensywność koloru",
+   "summary": "Różnicę między samym ułożeniem a kolorem sprawdzisz za pomocą zmywalnych kosmetyków.",
+   "body": "Wypróbuj najpierw czystą szczoteczkę lub żel bezbarwny. W kolejnym podejściu sprawdź lekko barwiący żel do brwi w chłodnym blondzie lub taupe. To propozycje odcieni do testu w świetle dziennym, a dobór zależy od koloru włosków.",
+   "action": "Zrób dwa ujęcia w identycznym świetle. Oceń, czy włoski wyglądają naturalnie również z odległości rozmowy.",
+   "caution": "Stosuj wyłącznie produkty przeznaczone do tej okolicy. FDA odradza domowe farbowanie brwi i rzęs. Nie nakładaj na brwi farby do włosów.",
+   "sources": [
+    "med-brows"
+   ]
+  },
+  {
+   "id": "clinic-shave",
+   "area": "face",
+   "title": "Golenie bez ciągłego poprawiania",
+   "summary": "Zmniejsz tarcie i sprawdź, czy po zmianie techniki skóra mniej piecze.",
+   "body": "Zwilż włoski i skórę, użyj kremu do golenia i prowadź maszynkę zgodnie z kierunkiem wzrostu zarostu. Opłukuj ostrze po każdym pociągnięciu. Po goleniu nałóż krem nawilżający na lekko wilgotną skórę.",
+   "action": "Przy najbliższym goleniu sprawdź osobno kierunek wzrostu zarostu na obu stronach szyi. Zapisz miejsca, gdzie najczęściej dochodzi do podrażnień.",
+   "caution": "Przy nawracających wrastających włoskach unikaj naciągania skóry podczas golenia. Utrzymujące się zmiany omów z dermatologiem.",
+   "sources": [
+    "med-skin"
+   ]
+  },
+  {
+   "id": "clinic-hair",
+   "area": "face",
+   "title": "Linia włosów i konsultacja",
+   "summary": "Wypadanie, przerzedzenie i łamanie włosów mają różne przyczyny i wymagają różnego postępowania.",
+   "body": "Przy widocznej zmianie dermatolog może ocenić skórę głowy, przebieg utraty włosów i wskazania do badań. Część przyczyn jest przejściowa. Wybór metody i czas potrzebny do oceny efektów zależą od rozpoznania.",
+   "action": "Przygotuj datę początku zmian, informację o chorobach i przyjmowanych lekach oraz wcześniejsze porównywalne zdjęcie, jeśli je masz.",
+   "caution": "Bez potwierdzonego niedoboru nie sięgaj w ciemno po biotynę, żelazo ani cynk. Nie odstawiaj samodzielnie zaleconych leków.",
+   "sources": [
+    "med-hair",
+    "med-styling"
+   ]
+  },
+  {
+   "id": "clinic-styling",
+   "area": "face",
+   "title": "Objętość włosów bez przegrzewania",
+   "summary": "Porównaj wygląd po naturalnym schnięciu i użyciu chłodniejszego nawiewu.",
+   "body": "Po umyciu odsącz nadmiar wody w ręcznik bez energicznego pocierania. Jeśli używasz suszarki, wybierz najniższą temperaturę, która pozwala ułożyć włosy. Unikaj ciągnięcia szczotką i wielokrotnego prostowania tego samego pasma.",
+   "action": "Przy tym samym cięciu i produkcie sprawdź dwa sposoby suszenia. Oceń objętość po kilku godzinach i czas potrzebny rano.",
+   "caution": "Przy nasilonym łamaniu, bólu skóry głowy lub przerzedzeniu ogranicz obciążającą stylizację i skonsultuj się z dermatologiem.",
+   "sources": [
+    "med-styling",
+    "med-hair"
+   ]
+  },
+  {
+   "id": "clinic-posture",
+   "area": "body",
+   "title": "Postawa i poduszka ortopedyczna",
+   "summary": "Przy wyborze poduszki kieruj się komfortem szyi po nocy i pozycją głowy podczas snu.",
+   "body": "NHS zaleca unikanie długiego trzymania szyi w jednej pozycji i takie podparcie podczas snu, by głowa znajdowała się na wysokości reszty ciała. Zwróć uwagę, czy przy zwykłym ułożeniu głowa nie przechyla się wyraźnie na bok. Sama etykieta „ortopedyczna” nie powie, czy poduszka pasuje do Twojej pozycji snu.",
+   "action": "Przez kilka poranków zanotuj komfort szyi po przebudzeniu. W pracy zmieniaj pozycję między seriami rozmów. Przy wymianie poduszki zmień tylko ten jeden element.",
+   "caution": "Nie wymuszaj bólem ustawienia szyi do zdjęć. Dłużej utrzymujący się ból, mrowienie lub uczucie zimna w ręce omów z lekarzem.",
+   "sources": [
+    "med-posture"
+   ]
+  },
+  {
+   "id": "clinic-move",
+   "area": "body",
+   "title": "Tydzień ruchu do pogodzenia z pracą",
+   "summary": "Dla dorosłych WHO zaleca tygodniowo 150–300 minut umiarkowanego wysiłku aerobowego albo 75–150 minut intensywnego, bądź równoważne połączenie obu.",
+   "body": "Co najmniej dwa dni w tygodniu warto też przeznaczyć na wzmacnianie głównych grup mięśni. Pięć energicznych spacerów po pół godziny to przykład zebrania 150 minut, jeśli tempo odpowiada umiarkowanemu wysiłkowi. Punkt startowy zależy od aktualnej aktywności.",
+   "action": "Policz, ile ruchu masz już przy dojazdach i spacerach. Wybierz dwa możliwe terminy sesji wzmacniających, uwzględniając czas na regenerację.",
+   "caution": "Jeśli dopiero zaczynasz, zwiększaj obciążenia stopniowo. Przy urazie lub ograniczeniach zdrowotnych ustal zakres ruchu ze specjalistą.",
+   "sources": [
+    "med-move"
+   ]
+  },
+  {
+   "id": "clinic-food",
+   "area": "body",
+   "title": "Tortilla do pracy według modelu talerza",
+   "summary": "W całodziennym jadłospisie orientacyjnie połowę stanowią warzywa i owoce, ćwierć produkty pełnoziarniste, a ćwierć źródła białka.",
+   "body": "Do pełnoziarnistej tortilli włóż jajko lub pastę z ciecierzycy, paprykę, ogórek i sałatę. Resztę warzyw lub owoc zabierz osobno, jeśli trudno domknąć placek. Ten przykład pomaga przełożyć model talerza na posiłek do ręki.",
+   "action": "Zapisz wariant, który faktycznie Ci smakuje i mieści się w przerwie. Oceń po posiłku sytość, komfort i wygodę przygotowania.",
+   "caution": "Sam wzrost i wiek nie wystarczają do ustalenia kaloryczności. Jeśli regularnie trudno Ci zjeść posiłek albo niezamierzenie tracisz masę ciała, porozmawiaj z lekarzem.",
+   "sources": [
+    "med-food"
+   ]
+  },
+  {
+   "id": "clinic-sleep",
+   "area": "body",
+   "title": "Sen i energia w ciągu dnia",
+   "summary": "CDC podaje co najmniej 7 godzin snu na dobę jako ogólne zalecenie dla osób w wieku 18–60 lat.",
+   "body": "Liczą się także wybudzenia i to, czy rano czujesz się wypoczęty. Wybierz realną godzinę pobudki i zaplanuj odpowiedni czas na sen. Przed snem spróbuj odłożyć ekran na co najmniej pół godziny.",
+   "action": "Przez tydzień notuj godzinę zaśnięcia, pobudki, dłuższe wybudzenia i energię podczas pierwszych rozmów w pracy. Porównaj dni robocze z wolnymi.",
+   "caution": "Regularne problemy ze snem lub zmęczenie mimo wystarczająco długiego snu warto omówić z lekarzem.",
+   "sources": [
+    "med-sleep"
+   ]
+  },
+  {
+   "id": "clinic-mind",
+   "area": "body",
+   "title": "Kiedy zrobić przerwę od porównań",
+   "summary": "Sprawdź, czy analizowanie wyglądu zabiera Ci czas przeznaczony na pracę, sen albo spotkania.",
+   "body": "Wielokrotne sprawdzanie jednej cechy w lustrze, ciągłe porównywanie się z innymi i rezygnowanie ze spotkań przez wygląd mogą być sygnałami przeciążenia. Pojedynczy objaw nie przesądza o rozpoznaniu. Warto reagować, gdy te zachowania zaczynają ograniczać codzienne życie.",
+   "action": "Jeśli przegląd zdjęć nakręca napięcie, zamknij galerię i wróć do zaplanowanego zajęcia. Zapisz, czy udało Ci się wyjść i spotkać z ludźmi, niezależnie od oceny zdjęcia.",
+   "caution": "Jeśli obawy o wygląd regularnie utrudniają Ci życie, warto porozmawiać z psychologiem lub lekarzem przed podjęciem decyzji o trwałej zmianie.",
+   "sources": [
+    "med-mind",
+    "med-decision"
+   ]
+  },
+  {
+   "id": "field-blackpill",
+   "area": "dating",
+   "title": "Blackpill pod lupą",
+   "summary": "Wygląd może mocno ważyć na starcie. Co przewiduje dalszy kontakt?",
+   "body": "W badaniu Luo i Zhanga atrakcyjność fizyczna partnera najsilniej przewidywała zainteresowanie na szybkich randkach. W trzech kolejnych badaniach innego zespołu liczyły się zarówno ogólne powodzenie danej osoby, jak i szczególna sympatia między dwiema osobami. Forumowy podział na LTN i HTN nie oddaje tej drugiej części.",
+   "action": "Po spotkaniu zapisz, co wzbudziło Twoją ciekawość, kiedy rozmowa stała się obustronna i czy oboje chcecie powtórki.",
+   "caution": "Wyniki szybkich randek nie określają Twoich szans w aplikacji ani efektu operacji.",
+   "sources": [
+    "cult-black",
+    "cult-luo",
+    "cult-baxter"
+   ]
+  },
+  {
+   "id": "field-distance",
+   "area": "face",
+   "title": "Facecard a odległość od aparatu",
+   "summary": "Zrób jeden test, zanim zaczniesz porównywać profil i proporcje na selfie.",
+   "body": "Na Looksmax.org ludzie dyskutują o tym, jak bliski kadr zmienia oceny twarzy. Badacze sfotografowali 12 osób z sześciu odległości i stwierdzili zniekształcenia środkowej części twarzy na ujęciach z bliska. To dobry powód, żeby ustalić własny stały punkt odniesienia.",
+   "action": "Ustaw telefon na wysokości oczu. Zrób zdjęcia z 30 cm i około 1,5 m tym samym obiektywem. Przytnij drugie do podobnego kadru i zachowaj dalsze ustawienie na przyszłość.",
+   "caution": "Nie przeliczaj zdjęcia na milimetry korekty ani punkty atrakcyjności. Aparat i pozycja głowy nadal mają znaczenie.",
+   "sources": [
+    "cult-camera",
+    "cult-perspective"
+   ]
+  },
+  {
+   "id": "field-uee",
+   "area": "hard",
+   "title": "UEE i podejrzane „przed i po”",
+   "summary": "Ile górnej powieki widać, gdy naprawdę patrzysz prosto?",
+   "body": "We wpisie o upper eyelid exposure jedna osoba widzi spektakularną zmianę, druga wskazuje inny kierunek spojrzenia na zdjęciach. Brakuje danych o zabiegu i warunkach sesji. Taki materiał nie rozstrzyga, co się stało.",
+   "action": "Przy następnym porównaniu sprawdź wysokość obiektywu, ustawienie brwi, wzrok i światło. Odrzuć zestawienie, jeśli te warunki się różnią.",
+   "caution": "Pomiń forumowe próby naciągania powiek. Jeśli masz obawy o funkcję powieki lub widzenie, omów je z okulistą.",
+   "sources": [
+    "cult-eyes",
+    "cult-brows"
+   ]
+  },
+  {
+   "id": "field-brows",
+   "area": "face",
+   "title": "Browmaxxing przy blond włosach",
+   "summary": "Sprawdź, czy potrzebujesz więcej kontrastu, czy wystarczy kierunek włosków.",
+   "body": "Na forum mocniejsze, nisko osadzone brwi uchodzą za ideał. Ułożenie i odcień możesz ocenić od razu przy dziennym świetle. Sam blond nie mówi, jaki odcień będzie pasował do Twoich brwi.",
+   "action": "Porównaj wyczesanie czystą szczoteczką, żel bezbarwny i lekko barwiący w odcieniu zbliżonym do naturalnych brwi. Zobacz, czy początek brwi wygląda miękko również na filmie.",
+   "caution": "Oceń całą twarz z odległości rozmowy. Nie wyrywaj włosków, żeby wymusić trend z pojedynczego zdjęcia.",
+   "sources": [
+    "cult-brows"
+   ]
+  },
+  {
+   "id": "field-concealer",
+   "area": "face",
+   "title": "Male makeup w świetle dziennym",
+   "summary": "Korektor może wyglądać dobrze w łazience i zostawić wyraźną plamę pod oknem.",
+   "body": "Forumowe poradniki łączą korektor, puder i konturowanie w jeden długi rytuał. Zacznij od jednego produktu. Sprawdź, czy granica odcienia znika przy naturalnym świetle i jak wygląda po kilku godzinach.",
+   "action": "Na mały obszar nałóż odrobinę własnego korektora i rozetrzyj brzegi. Nagraj krótki obrót głowy przy oknie oraz pod sztucznym światłem, bez filtra wygładzającego.",
+   "caution": "Przy podrażnieniu przerwij próbę. Popularność produktu na forum nie przesądza o dopasowaniu go do Twojej skóry.",
+   "sources": [
+    "cult-makeup"
+   ]
+  },
+  {
+   "id": "field-hair",
+   "area": "face",
+   "title": "Hairmaxxing przed wizytą u barbera",
+   "summary": "Idź z dwoma konkretnymi kadrami i limitem czasu na poranne układanie.",
+   "body": "Forum zestawia m.in. teksturowaną grzywkę, przedziałek na środku i włosy zaczesane w tył. Wybierz osoby z podobnym skrętem, gęstością i długością włosów. Zdjęcie z przodu niewiele mówi o objętości z boku.",
+   "action": "Przetestuj dwa kierunki układania, które pozwala uzyskać obecna długość. Zapisz czas i pokaż barberowi lepszy wariant z przodu i z boku. Poproś o demonstrację na własnych włosach.",
+   "caution": "Szukaj fryzury, którą sam odtworzysz rano. Kategoria kształtu twarzy z forum to luźna inspiracja.",
+   "sources": [
+    "cult-hair"
+   ]
+  },
+  {
+   "id": "field-fit",
+   "area": "style",
+   "title": "Fit check przy 184 cm",
+   "summary": "Sprawdź, w którym miejscu kończy się góra i co robi nogawka po założeniu butów.",
+   "body": "W forumowej rozpisce stylu obok praktycznych przykładów krojów pojawia się arbitralny próg procentu tłuszczu. Do decyzji o kroju wystarczy przymiarka. Ten sam wzrost może oznaczać zupełnie inne proporcje tułowia i nóg.",
+   "action": "Załóż te same spodnie i buty. Porównaj T-shirt luźno, częściowo wsunięty i pod krótką kurtką. Nagraj kilka kroków z przodu i z boku. Zachowaj zestaw, którego nie poprawiasz w ruchu.",
+   "caution": "Nie kupuj nowych spodni, zanim nie sprawdzisz obecnych z docelową parą butów.",
+   "sources": [
+    "cult-style"
+   ]
+  },
+  {
+   "id": "field-scent",
+   "area": "style",
+   "title": "Perfumy po czterech godzinach",
+   "summary": "Pierwsze wrażenie przy ladzie łatwo wygrywa z zapachem, który dobrze nosi się cały dzień.",
+   "body": "Forum używa pojęć otwarcia, serca i bazy. Przełóż je na własny test dwóch próbek w osobne dni. W pracy i na wieczornym spotkaniu możesz chcieć innej intensywności.",
+   "action": "Zapisz wrażenia z początku, po godzinie i po czterech godzinach. Zanotuj, czy chcesz poczuć ten zapach jutro i czy pasuje do pracy z ludźmi.",
+   "caution": "Uwzględnij osoby wrażliwe na zapachy i zasady miejsca pracy. Jeśli zapach drażni, odpuść go.",
+   "sources": [
+    "cult-perfume"
+   ]
+  },
+  {
+   "id": "field-movement",
+   "area": "body",
+   "title": "Postawa w ruchu",
+   "summary": "Czy na filmie wyglądasz równie swobodnie jak w wybranym kadrze?",
+   "body": "Forumowe poradniki proponują zapamiętanie najkorzystniejszej pozy. Na wideo widać także chwilę przed ustawieniem się do zdjęcia. Możesz wyglądać naturalniej, kiedy zwyczajnie wykonujesz jakąś czynność.",
+   "action": "Nagraj 15 sekund, jak podchodzisz do krzesła, siadasz i mówisz jedno zdanie. Powtórz, puszczając napięcie w dłoniach i barkach. Wybierz swobodniejszą wersję po obejrzeniu obu w całości.",
+   "caution": "To ćwiczenie przed kamerą. Z nagrania nie oceniaj stanu kręgosłupa ani potrzeby korekcji postawy.",
+   "sources": [
+    "cult-pose"
+   ]
+  },
+  {
+   "id": "field-marlon",
+   "area": "social",
+   "title": "Marlon i kadr z „Vanity Fair”",
+   "summary": "Jak zbudować wyrazisty portret bez kopiowania cudzej twarzy?",
+   "body": "Jednym z możliwych punktów odniesienia jest Marlon Lundgren Garcia, model i streamer. W sesji „Vanity Fair” jego zdjęcie pojawia się pod hasłem „The Face”. To portret przygotowany przez redakcję, z fotografem i stylizacją.",
+   "action": "Rozpisz ten kadr na światło, tło i wyraz twarzy. Wybierz jeden element. Spróbuj go odtworzyć własnym telefonem w dwóch wersjach, neutralnej i z lekkim uśmiechem.",
+   "caution": "Z redakcyjnej sesji nie wywnioskujesz, jak ktoś wygląda na co dzień ani z jakich zabiegów korzystał.",
+   "sources": [
+    "cult-marlon"
+   ]
+  },
+  {
+   "id": "field-clip",
+   "area": "social",
+   "title": "Clavicular i mechanika klipu",
+   "summary": "Zaprojektuj moment, który da się zrozumieć bez oglądania całego live’a.",
+   "body": "Reporter GQ opisuje, jak Clavicular prowokuje sytuacje, które widzowie wycinają ze streamów i puszczają dalej. Do Twojej serii pasuje czytelny punkt zwrotny. Przykładowy odcinek pokazuje, jak inaczej układa się ta sama kurtka z dwoma krojami spodni.",
+   "action": "Nagraj w pionie jedno pytanie, dwie przymiarki i werdykt w 20 sekund. Pokaż znajomemu bez dźwięku. Zapytaj, co dokładnie zmieniłeś.",
+   "caution": "Nie buduj zasięgów przez upokarzanie ludzi ani pozorowanie zagrożenia. Nagrywaj innych tylko za ich zgodą.",
+   "sources": [
+    "cult-clav"
+   ]
+  },
+  {
+   "id": "field-shorts",
+   "area": "social",
+   "title": "Clout po trzech odcinkach",
+   "summary": "Sprawdź, czy ludzi interesuje seria, gdy minie pierwsze zaskoczenie.",
+   "body": "W YouTube Studio sprawdzisz m.in. średni czas oglądania. Dla Shorts wskaźnik ten dotyczy osób, które kontynuowały oglądanie. Dwa klipy o tym samym czasie oglądania mogą mieć zupełnie inną długość.",
+   "action": "Przygotuj trzy podobnie długie odcinki „Jedna rzecz w outficie”. Po takim samym czasie od publikacji porównaj średni czas oglądania i pytania widzów. Wybierz jedno pytanie na kolejny odcinek.",
+   "caution": "Mała seria pomaga wybrać następny pomysł. Nie ustala przyczyny wzrostu oglądalności ani recepty na algorytm.",
+   "sources": [
+    "cult-shorts",
+    "cult-clav"
+   ]
+  },
+  {
+   "id": "field-selfie",
+   "area": "dating",
+   "title": "Tinder i sprzeczne rady o selfie",
+   "summary": "Na tym samym forum jeden autor skreśla selfie, drugi opiera na nich cały profil.",
+   "body": "Pierwszy zwraca uwagę na ostrość i widoczność twarzy. Drugi stawia na różnorodność i uśmiech. Da się sprawdzić, który portret lepiej pasuje do Ciebie, zanim cokolwiek opublikujesz.",
+   "action": "Zestaw aktualne selfie ze zdjęciem zrobionym z większej odległości. Pokaż oba dwóm znajomym w różnej kolejności. Zapytaj, na którym łatwiej Cię rozpoznać i które zachęca do rozmowy.",
+   "caution": "Nie retuszuj kształtu twarzy. Opinie dwóch osób dają wskazówkę, bez gwarancji większej liczby par.",
+   "sources": [
+    "cult-tinder",
+    "cult-selfies",
+    "cult-perspective"
+   ]
+  },
+  {
+   "id": "field-bio",
+   "area": "dating",
+   "title": "Opis, na który łatwo odpisać",
+   "summary": "Połącz jeden szczegół ze zdjęcia z krótką historią albo pytaniem.",
+   "body": "Bumble umożliwia połączenie odpowiedzi na pytanie profilowe ze zdjęciem. Zamiast listy zainteresowań pokaż, jak wyglądałoby jedno wspólne popołudnie. Im prostszy wybór, tym łatwiej wymyślić własną odpowiedź.",
+   "action": "Jeśli pasuje do Ciebie kawa i spacer, spróbuj „Testuję espresso w Łodzi. Znasz lokal, dla którego warto przejść pół miasta?”. Wybierz własne miejsce lub hobby i dopisz podobne pytanie.",
+   "caution": "Pomiń dokładny adres, stałe godziny i miejsce pracy. Nie wymyślaj podróży ani cudzych osiągnięć.",
+   "sources": [
+    "cult-bumble",
+    "cult-selfies"
+   ]
+  },
+  {
+   "id": "field-sojo",
+   "area": "sales",
+   "title": "Socialmaxxing i jedno dopytanie",
+   "summary": "Pokaż, że usłyszałeś konkretny szczegół z poprzedniego zdania.",
+   "body": "Forum radzi słuchać i zadawać otwarte pytania. W badaniach rozmów w parach osoby, które dopytywały, były odbierane jako bardziej zaangażowane i częściej budziły sympatię. Nie badano tu skuteczności konkretnej techniki sprzedaży.",
+   "action": "Po „Ostatnio długo czekałem na odpowiedź” zapytaj „W którym momencie najbardziej brakowało Panu informacji?”. Sprawdź po rozmowie, czy potrafisz powiedzieć, czego klient oczekuje.",
+   "caution": "Przy wyraźnej odmowie zakończ temat. Nazwy „sojo” nie udało się potwierdzić jako konkretnej metody, więc to ćwiczenie opisuje zwykłe dopytywanie.",
+   "sources": [
+    "cult-social",
+    "cult-follow"
+   ]
+  },
+  {
+   "id": "field-voice",
+   "area": "sales",
+   "title": "Nonchalant w rozmowie",
+   "summary": "Spokojny ton łatwo pomylić z urwaną końcówką zdania.",
+   "body": "Wątek o socialmaxxingu zaleca wolniejsze tempo i pauzy, ale też automatycznie przypisuje niskiemu głosowi większą pewność siebie. Przećwicz samą pauzę. Zostaw naturalną wysokość głosu i wyraźnie wypowiedz ostatnie słowo.",
+   "action": "Nagraj własną próbkę „Mamy dwa warianty. [pauza] Który lepiej pasuje do Pana planu?”. Drugi raz pomiń pauzę. Odsłuchaj z telefonu, czy oba zdania są czytelne i brzmią swobodnie.",
+   "caution": "Nie obniżaj głosu na siłę. Do treningu wystarczy symulacja bez nagrywania klientów.",
+   "sources": [
+    "cult-social"
+   ]
+  },
+  {
+   "id": "field-hexum",
+   "area": "hard",
+   "title": "Hexumlite o koszcie niepowodzenia",
+   "summary": "Co zrobisz, jeśli pierwszy etap leczenia nie pójdzie zgodnie z planem?",
+   "body": "W odcinku JawHacks gość opisuje dwie nieudane próby poszerzania szczęki metodą MARPE i koszt 6000 dolarów. Warto odsłuchać fragment od 2 min 10 s. Hexumlite to możliwe rozwinięcie hasła „Hexum”, którego jeszcze nie potwierdziłeś.",
+   "action": "Na konsultacji zapytaj, co lekarz uzna za niepowodzenie, kiedy przerwie leczenie i kto zapłaci za kolejne wizyty lub naprawę. Zapisz odpowiedzi obok kosztorysu.",
+   "caution": "To relacja jednej osoby w programie reklamującym coaching. Podana kwota nie jest polską wyceną ani oszacowaniem ryzyka.",
+   "sources": [
+    "cult-hex"
+   ]
+  },
+  {
+   "id": "field-bimax",
+   "area": "hard",
+   "title": "Bimax po pół roku",
+   "summary": "Zadowolenie z efektu i utrzymujące się dolegliwości mogą wystąpić razem.",
+   "body": "Na Looksmax.org autor opisuje satysfakcję po operacji obu szczęk, dalsze zmiany wyglądu i mrowienie okolicy brody oraz dolnej wargi. Wspomina też o planie dodatkowej korekty. Zdjęcie z pierwszych tygodni nie oddaje całej historii.",
+   "action": "Czytając relację, zapisz datę kontroli, cel zabiegu, wpływ na czucie, codzienne funkcjonowanie i kolejne procedury. Brak danych oznacz pytajnikiem.",
+   "caution": "Bimax i implant kąta żuchwy to odrębne procedury. Nie przenoś cudzego wyniku ani częstości powikłań z pojedynczego wpisu na swój przypadek.",
+   "sources": [
+    "cult-jaw"
+   ]
+  },
+  {
+   "id": "field-stunt",
+   "area": "hard",
+   "title": "Bonesmashing poza planem",
+   "summary": "Sam fakt, że ktoś pokazał ryzykowną praktykę przed kamerą, nie dowodzi efektu.",
+   "body": "GQ przytacza deklaracje Claviculara o celowych urazach twarzy. Cleveland Clinic wskazuje brak dowodów na obiecywaną przebudowę twarzy tą drogą. Liczba wyświetleń mówi o zainteresowaniu materiałem.",
+   "action": "Przy następnym klipie sprawdź, czy twórca pokazał porównywalne ujęcia, dłuższą obserwację i niezależną ocenę. Brakujące informacje zapisz wprost. Nie powtarzaj tej praktyki.",
+   "caution": "Celowe uderzanie w twarz to ryzyko urazu. Wyklucz je także z materiałów nagrywanych na próbę.",
+   "sources": [
+    "cult-clav",
+    "cult-safety"
+   ]
+  },
+  {
+   "id": "guide-spin",
+   "area": "sales",
+   "title": "Od problemu do propozycji",
+   "summary": "Które pytanie faktycznie zmienia ofertę?",
+   "body": "W SPIN po krótkim ustaleniu sytuacji pytasz o trudność, jej konsekwencje i wartość rozwiązania. „Co się dzieje, gdy kończy się pakiet?” daje więcej kontekstu niż lista kolejnych funkcji.",
+   "action": "Weź pięć rozmów. Zapisz bez danych klienta, kiedy odpowiedź zmieniła Twoją propozycję.",
+   "caution": "Pełna sekwencja nie jest potrzebna w krótkiej rozmowie. Jeśli nic nie pasuje, powiedz to.",
+   "sources": [
+    "src-spin"
+   ]
+  },
+  {
+   "id": "guide-ig",
+   "area": "social",
+   "title": "Po co ktoś ma wrócić na profil?",
+   "summary": "Zaprojektuj powód do obejrzenia następnego odcinka.",
+   "body": "Na Instagramie porównaj wskazówki w panelu profesjonalnym z reakcjami pod własną serią. Dla stylu testem może być jeden płaszcz noszony na trzy różne okazje.",
+   "action": "Pokaż w pierwszej sekundzie dwa gotowe zestawy. Zapytaj, którą wersję rozwinąć jako następną.",
+   "caution": "Pojedynczy viral nie mówi, czy widzowie wrócą.",
+   "sources": [
+    "src-ig"
+   ]
+  },
+  {
+   "id": "guide-yt",
+   "area": "social",
+   "title": "Gdzie tracisz widza",
+   "summary": "Znajdź jedną sekundę do przemontowania.",
+   "body": "Na wykresie utrzymania uwagi YouTube zaznacz fragment, na którym widownia spada. Odtwórz pięć sekund przed i po. Czy prosiłeś o obserwację przed pokazaniem efektu?",
+   "action": "W następnym materiale w podobnym formacie skróć tylko tę część. Porównaj podobne długości i okresy.",
+   "caution": "Skok na wykresie może oznaczać zainteresowanie albo niezrozumiały fragment, do którego ktoś cofnął nagranie.",
+   "sources": [
+    "src-yt"
+   ]
+  },
+  {
+   "id": "guide-fit",
+   "area": "style",
+   "title": "Gdzie kończy się rękaw",
+   "summary": "Struktura ramion, długość i luz w ruchu.",
+   "body": "Sprawdź, czy kołnierz leży przy szyi i czy w zapiętej marynarce tkanina nie rozchodzi się w kształt X. Zrób też próbę po założeniu warstwy pod spód.",
+   "action": "Zrób zdjęcie z boku z rękami w naturalnym położeniu. Przypnij dół rękawa na próbę przed wizytą u krawca.",
+   "caution": "To punkt odniesienia do klasycznego kroju. Oversize celowo przesuwa linię ramion.",
+   "sources": [
+    "src-fit"
+   ]
+  },
+  {
+   "id": "guide-consent",
+   "area": "dating",
+   "title": "Chemia i swobodna zgoda",
+   "summary": "Jak sprawdzić, czy oboje chcecie tego samego.",
+   "body": "Możesz powiedzieć „Mam ochotę Cię pocałować. Ty też?”. Daj czas na odpowiedź. Przy niepewności, wycofaniu lub braku jasnej zgody zatrzymaj się. Zgodę można zmienić w dowolnej chwili.",
+   "action": "Przećwicz też spokojne przyjęcie odmowy i nazwanie własnej granicy.",
+   "caution": "Wcześniejszy flirt ani wspólny powrót do domu nie oznaczają zgody na dalszy kontakt.",
+   "sources": [
+    "src-consent"
+   ]
+  }
+ ],
+ "products": [
+  {
+   "id": "p-wash",
+   "area": "face",
+   "category": "Skóra",
+   "brand": "Isana Men",
+   "name": "Ultra Sensitive, żel do mycia twarzy 150 ml",
+   "priority": "Baza",
+   "price": 12.99,
+   "why": "Niedrogi punkt wyjścia do wieczornego oczyszczania przy krótkiej rutynie.",
+   "test": "Po spłukaniu oceń komfort. Jeżeli obecny żel Ci odpowiada, zostań przy nim.",
+   "url": "https://www.rossmann.pl/Produkt/Oczyszczanie-twarzy/Isana-Men-Ultra-Sensitive-zel-do-mycia-twarzy-150-ml,2120112,13227",
+   "shop": "Rossmann"
+  },
+  {
+   "id": "p-cream",
+   "area": "face",
+   "category": "Skóra",
+   "brand": "AA",
+   "name": "Cera Wrażliwa, krem na dzień 50 ml",
+   "priority": "Baza",
+   "price": 15.99,
+   "why": "Prosty sposób na sprawdzenie, czy odpowiada Ci konsystencja kremu pod filtr i makijaż.",
+   "test": "Nałóż zgodnie z etykietą. Sprawdź, czy po dodaniu filtra warstwy nie rolują się na policzkach.",
+   "url": "https://www.rossmann.pl/Produkt/Kremy-do-twarzy/AA-Cera-Wrazliwa-krem-do-twarzy-intensywnie-nawilzajacy-na-dzien-50-ml,396853,13049",
+   "shop": "Rossmann"
+  },
+  {
+   "id": "p-spf",
+   "area": "face",
+   "category": "Skóra",
+   "brand": "Garnier",
+   "name": "Skin Naturals Vitamin C, fluid SPF 50+ 40 ml",
+   "priority": "Baza",
+   "price": 67.99,
+   "why": "Przykład filtra z rozświetlającym wykończeniem. Istotne, jeśli nagrywasz twarz przy oknie.",
+   "test": "Stosuj zgodnie z etykietą. Oceń film w świetle dziennym. Jeżeli czoło za mocno błyszczy, przy następnym zakupie porównaj matowe wykończenie.",
+   "url": "https://www.rossmann.pl/Produkt/Kremy-do-twarzy/Garnier-Vitamin-C-fluid-do-twarzy-rozswietlajacy-niewidoczny-SPF50-40-ml,2077360,13049",
+   "shop": "Rossmann"
+  },
+  {
+   "id": "p-lips",
+   "area": "face",
+   "category": "Usta",
+   "brand": "Nivea",
+   "name": "Hyaluron, balsam do ust 5,2 g",
+   "priority": "Test",
+   "price": 16.49,
+   "why": "Opcja do kieszeni, gdy zależy Ci na wygładzeniu ust przed nagraniem.",
+   "test": "Sprawdź na krótkim filmie, czy połysk jest dla Ciebie naturalny. Pomijaj, jeśli masz już dobry balsam.",
+   "url": "https://www.rossmann.pl/Produkt/Balsamy-i-pomadki-do-ust/Nivea-Hyaluron-balsam-do-ust-nawilzajacy-5-2-g,420353,13055",
+   "shop": "Rossmann"
+  },
+  {
+   "id": "p-brow",
+   "area": "face",
+   "category": "Brwi",
+   "brand": "Essence",
+   "name": "Lash & Brow, żel bezbarwny 9 ml",
+   "priority": "Test",
+   "price": 8.99,
+   "why": "Pierwsza próba przy jasnych brwiach. Zmienia sposób ułożenia włosków bez dobierania koloru.",
+   "test": "Uczesz jedną brew zgodnie z kierunkiem wzrostu. Porównaj obie z odległości rozmowy, a po wyschnięciu sprawdź, czy żel nie zostawia śladów.",
+   "url": "https://www.rossmann.pl/Produkt/Odzywki-do-brwi/Essence-Lash-Brow-zel-do-brwi-i-rzes-przezroczysty-9-ml,206119,13022",
+   "shop": "Rossmann"
+  },
+  {
+   "id": "p-blonde",
+   "area": "face",
+   "category": "Brwi",
+   "brand": "NYX Professional Makeup",
+   "name": "Micro, kredka 02 Blonde 0,09 g",
+   "priority": "Test",
+   "price": 44.99,
+   "why": "Do subtelnego zaznaczenia pojedynczych miejsc. Blond włosy nie przesądzają o odcieniu brwi.",
+   "test": "Zacznij od próbnika na dłoni. Na brwi dodaj kilka cienkich kresek i przeczesz. Za ciepły kolor w dziennym świetle to powód do zmiany odcienia.",
+   "url": "https://www.rossmann.pl/Produkt/Kredki-do-brwi/NYX-Professional-Makeup-Micro-kredka-do-brwi-nr-02-Blonde-0-09-g,333968,13017",
+   "shop": "Rossmann"
+  },
+  {
+   "id": "p-concealer",
+   "area": "face",
+   "category": "Makijaż",
+   "brand": "Catrice",
+   "name": "Liquid Camouflage, korektor 010 Porcelain 5 ml",
+   "priority": "Test",
+   "price": 16.99,
+   "why": "Do punktowego wyrównania kolorytu na zdjęciach. 010 to przykładowy wariant do przymiarki.",
+   "test": "Sprawdź odcień po wyschnięciu przy linii żuchwy. Do zdjęcia użyj minimalnej ilości i rozetrzyj brzegi, aż zniknie granica koloru.",
+   "url": "https://www.rossmann.pl/Produkt/Korektory/Catrice-Liquid-Camouflage-korektor-do-twarzy-w-plynie-nr-010-Porcelain-5-ml,228216,12011",
+   "shop": "Rossmann"
+  },
+  {
+   "id": "p-bb",
+   "area": "face",
+   "category": "Makijaż",
+   "brand": "Bourjois",
+   "name": "Healthy Mix, krem BB 01 Ivory 30 ml",
+   "priority": "Później",
+   "price": 62.99,
+   "why": "Opcja na większą powierzchnię, jeżeli punktowy korektor nie daje oczekiwanego wykończenia.",
+   "test": "Porównaj sąsiadujące odcienie w dziennym świetle. Sprawdź granicę twarzy i szyi oraz efekt po kilku godzinach. Ivory jest przykładem.",
+   "url": "https://www.rossmann.pl/Produkt/Kremy-BB-i-CC/Bourjois-Healthy-Mix-krem-BB-z-witaminami-nr-01-Ivory-30-ml,2086706,12005",
+   "shop": "Rossmann"
+  },
+  {
+   "id": "p-blot",
+   "area": "face",
+   "category": "Makijaż",
+   "brand": "Donegal",
+   "name": "Mat-Fix, bibułki matujące 50 szt.",
+   "priority": "Test",
+   "price": 7.99,
+   "why": "Szybkie zmatowienie czoła i nosa przed portretem w świetle lampy.",
+   "test": "Porównaj dwa kadry w tym samym świetle, przed i po delikatnym przyłożeniu bibułki. Pomiń, jeśli różnica jest niewidoczna.",
+   "url": "https://www.rossmann.pl/Produkt/Bibulki-matujace/Donegal-Mat-Fix-bibulki-do-twarzy-matujace-50-szt,401953,13029",
+   "shop": "Rossmann"
+  },
+  {
+   "id": "p-brush",
+   "area": "face",
+   "category": "Makijaż",
+   "brand": "For Your Beauty",
+   "name": "Pędzel do korektora",
+   "priority": "Później",
+   "price": 12.49,
+   "why": "Daje kontrolę przy punktowej aplikacji i rozcieraniu krawędzi.",
+   "test": "Porównaj ten sam korektor nałożony czystym palcem i pędzlem. Wybierz prostszą metodę, gdy efekt jest podobny. Myj pędzel po użyciu.",
+   "url": "https://www.rossmann.pl/Produkt/Pedzle-i-aplikatory/For-Your-Beauty-pedzel-do-korektora-1-szt,392512,13026",
+   "shop": "Rossmann"
+  },
+  {
+   "id": "p-paste",
+   "area": "face",
+   "category": "Włosy",
+   "brand": "Masveri",
+   "name": "Men Matt, pasta do włosów 100 ml",
+   "priority": "Test",
+   "price": 33.99,
+   "why": "Do testu matowego wykończenia i rozdzielenia pasm na blond włosach.",
+   "test": "Rozetrzyj odrobinę w dłoniach i ułóż włosy zgodnie z etykietą. Po kilku godzinach sprawdź z boku, czy fryzura zachowała objętość.",
+   "url": "https://www.rossmann.pl/Produkt/Gumy-pomady-i-glinki-do-wlosow/Masveri-Men-Matt-pasta-do-wlosow-o-matowym-wykonczeniu-100-ml,319483,13206",
+   "shop": "Rossmann"
+  },
+  {
+   "id": "p-salt",
+   "area": "face",
+   "category": "Włosy",
+   "brand": "Bulldog",
+   "name": "Original, spray z solą morską 150 ml",
+   "priority": "Test",
+   "price": 32.99,
+   "why": "Alternatywa dla pasty, gdy celem jest luźna tekstura i ruch pasm.",
+   "test": "Wypróbuj w osobnym dniu, bez pasty. Oceń przód po wyschnięciu oraz to, czy włosy nie stały się zbyt szorstkie.",
+   "url": "https://www.rossmann.pl/Produkt/Lakiery-i-spraye-do-wlosow/BullDog-Original-spray-do-stylizacji-wlosow-z-sola-morska-150-ml,418620,13203",
+   "shop": "Rossmann"
+  },
+  {
+   "id": "p-comb",
+   "area": "face",
+   "category": "Włosy",
+   "brand": "For Your Beauty",
+   "name": "Detangle & Combing, grzebień",
+   "priority": "Baza",
+   "price": 5.99,
+   "why": "Pozwala powtarzać ułożenie przedziałka i sprawdzić, jak zmienia się obramowanie twarzy.",
+   "test": "Wypróbuj przedziałek na środku i lekko z boku. Zrób po jednym ujęciu w tych samych warunkach.",
+   "url": "https://www.rossmann.pl/Produkt/Szczotki-i-grzebienie/For-Your-Beauty-Detangle-Combing-grzebien-do-wlosow-1-szt,45741,13215",
+   "shop": "Rossmann"
+  },
+  {
+   "id": "p-hairbrush",
+   "area": "face",
+   "category": "Włosy",
+   "brand": "For Your Beauty",
+   "name": "Professional Care, szczotka do stylizacji",
+   "priority": "Później",
+   "price": 23.99,
+   "why": "Do kontrolowania kierunku pasm podczas układania dłuższej góry.",
+   "test": "Najpierw poproś fryzjera o pokaz na Twoim cięciu. Kup tylko wtedy, gdy chcesz odtwarzać tę technikę w domu.",
+   "url": "https://www.rossmann.pl/Produkt/Szczotki-i-grzebienie/For-Your-Beauty-Professional-Care-uniwersalna-szczotka-do-stylizacji-wlosow-1-szt,417546,13215",
+   "shop": "Rossmann"
+  },
+  {
+   "id": "p-teeth",
+   "area": "face",
+   "category": "Uśmiech",
+   "brand": "Prokudent",
+   "name": "Ultrasoft, szczoteczka manualna",
+   "priority": "Baza",
+   "price": 4.99,
+   "why": "Przykład bardzo miękkiej szczoteczki do codziennej higieny.",
+   "test": "Porównaj wielkość główki z obecnym modelem. Sprawdź, czy wygodnie docierasz do tylnych zębów.",
+   "url": "https://www.rossmann.pl/Produkt/Szczoteczki-do-zebow/Prokudent-Ultrasoft-szczoteczka-do-zebow-ultra-miekka-1-szt,182340,8588",
+   "shop": "Rossmann"
+  },
+  {
+   "id": "p-floss",
+   "area": "face",
+   "category": "Uśmiech",
+   "brand": "Oral-B",
+   "name": "Essential Floss, nić miętowa",
+   "priority": "Baza",
+   "price": 12.49,
+   "why": "Małe opakowanie do łazienki lub kosmetyczki podróżnej.",
+   "test": "Jeśli nić się strzępi albo trudno Ci jej używać, na wizycie poproś o pokaz i dobór akcesorium do przestrzeni międzyzębowych.",
+   "url": "https://www.rossmann.pl/Produkt/Nici-dentystyczne/Oral-B-Essential-Floss-nic-dentystyczna-mietowa-1-szt,304,8592",
+   "shop": "Rossmann"
+  },
+  {
+   "id": "p-tee",
+   "area": "style",
+   "category": "Ubrania",
+   "brand": "H&M",
+   "name": "Koszulka Regular Fit, biała",
+   "priority": "Baza",
+   "price": 19.99,
+   "why": "Neutralna baza do oceny dopasowania dżinsów, warstw i koloru przy twarzy.",
+   "test": "Przymierz dwa rozmiary. Sprawdź szwy na barkach, prześwitywanie przy oknie i długość po podniesieniu rąk.",
+   "url": "https://www2.hm.com/pl_pl/productpage.0570033002.html",
+   "shop": "H&M"
+  },
+  {
+   "id": "p-denim",
+   "area": "style",
+   "category": "Ubrania",
+   "brand": "H&M",
+   "name": "Straight Regular Jeans, ciemnoniebieski denim",
+   "priority": "Baza",
+   "price": 109.99,
+   "why": "Prosta nogawka do codziennego zestawu z koszulką albo koszulą.",
+   "test": "Weź swoje najczęściej noszone buty. Sprawdź, ile materiału zbiera się nad nimi i czy możesz wygodnie usiąść bez poprawiania pasa.",
+   "url": "https://www2.hm.com/pl_pl/productpage.1008549032.html",
+   "shop": "H&M"
+  },
+  {
+   "id": "p-oxford",
+   "area": "style",
+   "category": "Ubrania",
+   "brand": "H&M",
+   "name": "Koszula oksfordzka Regular Fit, jasnoniebieska",
+   "priority": "Test",
+   "price": 79.99,
+   "why": "Jedna rzecz do dwóch zestawów. Zapinana do pracy lub rozpięta na białej koszulce na wyjście.",
+   "test": "Sprawdź, czy guziki nie ciągną przy wyciągnięciu rąk i czy mankiet kończy się przy nadgarstku. Obejrzyj oba zestawy w lustrze.",
+   "url": "https://www2.hm.com/pl_pl/productpage.1013956003.html",
+   "shop": "H&M"
+  },
+  {
+   "id": "p-belt",
+   "area": "style",
+   "category": "Dodatki",
+   "brand": "H&M",
+   "name": "Pasek skórzany, czarny",
+   "priority": "Później",
+   "price": 89.99,
+   "why": "Detal do spodni z widocznym paskiem i czarnych butów.",
+   "test": "Zmierz używany pasek od klamry do najczęściej zapinanej dziurki. Zanim kupisz, sprawdź szerokość szlufek.",
+   "url": "https://www2.hm.com/pl_pl/productpage.1376662001.html",
+   "shop": "H&M"
+  },
+  {
+   "id": "p-sweater",
+   "area": "style",
+   "category": "Ubrania",
+   "brand": "H&M",
+   "name": "Sweter z wełny merynosowej Regular Fit, granatowy",
+   "priority": "Później",
+   "price": 259.99,
+   "why": "Ciemniejsza warstwa do porównania z jasnym T-shirtem przy blond włosach.",
+   "test": "Załóż na koszulę i sprawdź, czy materiał nie zbiera się pod pachami. Policz, z iloma rzeczami z szafy realnie go połączysz.",
+   "url": "https://www2.hm.com/pl_pl/productpage.1287987002.html",
+   "shop": "H&M"
+  },
+  {
+   "id": "p-lint",
+   "area": "style",
+   "category": "Pielęgnacja ubrań",
+   "brand": "Flink & Sauber",
+   "name": "Rolka do ubrań 5,8 m",
+   "priority": "Baza",
+   "price": 3.29,
+   "why": "Drobny wydatek, jeśli na ciemnych ubraniach często widać jasne włosy lub pyłki.",
+   "test": "Obejrzyj ramiona i przód bluzy w świetle z boku. Zrób test na małym fragmencie tkaniny.",
+   "url": "https://www.rossmann.pl/Produkt/Pielegnacja-ubran/Flink-Sauber-rolka-czyszczaca-do-ubran-5-80m-1-szt,2109279,19723",
+   "shop": "Rossmann"
+  },
+  {
+   "id": "p-shoe",
+   "area": "style",
+   "category": "Pielęgnacja ubrań",
+   "brand": "Sneakerhead",
+   "name": "Gąbka z szamponem do butów",
+   "priority": "Test",
+   "price": 16.99,
+   "why": "Do odświeżenia posiadanych sneakersów przed zdjęciami.",
+   "test": "Sprawdź na etykiecie, czy produkt pasuje do materiału cholewki. Zrób próbę w niewidocznym miejscu i oceń po wyschnięciu.",
+   "url": "https://www.rossmann.pl/Produkt/Pasty-i-impregnaty-do-obuwia/Sneakerhead-gabka-z-szamponem-do-czyszczenia-butow-1-szt,2141609,19303",
+   "shop": "Rossmann"
+  },
+  {
+   "id": "p-gio",
+   "area": "style",
+   "category": "Zapach",
+   "brand": "Giorgio Armani",
+   "name": "Acqua di Giò Pour Homme EDT, odlewka 2 ml",
+   "priority": "Test",
+   "price": 17,
+   "why": "Świeży, cytrusowo-morski kierunek na dzień. Dobry punkt odniesienia do kolejnych prób.",
+   "test": "Przetestuj jeden zapach przez dzień. Zapisz pierwsze wrażenie i ocenę po powrocie do domu. Próbę możesz zacząć za darmo w perfumerii.",
+   "url": "https://przetestujperfumy.pl/perfumy-meskie/669-giorgio-armani-acqua-di-gio-pour-homme-edt-3360372058878.html",
+   "shop": "Przetestuj Perfumy"
+  },
+  {
+   "id": "p-carbon",
+   "area": "style",
+   "category": "Zapach",
+   "brand": "Prada",
+   "name": "Luna Rossa Carbon EDT, odlewka 2 ml",
+   "priority": "Test",
+   "price": 22,
+   "why": "Porównaj lawendę i akcent mineralny z morskim charakterem Acqua di Giò.",
+   "test": "Wybierz inny dzień niż na próbę Acqua di Giò. Oceń po godzinie, który zapach chętniej nosiłbyś na co dzień.",
+   "url": "https://przetestujperfumy.pl/perfumy-meskie/264-prada-luna-rossa-carbon-edt-8435137759781.html",
+   "shop": "Przetestuj Perfumy"
+  },
+  {
+   "id": "p-prada",
+   "area": "style",
+   "category": "Zapach",
+   "brand": "Prada",
+   "name": "L’Homme EDT, odlewka 2 ml",
+   "priority": "Test",
+   "price": 25,
+   "why": "Irys i neroli dają punkt odniesienia dla czystego, pudrowego kierunku.",
+   "test": "Sprawdź, jak odbierasz pudrową nutę po kilku godzinach. W pracy uwzględnij zasady miejsca i komfort osób w pobliżu.",
+   "url": "https://przetestujperfumy.pl/perfumy-meskie/2373-prada-l-homme-woda-toaletowa.html",
+   "shop": "Przetestuj Perfumy"
+  },
+  {
+   "id": "p-dior",
+   "area": "style",
+   "category": "Zapach",
+   "brand": "Dior",
+   "name": "Homme Intense EDP, odlewka 2 ml",
+   "priority": "Później",
+   "price": 25,
+   "why": "Irys w bardziej drzewnym wydaniu do wieczorowego zestawu.",
+   "test": "Porównaj z L’Homme w dwa osobne wieczory. Zanotuj, który zapach chcesz poczuć ponownie i czy z bliska nie jest męczący.",
+   "url": "https://przetestujperfumy.pl/perfumy-meskie/1397-christian-dior-homme-intense-edp-3348900838185.html",
+   "shop": "Przetestuj Perfumy"
+  },
+  {
+   "id": "p-armani",
+   "area": "style",
+   "category": "Zapach",
+   "brand": "Giorgio Armani",
+   "name": "Stronger With You Intensely EDP, odlewka 2 ml",
+   "priority": "Później",
+   "price": 24,
+   "why": "Słodki wariant z akordem toffi do przetestowania w chłodniejszy wieczór.",
+   "test": "Zacznij od papierka w perfumerii. Jeśli po pół godzinie słodycz Cię męczy, odpuść zakup odlewki.",
+   "url": "https://przetestujperfumy.pl/perfumy-meskie/1252-giorgio-armani-stronger-with-you-intensely-edp-3614272225718.html",
+   "shop": "Przetestuj Perfumy"
+  },
+  {
+   "id": "p-wrap",
+   "area": "body",
+   "category": "Jedzenie",
+   "brand": "Funtastic",
+   "name": "Tortilla pszenna 25 cm, 4 szt. 250 g",
+   "priority": "Baza",
+   "price": 6.99,
+   "why": "Baza do jednego przenośnego posiłku na przerwę. Cena za opakowanie bez promocji wielosztukowej.",
+   "test": "Zwiń z serkiem, indykiem i sałatą. Sprawdź pod koniec drogi do pracy, czy brzegi się nie rozklejają. Przechowuj gotowy wrap w chłodzie.",
+   "url": "https://www.frisco.pl/pid,42167/n,funtastic-tortilla-pszenna---25-cm-(4-szt.)/stn,product",
+   "shop": "Frisco"
+  },
+  {
+   "id": "p-turkey",
+   "area": "body",
+   "category": "Jedzenie",
+   "brand": "Sokołów",
+   "name": "Szynka z piersi indyka, plastry 120 g",
+   "priority": "Test",
+   "price": 10.69,
+   "why": "Wariant na poranek bez czasu na gotowanie. Plastry łatwo rozłożyć na całym placku.",
+   "test": "Policz koszt faktycznie zjedzonej porcji. Porównaj z przygotowanym wcześniej nadzieniem z jajka lub ciecierzycy i rotuj składniki.",
+   "url": "https://www.frisco.pl/pid,40161/n,sokolow-szynka-z-piersi-indyka--plastry/stn,product",
+   "shop": "Frisco"
+  },
+  {
+   "id": "p-spread",
+   "area": "body",
+   "category": "Jedzenie",
+   "brand": "Almette",
+   "name": "Serek śmietankowy bez laktozy 150 g",
+   "priority": "Test",
+   "price": 6.59,
+   "why": "Baza do rozsmarowania zamiast płynnego sosu. Możesz użyć zwykłego serka, jeśli taki wolisz.",
+   "test": "Rozsmaruj cienko i zostaw wolny brzeg do złożenia. Sprawdź przy jedzeniu, czy placek nie rozmiękł.",
+   "url": "https://www.frisco.pl/pid,120363/n,almette-serek-twarogowy-smietankowy-(bez-laktozy)/stn,product",
+   "shop": "Frisco"
+  },
+  {
+   "id": "p-hummus",
+   "area": "body",
+   "category": "Jedzenie",
+   "brand": "Lovege",
+   "name": "Hummus klasyczny bezglutenowy 115 g",
+   "priority": "Test",
+   "price": 4.19,
+   "why": "Szybkie nadzienie do warzywnego wrapa i opcja na dzień bez szynki.",
+   "test": "Połącz z papryką, ogórkiem i sałatą. Spróbuj przed pracą, czy taki zestaw Ci smakuje i czy odpowiada Ci wielkość porcji.",
+   "url": "https://www.frisco.pl/pid,139622/n,lovege-hummus-klasyczny-bezglutenowy/stn,product",
+   "shop": "Frisco"
+  },
+  {
+   "id": "p-leaves",
+   "area": "body",
+   "category": "Jedzenie",
+   "brand": "Fit & Easy",
+   "name": "Mix sałat Intense 150 g",
+   "priority": "Test",
+   "price": 6.79,
+   "why": "Szybki sposób na chrupiący dodatek do tortilli.",
+   "test": "Przygotuj liście zgodnie z etykietą i osusz przed zawinięciem. Jeśli mieszanka się marnuje, następnym razem wybierz mniejsze opakowanie.",
+   "url": "https://www.frisco.pl/pid,139776/n,fit-easy-mix-salat-intense/stn,product",
+   "shop": "Frisco"
+  },
+  {
+   "id": "p-tuna",
+   "area": "body",
+   "category": "Jedzenie",
+   "brand": "Rio Mare",
+   "name": "Tuńczyk w sosie własnym 160 g",
+   "priority": "Później",
+   "price": 15.29,
+   "why": "Jedna z opcji na zmianę nadzienia w domowym wrapie.",
+   "test": "Odsącz i połącz z odrobiną serka oraz ogórkiem. Porównaj smak i koszt porcji z wersją jajeczną.",
+   "url": "https://www.frisco.pl/pid,15092/n,rio-mare-tunczyk-w-sosie-wlasnym/stn,product",
+   "shop": "Frisco"
+  },
+  {
+   "id": "p-lunch",
+   "area": "body",
+   "category": "Akcesoria",
+   "brand": "IKEA",
+   "name": "365+, pojemnik z pokrywką 1 l",
+   "priority": "Baza",
+   "price": 9.99,
+   "why": "Prostokątne pudełko na przekrojonego wrapa i oddzielnie zapakowane dodatki.",
+   "test": "Najpierw sprawdź, czy mieści się w torbie. Upewnij się, że masz możliwość chłodzenia posiłku podczas transportu i w pracy.",
+   "url": "https://www.ikea.com/pl/pl/p/ikea-365-pojemnik-na-zywnosc-z-pokrywka-prostokat-plastik-s19269079/",
+   "shop": "IKEA"
+  },
+  {
+   "id": "p-pillow",
+   "area": "body",
+   "category": "Sen",
+   "brand": "IKEA",
+   "name": "ROSENSKÄRM, poduszka ergonomiczna 33 × 50 cm",
+   "priority": "Test",
+   "price": 79.99,
+   "why": "Profilowana opcja do spania na boku lub plecach. Kryterium zakupu to wygoda podczas snu.",
+   "test": "Wypróbuj obie wysokości w swojej pozycji snu. Sprawdź zasady zwrotu przed zakupem. Zrezygnuj, jeśli pojawi się dyskomfort.",
+   "url": "https://www.ikea.com/pl/pl/p/rosenskaerm-poduszka-ergonomiczna-sen-bok-plecy-90444366/",
+   "shop": "IKEA"
+  },
+  {
+   "id": "p-stand",
+   "area": "body",
+   "category": "Stanowisko",
+   "brand": "IKEA",
+   "name": "DRÖNJÖNS, podstawka pod laptopa",
+   "priority": "Test",
+   "price": 14.99,
+   "why": "Pozwala zmienić wysokość ekranu przy pracy i rozmowach wideo.",
+   "test": "Sprawdź wymiary laptopa. Przy osobnej klawiaturze i myszce porównaj wygodę przed i po zmianie ustawienia podczas jednego bloku pracy.",
+   "url": "https://www.ikea.com/pl/pl/p/droenjoens-podstawka-pod-laptopa-bialy-30596800/",
+   "shop": "IKEA"
+  },
+  {
+   "id": "p-phone",
+   "area": "sales",
+   "category": "Nagrania",
+   "brand": "IKEA",
+   "name": "BERGENES, podstawka na telefon",
+   "priority": "Test",
+   "price": 6.99,
+   "why": "Stałe ustawienie telefonu do ćwiczenia głosu i krótkich prezentacji przy biurku.",
+   "test": "Sprawdź, czy telefon z etui mieści się w rowku. Nagraj własną propozycję sprzedażową dwa razy z tej samej odległości i porównaj końcówki zdań.",
+   "url": "https://www.ikea.com/pl/pl/p/bergenes-podstawka-na-telefon-tablet-bambus-10457999/",
+   "shop": "IKEA"
+  },
+  {
+   "id": "p-tripod",
+   "area": "social",
+   "category": "Zdjęcia",
+   "brand": "Hama",
+   "name": "Fancy Stand 110 II, statyw z pilotem",
+   "priority": "Test",
+   "price": 69,
+   "why": "Przydatny do zdjęć całej sylwetki i nagrań, kiedy nie ma drugiej osoby do obsługi telefonu.",
+   "test": "Sprawdź zgodność uchwytu i pilota z telefonem. Maksymalna długość to 110 cm. Jeśli potrzebujesz obiektywu na poziomie oczu na stojąco, wybierz wyższy model.",
+   "url": "https://www.mediaexpert.pl/smartfony-i-zegarki/akcesoria-do-telefonow/uchwyty-selfie/uchwyt-selfie-hama-fancy-stand-110-ii",
+   "shop": "Media Expert"
+  },
+  {
+   "id": "p-spin",
+   "area": "sales",
+   "category": "Książki",
+   "brand": "Neil Rackham",
+   "name": "SPIN Selling",
+   "priority": "Baza",
+   "price": null,
+   "why": "Porządkuje pytania o sytuację, problem, jego konsekwencje i wartość zmiany. Przydatne szczególnie przy złożonej sprzedaży.",
+   "test": "Po lekturze fragmentu napisz cztery pytania o jedną potrzebę klienta. Na żywo zadaj tylko te, na które nie znasz odpowiedzi. Spróbuj pytania „Co się dzieje, kiedy ten termin się przesuwa?”.",
+   "url": "https://mtbiznes.pl/sprzedaz/spinr-selling",
+   "shop": "MT Biznes"
+  },
+  {
+   "id": "p-voss",
+   "area": "sales",
+   "category": "Książki",
+   "brand": "Chris Voss, Tahl Raz",
+   "name": "Negocjuj jakby od tego zależało twoje życie!",
+   "priority": "Test",
+   "price": null,
+   "why": "Pomysły na ćwiczenie słuchania i nazywania obaw rozmówcy, gdy słyszysz obiekcję.",
+   "test": "Przećwicz na głos zdanie „Brzmi, jakby najważniejszy był dla pana termin. Dobrze rozumiem?”. Zostaw pauzę i pozwól rozmówcy skorygować przypuszczenie.",
+   "url": "https://mtbiznes.pl/komunikacja-i-negocjacje/negocjuj-jakby-od-tego-zalezalo-twoje-zycie",
+   "shop": "MT Biznes"
+  },
+  {
+   "id": "p-kedziora",
+   "area": "style",
+   "category": "Książki",
+   "brand": "Michał Kędziora",
+   "name": "Rzeczowo o modzie męskiej, wyd. II",
+   "priority": "Baza",
+   "price": null,
+   "why": "Polskojęzyczny punkt wyjścia do klasycznej męskiej garderoby i dobierania ubrań na różne okazje.",
+   "test": "Wypożycz książkę i skompletuj z własnej szafy zestaw do pracy oraz na wieczór. Zapisz jedną rzecz, której faktycznie Ci brakuje.",
+   "url": "https://lubimyczytac.pl/ksiazka/4813565/rzeczowo-o-modzie-meskiej-poradnik-kazdego-mezczyzny-wydanie-ii-uzupelnione",
+   "shop": "Lubimyczytać"
+  },
+  {
+   "id": "p-flusser",
+   "area": "style",
+   "category": "Książki",
+   "brand": "Alan Flusser",
+   "name": "Dressing the Man",
+   "priority": "Później",
+   "price": null,
+   "why": "Anglojęzyczny przewodnik po proporcjach, kolorach i klasycznej elegancji. Przydatny przed zakupem marynarki.",
+   "test": "Przymierz dwie marynarki o różnej długości. Zrób zdjęcia całej sylwetki z tej samej odległości i porównaj linię ramion oraz proporcje.",
+   "url": "https://www.indigo.ca/products/dressing-the-man",
+   "shop": "Indigo"
+  },
+  {
+   "id": "p-makeup",
+   "area": "face",
+   "category": "Książki",
+   "brand": "Bobbi Brown",
+   "name": "Bobbi Brown Makeup Manual",
+   "priority": "Test",
+   "price": null,
+   "why": "Anglojęzyczny podręcznik technik makijażu. Do dyskretnego męskiego makijażu wybierz dobór odcienia i pracę z korektorem.",
+   "test": "Przećwicz punktowe wyrównywanie kolorytu przy oknie. Porównaj efekt na żywo i na nagraniu bez filtra, zwłaszcza wzdłuż zarostu.",
+   "url": "https://www.hachettebookgroup.com/titles/bobbi-brown/bobbi-brown-makeup-manual/9780446581356/",
+   "shop": "Hachette Book Group"
+  },
+  {
+   "id": "p-carroll",
+   "area": "social",
+   "category": "Książki",
+   "brand": "Henry Carroll",
+   "name": "Read This if You Want to Take Great Photographs",
+   "priority": "Test",
+   "price": null,
+   "why": "Anglojęzyczne wprowadzenie do światła i kompozycji przed inwestycją w aparat.",
+   "test": "Zrób trzy portrety telefonem, kolejno przodem, bokiem i pod kątem do okna. Wybierz ustawienie, które łatwo powtórzysz.",
+   "url": "https://us.laurenceking.com/products/read-this-if-you-want-to-take-great-photographs",
+   "shop": "Laurence King"
+  },
+  {
+   "id": "p-gottman",
+   "area": "dating",
+   "category": "Książki",
+   "brand": "John Gottman, Joan DeClaire",
+   "name": "The Relationship Cure",
+   "priority": "Test",
+   "price": null,
+   "why": "Anglojęzyczna książka o dostrzeganiu drobnych prób nawiązania kontaktu. Przydatna także w zwykłych rozmowach i na randkach.",
+   "test": "Gdy ktoś dzieli się drobnym sukcesem, najpierw dopytaj, co najbardziej go ucieszyło. Daj mu dokończyć, zanim opowiesz o własnym doświadczeniu.",
+   "url": "https://www.penguinrandomhouse.com/books/69873/the-relationship-cure-by-john-m-gottman-phd-and-joan-declaire/9780609809532/",
+   "shop": "Penguin Random House"
+  }
+ ],
+ "weeks": [
+  "Punkt wyjścia",
+  "Logistyka na co dzień",
+  "Hairmaxxing i oprawa oczu",
+  "Ubrania, ruch i spokój",
+  "Pielęgnacja i detale",
+  "Baza fizyczna",
+  "Pierwsza sesja",
+  "Profil i pierwsze wrażenie",
+  "Sprzedaż od podstaw",
+  "Komunikacja i randki",
+  "Content i montaż",
+  "Decyzje estetyczne",
+  "Półmetek",
+  "Co zatrzymuje widza",
+  "Od zasięgu do rozpoznawalności",
+  "Sexcore i wzajemne zainteresowanie",
+  "Wieczorny styl bez dużych zakupów",
+  "Kamera i rozmowa handlowa",
+  "Zakres zmian i punkt wyjścia w karierze",
+  "Funkcja, praca i dochód",
+  "Weryfikacja i negocjacje",
+  "Pełny koszt i granice decyzji",
+  "Jeden projekt na własnych zasadach",
+  "Od próby do materiału",
+  "Portfolio, które można pokazać",
+  "Kolejny kwartał"
+ ],
+ "topics": [
+  {
+   "id": 1,
+   "area": "face",
+   "title": "Kadry bazowe",
+   "requires": [],
+   "week": 1,
+   "mins": 15,
+   "steps": [
+    {
+     "id": "1-0",
+     "title": "Zrób zdjęcia twarzy z pięciu stron",
+     "body": "Stań przy oknie. Ustaw telefon na wysokości oczu, stań dalej od obiektywu. Zrób przód, oba półprofile i oba profile bez filtra."
+    },
+    {
+     "id": "1-1",
+     "title": "Importuj serię do Galerii",
+     "body": "Wybierz po jednym zdjęciu każdego ujęcia. Dopisz odległość, światło i godzinę, żeby móc powtórzyć sesję."
+    },
+    {
+     "id": "1-2",
+     "title": "Wybierz jeden cel na pierwszy miesiąc",
+     "body": "Zapisz w Dzienniku konkretną zmianę, np. „potrafię ułożyć włosy w 5 minut”. Ogranicz oglądanie całej serii do przeglądu."
+    }
+   ],
+   "cards": [
+    "clinic-photo",
+    "field-distance",
+    "clinic-mind"
+   ],
+   "products": [
+    "p-tripod"
+   ]
+  },
+  {
+   "id": 2,
+   "area": "style",
+   "title": "Szafa na start",
+   "requires": [],
+   "week": 1,
+   "mins": 10,
+   "steps": [
+    {
+     "id": "2-0",
+     "title": "Sfotografuj swój codzienny outfit",
+     "body": "Załóż to, w czym faktycznie wyjdziesz do miasta. Zrób zdjęcie całej sylwetki z wysokości pasa, razem z butami."
+    },
+    {
+     "id": "2-1",
+     "title": "Sprawdź, co leży źle",
+     "body": "Usiądź, przejdź się i unieś ręce. Zapisz miejsca, gdzie coś ciągnie, odstaje albo zbiera się na bucie."
+    },
+    {
+     "id": "2-2",
+     "title": "Wybierz trzy rzeczy do rotacji",
+     "body": "Zbuduj bazę z własnych rzeczy. Do każdej dopisz dwie inne, z którymi chętnie ją założysz."
+    }
+   ],
+   "cards": [
+    "field-fit",
+    "guide-fit"
+   ],
+   "products": [
+    "p-tee",
+    "p-denim",
+    "p-kedziora"
+   ]
+  },
+  {
+   "id": 3,
+   "area": "sales",
+   "title": "Głos i tempo",
+   "requires": [],
+   "week": 1,
+   "mins": 5,
+   "steps": [
+    {
+     "id": "3-0",
+     "title": "Nagraj 30 sekund swojej oferty",
+     "body": "Wymyśl klienta i ofertę. Nagraj sam głos bez danych z pracy. Powiedz, co klient zyska, podaj warunek i zadaj pytanie."
+    },
+    {
+     "id": "3-1",
+     "title": "Zaznacz dwie sekundy do poprawy",
+     "body": "Odsłuchaj z zamkniętymi oczami. Zapisz znacznik czasu oraz jedno słowo, które znika na końcu zdania."
+    },
+    {
+     "id": "3-2",
+     "title": "Powtórz z pauzą",
+     "body": "Zrób sekundę ciszy przed ceną. Nagraj drugie podejście i porównaj z pierwszym przy tej samej głośności."
+    }
+   ],
+   "cards": [
+    "field-voice"
+   ],
+   "products": [
+    "p-phone"
+   ]
+  },
+  {
+   "id": 4,
+   "area": "body",
+   "title": "Sen i poranek",
+   "requires": [],
+   "week": 2,
+   "mins": 5,
+   "steps": [
+    {
+     "id": "4-0",
+     "title": "Rozpisz godziny trzech poranków",
+     "body": "Zanotuj planowaną i rzeczywistą godzinę pobudki oraz energię w pracy. Weź pod uwagę zmiany w grafiku."
+    },
+    {
+     "id": "4-1",
+     "title": "Usuń jedno wieczorne tarcie",
+     "body": "Przygotuj ubranie i torbę wieczorem. Zapisz rano, co nadal zajęło najwięcej czasu."
+    },
+    {
+     "id": "4-2",
+     "title": "Porównaj trzy dni",
+     "body": "Sprawdź, który wieczorny układ najłatwiej powtórzyć. Ustaw własną stałą godzinę końca scrollowania."
+    }
+   ],
+   "cards": [
+    "clinic-sleep"
+   ],
+   "products": []
+  },
+  {
+   "id": 5,
+   "area": "body",
+   "title": "Jedzenie do pracy",
+   "requires": [],
+   "week": 2,
+   "mins": 15,
+   "steps": [
+    {
+     "id": "5-0",
+     "title": "Złóż tortillę na jedną przerwę",
+     "body": "Połącz placek, hummus lub szynkę, chrupkie warzywo i ulubiony sos. Spakuj jedną porcję, którą faktycznie chcesz zjeść."
+    },
+    {
+     "id": "5-1",
+     "title": "Przetestuj drugie nadzienie",
+     "body": "Spróbuj fasoli, jajka albo tofu. Zanotuj cenę porcji i czas jedzenia w ramach 40 minut."
+    },
+    {
+     "id": "5-2",
+     "title": "Ułóż krótką listę zakupów",
+     "body": "Wpisz produkty na dwa warianty, wspólne dodatki i jeden awaryjny posiłek. Uwzględnij dostęp do lodówki."
+    }
+   ],
+   "cards": [
+    "clinic-food"
+   ],
+   "products": [
+    "p-wrap",
+    "p-turkey",
+    "p-spread",
+    "p-hummus",
+    "p-leaves",
+    "p-lunch"
+   ]
+  },
+  {
+   "id": 6,
+   "area": "face",
+   "title": "Skin baseline",
+   "requires": [
+    1
+   ],
+   "week": 2,
+   "mins": 10,
+   "steps": [
+    {
+     "id": "6-0",
+     "title": "Zrób spis kosmetyków",
+     "body": "Zapisz, co już stosujesz, co szczypie i co chcesz uprościć. Sprawdź instrukcje na opakowaniach."
+    },
+    {
+     "id": "6-1",
+     "title": "Zapisz schemat poranka i wieczoru",
+     "body": "W bazie znajdź kartę pielęgnacji. Zapisz używane produkty do mycia, ochrony i nawilżania, bez dodawania kilku nowości naraz."
+    },
+    {
+     "id": "6-2",
+     "title": "Przejrzyj obserwacje po tygodniu",
+     "body": "Oceń tolerancję i wygodę. Jeśli coś stale podrażnia skórę, odstaw i omów problem ze specjalistą."
+    }
+   ],
+   "cards": [
+    "clinic-skin",
+    "clinic-test",
+    "clinic-shave"
+   ],
+   "products": [
+    "p-wash",
+    "p-cream",
+    "p-spf",
+    "p-lips"
+   ]
+  },
+  {
+   "id": 7,
+   "area": "face",
+   "title": "Kierunek fryzury",
+   "requires": [
+    1
+   ],
+   "week": 3,
+   "mins": 10,
+   "steps": [
+    {
+     "id": "7-0",
+     "title": "Zbierz trzy cięcia dla blond włosów",
+     "body": "Znajdź ujęcia z przodu i z boku z podobnym skrętem i gęstością włosów. Nazwij różnicę w długości grzywki."
+    },
+    {
+     "id": "7-1",
+     "title": "Sprawdź naturalny układ",
+     "body": "Po wyschnięciu sprawdź, w którą stronę układa się przód i gdzie odstają boki. Zapisz czas układania."
+    },
+    {
+     "id": "7-2",
+     "title": "Napisz brief dla fryzjera",
+     "body": "Podaj docelową długość, przykładowe zdjęcie, co ma zostać i ile minut masz rano. Zapytaj, jak odtworzyć efekt samemu."
+    }
+   ],
+   "cards": [
+    "field-hair",
+    "clinic-hair",
+    "clinic-styling"
+   ],
+   "products": [
+    "p-comb"
+   ]
+  },
+  {
+   "id": 8,
+   "area": "face",
+   "title": "Brows maxxing",
+   "requires": [
+    1
+   ],
+   "week": 3,
+   "mins": 5,
+   "steps": [
+    {
+     "id": "8-0",
+     "title": "Wyczesz brwi w świetle dnia",
+     "body": "Szczoteczką ułóż włoski po kierunku wzrostu. Sprawdź efekt na jednym zdjęciu z rozmownej odległości."
+    },
+    {
+     "id": "8-1",
+     "title": "Porównaj żel i brak stylizacji",
+     "body": "Przetestuj przezroczysty żel na jednej brwi zgodnie z etykietą. Zobacz, czy nie zostawia białych śladów."
+    },
+    {
+     "id": "8-2",
+     "title": "Wybierz poziom kontrastu",
+     "body": "Przy blondzie zacznij od subtelnego efektu. Zapisz, czy lepiej wypada sam kształt, czy również delikatny kolor."
+    }
+   ],
+   "cards": [
+    "clinic-brows",
+    "field-brows"
+   ],
+   "products": [
+    "p-brow",
+    "p-blonde"
+   ]
+  },
+  {
+   "id": 9,
+   "area": "social",
+   "title": "Kierunek wizerunku",
+   "requires": [
+    2
+   ],
+   "week": 3,
+   "mins": 15,
+   "steps": [
+    {
+     "id": "9-0",
+     "title": "Nazwij swój styl trzema słowami",
+     "body": "Zapisz np. „spokojny, techniczny, miejski”. Do każdego słowa dobierz pozę, tło albo materiał."
+    },
+    {
+     "id": "9-1",
+     "title": "Rozłóż na części dwie inspiracje",
+     "body": "Wybierz kadr twórcy. Zaznacz kierunek światła, ogniskową w przybliżeniu i gest. Odtwórz jedną rzecz po swojemu."
+    },
+    {
+     "id": "9-2",
+     "title": "Ustal granice publikacji",
+     "body": "Wyklucz dokumenty, adres, identyfikatory z pracy i osoby bez zgody. Ustal, co zostaje w galerii prywatnej."
+    }
+   ],
+   "cards": [
+    "field-marlon",
+    "guide-ig"
+   ],
+   "products": [
+    "p-carroll"
+   ]
+  },
+  {
+   "id": 10,
+   "area": "style",
+   "title": "Proporcje i krój",
+   "requires": [
+    2
+   ],
+   "week": 4,
+   "mins": 15,
+   "steps": [
+    {
+     "id": "10-0",
+     "title": "Spisz wymiary ulubionych spodni",
+     "body": "Na płasko zmierz szerokość pasa, stan i długość wewnętrzną. Wzrost 184 cm sam nie rozstrzyga rozmiaru."
+    },
+    {
+     "id": "10-1",
+     "title": "Zestaw dwie linie sylwetki",
+     "body": "Z tymi samymi butami porównaj krótszą i dłuższą górę. Sprawdź proporcje na całej sylwetce."
+    },
+    {
+     "id": "10-2",
+     "title": "Zdecyduj o jednej poprawce",
+     "body": "Zepnij nadmiar materiału klipsem na zdjęciu testowym. Wybierz poprawkę, zwrot lub zostawienie bez zmian."
+    }
+   ],
+   "cards": [
+    "field-fit",
+    "guide-fit"
+   ],
+   "products": [
+    "p-tee",
+    "p-denim",
+    "p-oxford",
+    "p-kedziora"
+   ]
+  },
+  {
+   "id": 11,
+   "area": "body",
+   "title": "Postawa w ruchu",
+   "requires": [],
+   "week": 4,
+   "mins": 10,
+   "steps": [
+    {
+     "id": "11-0",
+     "title": "Nagraj wejście do pokoju",
+     "body": "Ustaw telefon z boku. Przejdź, usiądź i wstań normalnie. Zwróć uwagę na swobodę, nie szukaj diagnozy na filmie."
+    },
+    {
+     "id": "11-1",
+     "title": "Ustaw miejsce pracy",
+     "body": "Sprawdź, czy widzisz ekran bez wychylania się. Wypróbuj podparcie stóp i zmianę pozycji w przerwie."
+    },
+    {
+     "id": "11-2",
+     "title": "Przetestuj ujęcie w ruchu",
+     "body": "Powtórz nagranie podczas swobodnego wydechu, bez wymuszonego wypinania klatki. Zostaw wygodny wariant."
+    }
+   ],
+   "cards": [
+    "clinic-posture",
+    "field-movement"
+   ],
+   "products": [
+    "p-stand"
+   ]
+  },
+  {
+   "id": 12,
+   "area": "sales",
+   "title": "Nonchalant w praktyce",
+   "requires": [
+    3
+   ],
+   "week": 4,
+   "mins": 5,
+   "steps": [
+    {
+     "id": "12-0",
+     "title": "Powiedz krótsze otwarcie",
+     "body": "Nagraj „Co chce Pan dziś załatwić?” bez rozbiegu. Powtórz, aż pytanie zabrzmi naturalnie."
+    },
+    {
+     "id": "12-1",
+     "title": "Przećwicz ciszę po pytaniu",
+     "body": "W scence pozwól drugiej osobie dokończyć odpowiedź. Zamiast automatycznego „dobra” podsumuj jeden konkret."
+    },
+    {
+     "id": "12-2",
+     "title": "Zamknij zdanie słyszalnie",
+     "body": "Powiedz „Paczkomat ↗ czy kurier ↘?”. Ostatnie słowo ma być równie czytelne jak pierwsze. Użyj tego po decyzji o zakupie."
+    }
+   ],
+   "cards": [
+    "field-voice",
+    "field-sojo"
+   ],
+   "products": [
+    "p-phone"
+   ]
+  },
+  {
+   "id": 13,
+   "area": "face",
+   "title": "Stylizacja włosów",
+   "requires": [
+    7
+   ],
+   "week": 5,
+   "mins": 10,
+   "steps": [
+    {
+     "id": "13-0",
+     "title": "Przetestuj kierunek suszenia",
+     "body": "Porównaj grzywkę do przodu i na bok w tym samym świetle. Zapisz wariant szybszy do odtworzenia."
+    },
+    {
+     "id": "13-1",
+     "title": "Porównaj wykończenie",
+     "body": "Sprawdź efekt bez produktu i z jednym lekkim produktem według etykiety. Oceń osad i ruch po kilku godzinach."
+    },
+    {
+     "id": "13-2",
+     "title": "Rozpisz rutynę po cięciu",
+     "body": "Zapisz trzy ruchy, ilość produktu i zdjęcie efektu. Powtórz następnego dnia bez pomocy fryzjera."
+    }
+   ],
+   "cards": [
+    "clinic-styling",
+    "field-hair"
+   ],
+   "products": [
+    "p-paste",
+    "p-salt",
+    "p-comb",
+    "p-hairbrush"
+   ]
+  },
+  {
+   "id": 14,
+   "area": "face",
+   "title": "Subtelny makeup",
+   "requires": [
+    6,
+    8
+   ],
+   "week": 5,
+   "mins": 10,
+   "steps": [
+    {
+     "id": "14-0",
+     "title": "Dobierz odcień przy oknie",
+     "body": "W drogerii sprawdź dwa zbliżone odcienie na linii żuchwy z zachowaniem higieny testera. Obejrzyj po wyschnięciu."
+    },
+    {
+     "id": "14-1",
+     "title": "Zrób próbę punktową",
+     "body": "Porównaj efekt cienkiej warstwy korektora na pojedynczym obszarze w świetle dziennym i z lampą, zgodnie z etykietą."
+    },
+    {
+     "id": "14-2",
+     "title": "Sprawdź trwałość po pracy",
+     "body": "Zanotuj zbieranie się produktu, widoczne krawędzie i komfort. Usuń go wieczorem. Zachowaj tylko potrzebne etapy."
+    }
+   ],
+   "cards": [
+    "clinic-test",
+    "clinic-makeup",
+    "field-concealer"
+   ],
+   "products": [
+    "p-concealer",
+    "p-bb",
+    "p-brush",
+    "p-makeup"
+   ]
+  },
+  {
+   "id": 15,
+   "area": "style",
+   "title": "Perfumy na dzień",
+   "requires": [
+    2
+   ],
+   "week": 5,
+   "mins": 10,
+   "steps": [
+    {
+     "id": "15-0",
+     "title": "Wybierz trzy rodziny zapachów",
+     "body": "Zacznij od blotterów, np. cytrusy, drewno, piżmo. Podpisz próbki, odłóż i wróć po godzinie."
+    },
+    {
+     "id": "15-1",
+     "title": "Przetestuj próbkę w zwykły dzień",
+     "body": "Użyj jednej kompozycji zgodnie z instrukcją. Oceń początek, środek dnia i bazę po pracy."
+    },
+    {
+     "id": "15-2",
+     "title": "Ustal zapach do biura",
+     "body": "Zapisz komfort własny i otoczenia. Porównaj koszt próbki z flakonem i odłóż zakup do drugiego testu."
+    }
+   ],
+   "cards": [
+    "field-scent"
+   ],
+   "products": [
+    "p-gio",
+    "p-carbon",
+    "p-prada"
+   ]
+  },
+  {
+   "id": 16,
+   "area": "body",
+   "title": "Ruch w grafiku",
+   "requires": [
+    4
+   ],
+   "week": 6,
+   "mins": 10,
+   "steps": [
+    {
+     "id": "16-0",
+     "title": "Znajdź dwa realne okna na ruch",
+     "body": "Sprawdź grafik na następne siedem dni. Wybierz aktywność, którą lubisz, i wersję krótszą na gorszy dzień."
+    },
+    {
+     "id": "16-1",
+     "title": "Ustal punkt startu",
+     "body": "W dzienniku zapisz czas i komfort po zwykłym spacerze lub znanym treningu. Wróć do karty ruchu."
+    },
+    {
+     "id": "16-2",
+     "title": "Sprawdź wykonalność",
+     "body": "Po tygodniu policz zrealizowane sesje. Jeśli przeszkodą jest dojazd, przenieś jedną aktywność bliżej domu."
+    }
+   ],
+   "cards": [
+    "clinic-move",
+    "field-movement"
+   ],
+   "products": []
+  },
+  {
+   "id": 17,
+   "area": "body",
+   "title": "Komfort snu",
+   "requires": [
+    4
+   ],
+   "week": 6,
+   "mins": 10,
+   "steps": [
+    {
+     "id": "17-0",
+     "title": "Zapisz obecną pozycję snu",
+     "body": "Zanotuj wysokość poduszki, pozycję i komfort po wstaniu. Sprawdź, czy ciągle poprawiasz ułożenie."
+    },
+    {
+     "id": "17-1",
+     "title": "Porównaj warunki zwrotu",
+     "body": "Zanim kupisz poduszkę, sprawdź wymiary, dopuszczalny test i zasady zwrotu po otwarciu."
+    },
+    {
+     "id": "17-2",
+     "title": "Oceń wygodę bez obietnic",
+     "body": "Porównaj kilka poranków. Odrzuć marketing zmiany rysów twarzy. Powtarzający się ból skonsultuj."
+    }
+   ],
+   "cards": [
+    "clinic-posture",
+    "clinic-sleep"
+   ],
+   "products": [
+    "p-pillow"
+   ]
+  },
+  {
+   "id": 18,
+   "area": "hard",
+   "title": "Uśmiech i szkliwo",
+   "requires": [],
+   "week": 6,
+   "mins": 10,
+   "steps": [
+    {
+     "id": "18-0",
+     "title": "Zapisz cel dotyczący zębów",
+     "body": "Rozdziel osad, odcień i ewentualne dolegliwości. Nie próbuj sam ustalać przyczyny na zdjęciu."
+    },
+    {
+     "id": "18-1",
+     "title": "Przygotuj pytania o wybielanie",
+     "body": "Zapytaj dentystę o nadwrażliwość, stan dziąseł, widoczne wypełnienia i różnicę między higienizacją a zmianą odcienia."
+    },
+    {
+     "id": "18-2",
+     "title": "Ustal zakres i pełny koszt",
+     "body": "Zapisz, co obejmuje cena, kontrole i dalsza pielęgnacja. Brak wskazania lub rezygnacja też zamyka temat."
+    }
+   ],
+   "cards": [
+    "clinic-whitening",
+    "clinic-ortho"
+   ],
+   "products": [
+    "p-teeth",
+    "p-floss"
+   ]
+  },
+  {
+   "id": 19,
+   "area": "social",
+   "title": "Światło i obiektyw",
+   "requires": [
+    1,
+    9
+   ],
+   "week": 7,
+   "mins": 15,
+   "steps": [
+    {
+     "id": "19-0",
+     "title": "Znajdź dwa tła w okolicy",
+     "body": "Zrób próbę przy dużym oknie i na zewnątrz w cieniu. Usuń rozpraszające linie w tle."
+    },
+    {
+     "id": "19-1",
+     "title": "Porównaj dystans aparatu",
+     "body": "Zrób bliskie selfie i portret z kilku kroków. Przytnij drugi kadr do podobnej wielkości twarzy i porównaj perspektywę."
+    },
+    {
+     "id": "19-2",
+     "title": "Zachowaj ustawienia sesji",
+     "body": "W galerii zapisz światło, położenie aparatu i porę. Zaznacz wersję do profilu."
+    }
+   ],
+   "cards": [
+    "clinic-photo",
+    "field-distance",
+    "field-marlon"
+   ],
+   "products": [
+    "p-tripod",
+    "p-carroll"
+   ]
+  },
+  {
+   "id": 20,
+   "area": "style",
+   "title": "Uniform miejski",
+   "requires": [
+    10,
+    13
+   ],
+   "week": 7,
+   "mins": 20,
+   "steps": [
+    {
+     "id": "20-0",
+     "title": "Złóż zestaw na dzień",
+     "body": "Użyj ulubionych spodni, gładkiej góry i warstwy wierzchniej. Zrób zdjęcie w ruchu."
+    },
+    {
+     "id": "20-1",
+     "title": "Zmień jeden element na wieczór",
+     "body": "Wymień buty albo kurtkę. Zobacz, czy reszta zestawu nadal wygląda spójnie."
+    },
+    {
+     "id": "20-2",
+     "title": "Wykonaj próbę 5 minut",
+     "body": "Przygotuj wieszaki z dwoma zestawami. Sprawdź, czy da się wyjść bez dodatkowych decyzji."
+    }
+   ],
+   "cards": [
+    "field-fit",
+    "guide-fit"
+   ],
+   "products": [
+    "p-tee",
+    "p-denim",
+    "p-oxford",
+    "p-lint",
+    "p-shoe"
+   ]
+  },
+  {
+   "id": 21,
+   "area": "dating",
+   "title": "Intencja i granice",
+   "requires": [],
+   "week": 7,
+   "mins": 10,
+   "steps": [
+    {
+     "id": "21-0",
+     "title": "Nazwij czego szukasz",
+     "body": "Napisz po jednym zdaniu o oczekiwaniach, tempie znajomości i tym, co jest dla Ciebie granicą."
+    },
+    {
+     "id": "21-1",
+     "title": "Przygotuj pytanie o drugą stronę",
+     "body": "Wypróbuj „Czego szukasz na tej apce?”. Dopasuj język do rozmowy i daj miejsce na inną odpowiedź."
+    },
+    {
+     "id": "21-2",
+     "title": "Zapisz gotową odpowiedź na odmowę",
+     "body": "„Jasne, dzięki za szczerość. Dobrego wieczoru”. Zakończ kontakt po odmowie bez kolejnych prób."
+    }
+   ],
+   "cards": [
+    "field-blackpill",
+    "guide-consent"
+   ],
+   "products": [
+    "p-gottman"
+   ]
+  },
+  {
+   "id": 22,
+   "area": "dating",
+   "title": "Kolejność zdjęć",
+   "requires": [
+    19,
+    20,
+    21
+   ],
+   "week": 8,
+   "mins": 15,
+   "steps": [
+    {
+     "id": "22-0",
+     "title": "Wybierz czytelny portret",
+     "body": "Pokaż aktualną twarz i oczy w naturalnym świetle, bez zasłaniających okularów i grupy w tle."
+    },
+    {
+     "id": "22-1",
+     "title": "Dodaj sylwetkę i aktywność",
+     "body": "Niech drugie ujęcie pokaże styl, trzecie konkretną rzecz, którą robisz. Zadbaj o zgodę innych na publikację."
+    },
+    {
+     "id": "22-2",
+     "title": "Zapytaj o pierwsze wrażenie",
+     "body": "Pokaż kolejność zaufanej osobie. Zapytaj „O co byś zagadał po tych zdjęciach?”. Usuń powtórzenia."
+    }
+   ],
+   "cards": [
+    "field-selfie",
+    "field-distance"
+   ],
+   "products": [
+    "p-tripod",
+    "p-carroll"
+   ]
+  },
+  {
+   "id": 23,
+   "area": "dating",
+   "title": "Bio z konkretem",
+   "requires": [
+    21
+   ],
+   "week": 8,
+   "mins": 10,
+   "steps": [
+    {
+     "id": "23-0",
+     "title": "Napisz trzy prawdziwe detale",
+     "body": "Miejsce w mieście, ostatnia zajawka, plan na niedzielę. Zostaw dwa, które łatwo rozwinąć w rozmowie."
+    },
+    {
+     "id": "23-1",
+     "title": "Zbuduj krótkie bio",
+     "body": "Wzór do przerobienia „W sobotę szukam dobrej kawy w Łodzi. Znasz coś poza Piotrkowską?”. Użyj własnego planu."
+    },
+    {
+     "id": "23-2",
+     "title": "Usuń puste deklaracje",
+     "body": "Zastąp „ambitny” przykładem z życia. Przeczytaj na głos i sprawdź, czy powiedziałbyś to przy stole."
+    }
+   ],
+   "cards": [
+    "field-bio"
+   ],
+   "products": []
+  },
+  {
+   "id": 24,
+   "area": "social",
+   "title": "Profil publiczny",
+   "requires": [
+    9,
+    19
+   ],
+   "week": 8,
+   "mins": 15,
+   "steps": [
+    {
+     "id": "24-0",
+     "title": "Zrób przegląd profilu incognito",
+     "body": "Sprawdź, co widzi obca osoba. Usuń publiczne dane o grafiku, adresie i lokalizacji na żywo."
+    },
+    {
+     "id": "24-1",
+     "title": "Ustaw spójny avatar i opis",
+     "body": "Użyj jednego czytelnego kadru oraz jednego zdania mówiącego, co pokazujesz i dla kogo."
+    },
+    {
+     "id": "24-2",
+     "title": "Zaplanuj trzy przypięte posty",
+     "body": "Wprowadzenie, użyteczny test i najlepsza historia. Spisz kadr otwierający do każdego."
+    }
+   ],
+   "cards": [
+    "guide-ig",
+    "field-marlon"
+   ],
+   "products": []
+  },
+  {
+   "id": 25,
+   "area": "sales",
+   "title": "Badanie potrzeb",
+   "requires": [
+    12
+   ],
+   "week": 9,
+   "mins": 10,
+   "steps": [
+    {
+     "id": "25-0",
+     "title": "Ułóż dwa pytania sytuacyjne",
+     "body": "„Jak Pan z tego dziś korzysta?” i „Kto jeszcze tego używa?”. Wybierz jedno, na które nie znasz odpowiedzi."
+    },
+    {
+     "id": "25-1",
+     "title": "Znajdź koszt problemu",
+     "body": "„Co najbardziej przeszkadza?” i dalej „Kiedy to ostatnio dało się we znaki?”. Zostaw klientowi czas na przykład."
+    },
+    {
+     "id": "25-2",
+     "title": "Potwierdź priorytet",
+     "body": "„Czyli ważniejsza jest dla Pana wygoda niż dodatkowe funkcje, dobrze rozumiem?”. Daj możliwość sprostowania."
+    }
+   ],
+   "cards": [
+    "guide-spin",
+    "field-sojo"
+   ],
+   "products": [
+    "p-spin"
+   ]
+  },
+  {
+   "id": 26,
+   "area": "sales",
+   "title": "Pomiar rozmów",
+   "requires": [
+    3
+   ],
+   "week": 9,
+   "mins": 5,
+   "steps": [
+    {
+     "id": "26-0",
+     "title": "Ustal definicję okazji",
+     "body": "Zdefiniuj rozmowę z realną potrzebą pasującą do oferty. Zapisuj jedynie zbiorcze liczby."
+    },
+    {
+     "id": "26-1",
+     "title": "Zbierz pierwszą próbkę",
+     "body": "W dzienniku wpisz liczbę rozmów z potrzebą, ofert i decyzji na tak. Nie zapisuj danych klientów."
+    },
+    {
+     "id": "26-2",
+     "title": "Odszukaj wąskie gardło",
+     "body": "Sprawdź, czy brakuje pytań, trafnej propozycji czy kolejnego kroku. Wybierz jedną rzecz na następną zmianę."
+    }
+   ],
+   "cards": [
+    "guide-spin"
+   ],
+   "products": []
+  },
+  {
+   "id": 27,
+   "area": "body",
+   "title": "Rotacja posiłków",
+   "requires": [
+    5
+   ],
+   "week": 9,
+   "mins": 15,
+   "steps": [
+    {
+     "id": "27-0",
+     "title": "Zaplanuj drugi dzień pracy",
+     "body": "Wybierz drugą tortillę lub kanapkę, wspólny składnik i dodatek, który lubisz. Zaplanuj moment pakowania."
+    },
+    {
+     "id": "27-1",
+     "title": "Sprawdź co wróciło w torbie",
+     "body": "Zapisz, które składniki zostały i dlaczego. Zmień smak, formę albo wielkość według własnego apetytu."
+    },
+    {
+     "id": "27-2",
+     "title": "Policz koszt faktycznej porcji",
+     "body": "Podziel cenę wykorzystanych produktów przez liczbę porcji. Zapisz jeden ulubiony wariant w dzienniku."
+    }
+   ],
+   "cards": [
+    "clinic-food"
+   ],
+   "products": [
+    "p-wrap",
+    "p-turkey",
+    "p-spread",
+    "p-hummus",
+    "p-leaves",
+    "p-tuna",
+    "p-lunch"
+   ]
+  },
+  {
+   "id": 28,
+   "area": "sales",
+   "title": "Jedna oferta",
+   "requires": [
+    25,
+    26
+   ],
+   "week": 10,
+   "mins": 10,
+   "steps": [
+    {
+     "id": "28-0",
+     "title": "Napisz wersję w 15 sekund",
+     "body": "„Mówił Pan o X, dlatego proponuję Y. W praktyce da to Z”. Wstaw realną korzyść i pełny koszt."
+    },
+    {
+     "id": "28-1",
+     "title": "Przećwicz dwa akcenty",
+     "body": "Raz zaakcentuj produkt, raz rezultat. Odsłuchaj, po którym nagraniu lepiej pamiętasz korzyść."
+    },
+    {
+     "id": "28-2",
+     "title": "Ustal następny krok",
+     "body": "„Czy chce Pan sprawdzić warunki, czy na dziś zostajemy przy obecnej wersji?”. Zanotuj wynik w dzienniku."
+    }
+   ],
+   "cards": [
+    "guide-spin",
+    "field-voice"
+   ],
+   "products": [
+    "p-spin"
+   ]
+  },
+  {
+   "id": 29,
+   "area": "dating",
+   "title": "Pierwsza wiadomość",
+   "requires": [
+    22,
+    23
+   ],
+   "week": 10,
+   "mins": 5,
+   "steps": [
+    {
+     "id": "29-0",
+     "title": "Znajdź jeden detal na profilu",
+     "body": "Wybierz coś, co faktycznie Cię ciekawi. Unikaj generycznych ocen wyglądu."
+    },
+    {
+     "id": "29-1",
+     "title": "Zmień detal w pytanie",
+     "body": "„Ten targ na zdjęciu wygląda jak Bolonia. Co tam zamówiłaś?”. Zmień miasto i temat tak, by pasowały do profilu."
+    },
+    {
+     "id": "29-2",
+     "title": "Dodaj coś od siebie",
+     "body": "Po odpowiedzi podziel się krótką historią w tym samym temacie. Nie zasypuj pytaniami i zaakceptuj ciszę."
+    }
+   ],
+   "cards": [
+    "field-bio",
+    "field-sojo"
+   ],
+   "products": []
+  },
+  {
+   "id": 30,
+   "area": "dating",
+   "title": "Swoboda społeczna",
+   "requires": [
+    12,
+    21
+   ],
+   "week": 10,
+   "mins": 10,
+   "steps": [
+    {
+     "id": "30-0",
+     "title": "Zacznij rozmowę od kontekstu",
+     "body": "W odpowiednim momencie zapytaj uczestnika wydarzenia, co go tu sprowadza. Sprawdź, czy chce rozmawiać."
+    },
+    {
+     "id": "30-1",
+     "title": "Dopytaj o jeden wątek",
+     "body": "Użyj ostatniej odpowiedzi „A jak w ogóle w to wszedłeś?”. Podziel się też własną obserwacją."
+    },
+    {
+     "id": "30-2",
+     "title": "Zakończ bez przeciągania",
+     "body": "„Miło było pogadać, lecę do znajomych”. Po rozmowie zapisz, gdzie była wzajemna ciekawość."
+    }
+   ],
+   "cards": [
+    "field-sojo",
+    "field-voice"
+   ],
+   "products": [
+    "p-gottman"
+   ]
+  },
+  {
+   "id": 31,
+   "area": "social",
+   "title": "Format serii",
+   "requires": [
+    24
+   ],
+   "week": 11,
+   "mins": 15,
+   "steps": [
+    {
+     "id": "31-0",
+     "title": "Zaprojektuj serię sześciu odcinków",
+     "body": "Wybierz jeden motyw, np. „jeden detal, dwa outfity”. Wypisz sześć różnych kontrastów."
+    },
+    {
+     "id": "31-1",
+     "title": "Napisz otwarcie bez obietnic",
+     "body": "Pokaż rezultat w pierwszym kadrze. Zadaj jedno pytanie, na które odpowie materiał."
+    },
+    {
+     "id": "31-2",
+     "title": "Ustal miarę użyteczności",
+     "body": "Wybierz zapisy, rozmowy lub powroty widzów. W dzienniku zanotuj, który wynik ma uzasadnić kolejny odcinek."
+    }
+   ],
+   "cards": [
+    "field-shorts",
+    "guide-ig"
+   ],
+   "products": []
+  },
+  {
+   "id": 32,
+   "area": "social",
+   "title": "Klip próbny",
+   "requires": [
+    19,
+    31
+   ],
+   "week": 11,
+   "mins": 25,
+   "steps": [
+    {
+     "id": "32-0",
+     "title": "Nagraj trzy ujęcia",
+     "body": "Plan ogólny, detal, efekt w ruchu. Zablokuj ekspozycję w miarę możliwości. Wyczyść obiektyw."
+    },
+    {
+     "id": "32-1",
+     "title": "Zmontuj wersję z napisami",
+     "body": "Usuń pusty początek, sprawdź czytelność bez audio. Użyj materiałów z prawami do publikacji."
+    },
+    {
+     "id": "32-2",
+     "title": "Sprawdź wersję na małym ekranie",
+     "body": "Pokaż znajomemu bez wprowadzenia. Zapytaj, jaki był temat. Jeśli go nie rozpozna, zmień pierwszy kadr."
+    }
+   ],
+   "cards": [
+    "field-clip",
+    "guide-yt"
+   ],
+   "products": [
+    "p-tripod"
+   ]
+  },
+  {
+   "id": 33,
+   "area": "style",
+   "title": "Kolor przy blondzie",
+   "requires": [
+    20
+   ],
+   "week": 11,
+   "mins": 10,
+   "steps": [
+    {
+     "id": "33-0",
+     "title": "Porównaj neutralne barwy",
+     "body": "Zestaw grafit, czerń i ecru przy twarzy. Nie zmieniaj światła i ekspozycji między zdjęciami."
+    },
+    {
+     "id": "33-1",
+     "title": "Sprawdź jeden mocniejszy akcent",
+     "body": "Dodaj bordo, oliwkę albo niebieski. Oceń, czy widać twarz i linię całej sylwetki."
+    },
+    {
+     "id": "33-2",
+     "title": "Zapisz paletę trzech kolorów",
+     "body": "Wybierz dwa tła i jeden akcent. Ułóż z nich dwa zestawy bez zakupów."
+    }
+   ],
+   "cards": [
+    "field-fit",
+    "field-marlon"
+   ],
+   "products": [
+    "p-tee",
+    "p-oxford",
+    "p-sweater"
+   ]
+  },
+  {
+   "id": 34,
+   "area": "hard",
+   "title": "Pytanie o zabieg",
+   "requires": [
+    1
+   ],
+   "week": 12,
+   "mins": 15,
+   "steps": [
+    {
+     "id": "34-0",
+     "title": "Oddziel cel od nazwy zabiegu",
+     "body": "Opisz oczekiwany efekt własnymi słowami i w jakiej sytuacji Ci przeszkadza. Zapisz także opcję pozostawienia bez zmian."
+    },
+    {
+     "id": "34-1",
+     "title": "Sprawdź źródło oczekiwań",
+     "body": "Porównaj znormalizowane kadry z materiałem influencera. Wypisz różnice światła, mimiki i interes komercyjny autora."
+    },
+    {
+     "id": "34-2",
+     "title": "Ustal warunek zatrzymania",
+     "body": "Zapisz ryzyka, których nie akceptujesz. Jeżeli presja albo sprawdzanie twarzy zajmuje dużą część dnia, odłóż decyzję i porozmawiaj ze specjalistą."
+    }
+   ],
+   "cards": [
+    "clinic-decision",
+    "clinic-filler",
+    "clinic-nose",
+    "clinic-transplant",
+    "field-hexum"
+   ],
+   "products": []
+  },
+  {
+   "id": 35,
+   "area": "hard",
+   "title": "Upper eyelid exposure",
+   "requires": [
+    34
+   ],
+   "week": 12,
+   "mins": 15,
+   "steps": [
+    {
+     "id": "35-0",
+     "title": "Przeczytaj kartę o powiekach",
+     "body": "Zapisz różnicę między widocznością skóry powieki a problemem funkcji oka. Nie diagnozuj się na podstawie zdjęcia."
+    },
+    {
+     "id": "35-1",
+     "title": "Przygotuj pytania do okulisty",
+     "body": "Zapytaj o położenie brwi, suchość, domykanie oka i możliwy kierunek zmiany po zabiegu. Oczekiwany efekt może być odwrotny."
+    },
+    {
+     "id": "35-2",
+     "title": "Zapisz opcje i niewiadome",
+     "body": "Wymień możliwość braku interwencji, stylizację oprawy i ewentualną konsultację. Ustal, co wymaga badania na żywo."
+    }
+   ],
+   "cards": [
+    "clinic-lid",
+    "clinic-bleph",
+    "field-uee"
+   ],
+   "products": []
+  },
+  {
+   "id": 36,
+   "area": "hard",
+   "title": "Jawmaxxing i zgryz",
+   "requires": [
+    34
+   ],
+   "week": 12,
+   "mins": 15,
+   "steps": [
+    {
+     "id": "36-0",
+     "title": "Rozdziel brodę, żuchwę i zgryz",
+     "body": "Zapisz, czy pytanie dotyczy profilu brody, szerokości kątów żuchwy, czy funkcji zgryzu. To różne cele."
+    },
+    {
+     "id": "36-1",
+     "title": "Spisz pytania o funkcję",
+     "body": "Przy dolegliwościach zapytaj dentystę lub ortodontę o zgryz i stawy. Nie próbuj przebudowy kości ćwiczeniami."
+    },
+    {
+     "id": "36-2",
+     "title": "Porównaj drogi konsultacji",
+     "body": "Zestaw ocenę ortodontyczną, chirurgię szczękowo-twarzową i wariant bez ingerencji. Nie zamawiaj badań obrazowych na własną rękę."
+    }
+   ],
+   "cards": [
+    "clinic-implant",
+    "clinic-jaws",
+    "clinic-ortho",
+    "clinic-mewing",
+    "clinic-tmd",
+    "clinic-yoga",
+    "field-stunt"
+   ],
+   "products": []
+  },
+  {
+   "id": 37,
+   "area": "face",
+   "title": "Powtórka portretu",
+   "requires": [
+    13,
+    14,
+    19
+   ],
+   "week": 13,
+   "mins": 15,
+   "steps": [
+    {
+     "id": "37-0",
+     "title": "Odtwórz serię startową",
+     "body": "Użyj tego samego tła, dystansu i neutralnej mimiki. Oznacz ujęcia zgodnie z bazową serią."
+    },
+    {
+     "id": "37-1",
+     "title": "Porównaj parę w Galerii",
+     "body": "Wskaż tylko jedną zmianę, np. objętość przodu włosów. Zapisz, co mogła zmienić ekspozycja aparatu."
+    },
+    {
+     "id": "37-2",
+     "title": "Zamknij test",
+     "body": "Zostaw, uprość lub odrzuć jeden element rutyny. Wyznacz datę następnego przeglądu za kilka tygodni."
+    }
+   ],
+   "cards": [
+    "clinic-photo",
+    "field-distance",
+    "clinic-mind"
+   ],
+   "products": [
+    "p-tripod"
+   ]
+  },
+  {
+   "id": 38,
+   "area": "sales",
+   "title": "Obiekcje cenowe",
+   "requires": [
+    28
+   ],
+   "week": 13,
+   "mins": 10,
+   "steps": [
+    {
+     "id": "38-0",
+     "title": "Ustal punkt odniesienia",
+     "body": "„Z czym porównuje Pan tę cenę?”. Posłuchaj, czy chodzi o budżet, czy o różnicę w wartości."
+    },
+    {
+     "id": "38-1",
+     "title": "Policz pełny koszt",
+     "body": "Pokaż cenę łączną, czas zobowiązania i ograniczenia. Powiedz otwarcie, kiedy tańsza opcja wystarcza."
+    },
+    {
+     "id": "38-2",
+     "title": "Przećwicz rezygnację",
+     "body": "Zakończ scenkę po wyraźnym „nie”. Oceń, czy ton był dalej spokojny i uprzejmy."
+    }
+   ],
+   "cards": [
+    "guide-spin",
+    "field-voice"
+   ],
+   "products": [
+    "p-voss"
+   ]
+  },
+  {
+   "id": 39,
+   "area": "body",
+   "title": "Przegląd energii",
+   "requires": [
+    16,
+    27
+   ],
+   "week": 13,
+   "mins": 10,
+   "steps": [
+    {
+     "id": "39-0",
+     "title": "Porównaj tydzień pracy i wolne",
+     "body": "Znajdź dwie sytuacje, kiedy łatwiej było zjeść posiłek i wyjść na ruch. Zapisz wspólny warunek."
+    },
+    {
+     "id": "39-1",
+     "title": "Usuń jeden zbędny wymóg",
+     "body": "Jeśli przygotowania regularnie się sypią, zostaw najprostszy akceptowany wariant. Przy dłuższych trudnościach z jedzeniem porozmawiaj z lekarzem."
+    },
+    {
+     "id": "39-2",
+     "title": "Zaplanuj powtórkę",
+     "body": "Zapisz jeden układ na zajęty dzień i jeden na wolny. Po tygodniu sprawdź, który faktycznie wszedł w życie."
+    }
+   ],
+   "cards": [
+    "clinic-move",
+    "clinic-food",
+    "clinic-sleep"
+   ],
+   "products": []
+  },
+  {
+   "id": 40,
+   "area": "social",
+   "title": "Przegląd konta",
+   "requires": [
+    24,
+    31
+   ],
+   "week": 14,
+   "mins": 10,
+   "steps": [
+    {
+     "id": "40-0",
+     "title": "Wybierz trzy podobne materiały",
+     "body": "Zbierz klipy z jednej platformy o podobnej długości. Jeśli masz tylko szkic, wykorzystaj go do prywatnego pokazu."
+    },
+    {
+     "id": "40-1",
+     "title": "Spisz liczby z datą",
+     "body": "Zapisz długość filmu, wyświetlenia i dostępne wskaźniki po tym samym czasie od publikacji. Przy szkicu zapisz tylko uwagi oglądających."
+    },
+    {
+     "id": "40-2",
+     "title": "Postaw jedno pytanie",
+     "body": "Wybierz konkretną niewiadomą, np. „Czy widz widzi zmianę stylizacji, zanim przesunie ekran?”."
+    }
+   ],
+   "cards": [
+    "guide-ig",
+    "guide-yt"
+   ],
+   "products": []
+  },
+  {
+   "id": 41,
+   "area": "social",
+   "title": "Pierwsze trzy sekundy",
+   "requires": [
+    32,
+    40
+   ],
+   "week": 14,
+   "mins": 15,
+   "steps": [
+    {
+     "id": "41-0",
+     "title": "Przygotuj dwa początki",
+     "body": "W jednej wersji zacznij od gotowego zestawu, w drugiej od detalu. Reszta filmu zostaje identyczna."
+    },
+    {
+     "id": "41-1",
+     "title": "Zrób test bez komentarza",
+     "body": "Pokaż każdą wersję innej osobie. Zatrzymaj po trzech sekundach i poproś o odgadnięcie tematu."
+    },
+    {
+     "id": "41-2",
+     "title": "Zapisz wybrany montaż",
+     "body": "Zostaw otwarcie, które lepiej zapowiada treść. Gdy opinie się rozchodzą, zanotuj, co konkretnie zmyliło widzów."
+    }
+   ],
+   "cards": [
+    "field-clip",
+    "guide-yt"
+   ],
+   "products": []
+  },
+  {
+   "id": 42,
+   "area": "sales",
+   "title": "Przekład na język klienta",
+   "requires": [
+    28,
+    38
+   ],
+   "week": 14,
+   "mins": 10,
+   "steps": [
+    {
+     "id": "42-0",
+     "title": "Wyłap trzy branżowe słowa",
+     "body": "Spisz z pamięci techniczne pojęcia ze swojej oferty. Do każdego dopisz przykład z normalnego dnia."
+    },
+    {
+     "id": "42-1",
+     "title": "Wyjaśnij różnicę w dwóch zdaniach",
+     "body": "Nagraj, komu przyda się droższy wariant i kiedy spokojnie wystarczy podstawowy. Użyj wymyślonych produktów."
+    },
+    {
+     "id": "42-2",
+     "title": "Sprawdź, co zostało w głowie",
+     "body": "Poproś znajomego o powtórzenie różnicy własnymi słowami. Zmień fragment, który wymagał tłumaczenia."
+    }
+   ],
+   "cards": [
+    "guide-spin"
+   ],
+   "products": [
+    "p-spin"
+   ]
+  },
+  {
+   "id": 43,
+   "area": "social",
+   "title": "Pytania od widzów",
+   "requires": [
+    40,
+    41
+   ],
+   "week": 15,
+   "mins": 10,
+   "steps": [
+    {
+     "id": "43-0",
+     "title": "Zbierz trzy reakcje",
+     "body": "Z komentarzy lub prywatnego pokazu wypisz anonimowo pytania, zastrzeżenia i prośby o konkretny przykład."
+    },
+    {
+     "id": "43-1",
+     "title": "Oddziel uwagę od ciekawości",
+     "body": "Porównaj „fajne” z pytaniem „jak odtworzyć to na prostych włosach?”. Wybierz temat, na który umiesz odpowiedzieć własnym materiałem."
+    },
+    {
+     "id": "43-2",
+     "title": "Przygotuj odpowiedź na ekranie",
+     "body": "Zmieść pytanie w pierwszym kadrze i pokaż rozwiązanie w dwóch ujęciach. Parafrazuj bez zrzutów rozmów."
+    }
+   ],
+   "cards": [
+    "field-shorts",
+    "guide-ig"
+   ],
+   "products": []
+  },
+  {
+   "id": 44,
+   "area": "social",
+   "title": "Stały motyw serii",
+   "requires": [
+    33,
+    43
+   ],
+   "week": 15,
+   "mins": 15,
+   "steps": [
+    {
+     "id": "44-0",
+     "title": "Wybierz detal rozpoznawczy",
+     "body": "Przetestuj tę samą barwę podpisu, ustawienie aparatu albo gest zmiany zestawu. Wybierz jeden element."
+    },
+    {
+     "id": "44-1",
+     "title": "Zestaw trzy miniatury",
+     "body": "Obejrzyj je obok siebie w rozmiarze ekranu telefonu. Zasłoń nazwę profilu i sprawdź, czy każdy odcinek ma własny temat."
+    },
+    {
+     "id": "44-2",
+     "title": "Napisz opis kolejnej części",
+     "body": "Dokończ „W poprzednim teście wyszło X, teraz sprawdzam Y”. Podaj tylko wynik, który naprawdę masz."
+    }
+   ],
+   "cards": [
+    "field-marlon",
+    "guide-ig"
+   ],
+   "products": [
+    "p-carroll"
+   ]
+  },
+  {
+   "id": 45,
+   "area": "dating",
+   "title": "Swoboda w grupie",
+   "requires": [
+    30
+   ],
+   "week": 15,
+   "mins": 10,
+   "steps": [
+    {
+     "id": "45-0",
+     "title": "Dołącz do otwartego wątku",
+     "body": "Przy spotkaniu w grupie zaczekaj na pauzę. Nawiąż do historii, którą ktoś właśnie opowiadał."
+    },
+    {
+     "id": "45-1",
+     "title": "Połącz dwa zainteresowania",
+     "body": "Jeśli znajomi poruszają wspólny temat, przedstaw ich sobie krótkim zdaniem. Zostaw im miejsce na własną rozmowę."
+    },
+    {
+     "id": "45-2",
+     "title": "Sprawdź swój udział",
+     "body": "Zapisz, czy udało Ci się coś wnieść, oddać głos i czuć się swobodnie. Możesz też przećwiczyć scenkę ze znajomym."
+    }
+   ],
+   "cards": [
+    "field-sojo",
+    "guide-consent"
+   ],
+   "products": [
+    "p-gottman"
+   ]
+  },
+  {
+   "id": 46,
+   "area": "dating",
+   "title": "Konkretne zaproszenie",
+   "requires": [
+    29,
+    30
+   ],
+   "week": 16,
+   "mins": 10,
+   "steps": [
+    {
+     "id": "46-0",
+     "title": "Rozpoznaj wspólny temat",
+     "body": "Wróć do tego, co zainteresowało obie strony. Jeśli dopiero ćwiczysz, wymyśl rozmowę o kawie lub wystawie."
+    },
+    {
+     "id": "46-1",
+     "title": "Zaproponuj prosty plan",
+     "body": "„Mam ochotę sprawdzić tę kawiarnię w sobotę po południu. Chcesz dołączyć?”. Na pierwsze spotkanie wybierz publiczne miejsce."
+    },
+    {
+     "id": "46-2",
+     "title": "Zostaw przestrzeń na odpowiedź",
+     "body": "Przy odmowie podziękuj. Jeśli odpowiedź jest niejasna, zostaw inicjatywę drugiej osobie. Brak odpowiedzi kończy próbę."
+    }
+   ],
+   "cards": [
+    "field-bio",
+    "guide-consent"
+   ],
+   "products": []
+  },
+  {
+   "id": 47,
+   "area": "dating",
+   "title": "Flirt bez zgadywania",
+   "requires": [
+    21,
+    46
+   ],
+   "week": 16,
+   "mins": 5,
+   "steps": [
+    {
+     "id": "47-0",
+     "title": "Powiedz, co Ci się podoba",
+     "body": "Przećwicz jedno szczere zdanie, np. „Podoba mi się, jak opowiadasz o swoich wyjazdach”. Unikaj porównań z innymi."
+    },
+    {
+     "id": "47-1",
+     "title": "Nazwij własne zainteresowanie",
+     "body": "„Dobrze mi się z Tobą rozmawia i chciałbym się znowu zobaczyć. Jak Ty to czujesz?”. Daj czas na odpowiedź."
+    },
+    {
+     "id": "47-2",
+     "title": "Zapytaj przed zbliżeniem",
+     "body": "Przećwicz „Mogę Cię pocałować?”. Przy wahaniu, ciszy albo zmianie zdania zatrzymaj się. Zgodę można wycofać w każdej chwili."
+    }
+   ],
+   "cards": [
+    "guide-consent",
+    "field-blackpill"
+   ],
+   "products": [
+    "p-gottman"
+   ]
+  },
+  {
+   "id": 48,
+   "area": "dating",
+   "title": "Po spotkaniu",
+   "requires": [
+    46,
+    47
+   ],
+   "week": 16,
+   "mins": 5,
+   "steps": [
+    {
+     "id": "48-0",
+     "title": "Sprawdź własną ciekawość",
+     "body": "Po randce lub scence odpowiedz sobie, czego jeszcze chcesz się dowiedzieć i kiedy czułeś się swobodnie."
+    },
+    {
+     "id": "48-1",
+     "title": "Napisz wiadomość w swoim stylu",
+     "body": "Napisz zaproszenie na kolejne spotkanie i osobno uprzejme zakończenie znajomości. Wybierz zgodny z intencją."
+    },
+    {
+     "id": "48-2",
+     "title": "Zachowaj prywatność",
+     "body": "Zapisz tylko jeden wniosek o swoim zachowaniu. Pomiń nazwiska, intymne szczegóły i kopie cudzych wiadomości."
+    }
+   ],
+   "cards": [
+    "guide-consent",
+    "clinic-mind"
+   ],
+   "products": []
+  },
+  {
+   "id": 49,
+   "area": "style",
+   "title": "Strój na konkretną okazję",
+   "requires": [
+    20,
+    33
+   ],
+   "week": 17,
+   "mins": 15,
+   "steps": [
+    {
+     "id": "49-0",
+     "title": "Wybierz realne wyjście",
+     "body": "Sprawdź miejsce, pogodę, dojazd i plan po spotkaniu. Rozpisz, ile będziesz chodzić i gdzie zostawisz okrycie."
+    },
+    {
+     "id": "49-1",
+     "title": "Sprawdź zestaw po zdjęciu kurtki",
+     "body": "Porównaj dwie koszule w świetle podobnym do tego w lokalu. Zobacz, jak układają się rękawy i kołnierz po siadaniu."
+    },
+    {
+     "id": "49-2",
+     "title": "Spakuj kieszenie",
+     "body": "Włóż telefon i klucze tam, gdzie je zwykle nosisz. Sprawdź, czy nadal wygodnie siedzisz i czy spodnie zachowują linię."
+    }
+   ],
+   "cards": [
+    "field-fit",
+    "guide-fit"
+   ],
+   "products": [
+    "p-oxford",
+    "p-belt",
+    "p-sweater",
+    "p-flusser"
+   ]
+  },
+  {
+   "id": 50,
+   "area": "style",
+   "title": "Zapach z bliska",
+   "requires": [
+    15,
+    49
+   ],
+   "week": 17,
+   "mins": 10,
+   "steps": [
+    {
+     "id": "50-0",
+     "title": "Wybierz próbkę na wieczór",
+     "body": "Sięgnij po znaną kompozycję. Zapisz, czy planujesz spacer, kolację w małym lokalu czy dłuższy przejazd."
+    },
+    {
+     "id": "50-1",
+     "title": "Sprawdź odbiór po czasie",
+     "body": "Jeśli znajomy chce pomóc, zapytaj po godzinie, czy zapach z odległości rozmowy jest przyjemny, za mocny czy niewyczuwalny."
+    },
+    {
+     "id": "50-2",
+     "title": "Zdecyduj, kiedy go pomijasz",
+     "body": "Zanotuj, gdzie wolisz wersję bez zapachu. Uwzględnij komfort drugiej osoby i koszt kolejnej próbki."
+    }
+   ],
+   "cards": [
+    "field-scent"
+   ],
+   "products": [
+    "p-prada",
+    "p-dior",
+    "p-armani"
+   ]
+  },
+  {
+   "id": 51,
+   "area": "style",
+   "title": "Koszt jednego założenia",
+   "requires": [
+    10,
+    49
+   ],
+   "week": 17,
+   "mins": 10,
+   "steps": [
+    {
+     "id": "51-0",
+     "title": "Znajdź kandydata do zakupu",
+     "body": "Wybierz jedną rzecz, która rozwiązuje zaobserwowany problem. Dopisz cenę, przeróbki i koszt pielęgnacji."
+    },
+    {
+     "id": "51-1",
+     "title": "Policz dwa scenariusze",
+     "body": "Podziel całkowity koszt przez spodziewaną liczbę założeń. Powtórz dla połowy tej liczby i zaznacz, że to szacunek."
+    },
+    {
+     "id": "51-2",
+     "title": "Porównaj z własną szafą",
+     "body": "Sprawdź koszt dopasowania podobnej rzeczy, którą masz. Zapisz decyzję i maksymalną kwotę, zanim wejdziesz do sklepu."
+    }
+   ],
+   "cards": [
+    "field-fit"
+   ],
+   "products": [
+    "p-kedziora"
+   ]
+  },
+  {
+   "id": 52,
+   "area": "face",
+   "title": "Makeup na nagraniu",
+   "requires": [
+    14,
+    37
+   ],
+   "week": 18,
+   "mins": 10,
+   "steps": [
+    {
+     "id": "52-0",
+     "title": "Przygotuj próbę wideo",
+     "body": "Wybierz kosmetyki, które już tolerujesz. Nagraj przy stałym świetle kilka zdań z uśmiechem i obrotem głowy."
+    },
+    {
+     "id": "52-1",
+     "title": "Obejrzyj ruch twarzy",
+     "body": "Sprawdź, czy widać granice odcienia, ślady po okularach lub zbieranie się produktu podczas mówienia. Wyłącz upiększanie."
+    },
+    {
+     "id": "52-2",
+     "title": "Zbuduj mały zestaw",
+     "body": "Zostaw tylko potrzebne rzeczy na dzień zdjęciowy. Dopisz czas aplikacji, czyste narzędzia i sposób zmycia."
+    }
+   ],
+   "cards": [
+    "clinic-makeup",
+    "field-concealer"
+   ],
+   "products": [
+    "p-concealer",
+    "p-bb",
+    "p-blot",
+    "p-brush",
+    "p-makeup"
+   ]
+  },
+  {
+   "id": 53,
+   "area": "sales",
+   "title": "Dwie potrzeby naraz",
+   "requires": [
+    25,
+    42
+   ],
+   "week": 18,
+   "mins": 10,
+   "steps": [
+    {
+     "id": "53-0",
+     "title": "Ułóż scenkę z konfliktem",
+     "body": "Klient chce najniższej ceny i błyskawicznej dostawy. Wymyśl dwa warianty z pełnymi warunkami."
+    },
+    {
+     "id": "53-1",
+     "title": "Ustal granicę kompromisu",
+     "body": "Zapytaj „Do kiedy najpóźniej potrzebuje Pan przesyłki?”. Dopiero po odpowiedzi przedstaw pasującą opcję."
+    },
+    {
+     "id": "53-2",
+     "title": "Powiedz, gdy brak dopasowania",
+     "body": "Przećwicz „Przy tym budżecie nie mogę zagwarantować piątku”. Zapisz, jaką realną alternatywę możesz wtedy podać."
+    }
+   ],
+   "cards": [
+    "guide-spin",
+    "field-sojo"
+   ],
+   "products": [
+    "p-spin"
+   ]
+  },
+  {
+   "id": 54,
+   "area": "sales",
+   "title": "Powrót do oferty",
+   "requires": [
+    28,
+    53
+   ],
+   "week": 18,
+   "mins": 10,
+   "steps": [
+    {
+     "id": "54-0",
+     "title": "Ustal sens ponownego kontaktu",
+     "body": "W symulacji zapytaj, czy rozmówca chce wrócić do tematu i jakiej informacji potrzebuje do decyzji."
+    },
+    {
+     "id": "54-1",
+     "title": "Napisz krótkie podsumowanie",
+     "body": "W trzech zdaniach przypomnij potrzebę, konkretną odpowiedź i uzgodniony termin. Użyj fikcyjnych danych."
+    },
+    {
+     "id": "54-2",
+     "title": "Przećwicz zakończenie",
+     "body": "Przeczytaj tekst na głos. Usuń sztuczną presję i zakończ temat po odmowie lub braku zgody na dalszy kontakt."
+    }
+   ],
+   "cards": [
+    "guide-spin",
+    "field-voice"
+   ],
+   "products": [
+    "p-voss"
+   ]
+  },
+  {
+   "id": 55,
+   "area": "hard",
+   "title": "Implant i okolica brody",
+   "requires": [
+    36
+   ],
+   "week": 19,
+   "mins": 15,
+   "steps": [
+    {
+     "id": "55-0",
+     "title": "Otwórz kartę o implantach",
+     "body": "W „Implanty kątów żuchwy czy brody?” sprawdź, które pytanie dotyczy szerokości z przodu, a które profilu. Zapisz różnicę."
+    },
+    {
+     "id": "55-1",
+     "title": "Spisz pytania o materiał",
+     "body": "Uwzględnij sposób doboru, ryzyko zmiany położenia i czucia oraz konsekwencje ewentualnego usunięcia. Przejrzyj źródło karty."
+    },
+    {
+     "id": "55-2",
+     "title": "Oddziel cenę od zakresu",
+     "body": "W przykładowym cenniku sprawdź, czy podano konkretny obszar, materiały i kontrole. Pozostaw puste pola, jeśli brakuje informacji."
+    }
+   ],
+   "cards": [
+    "clinic-implant",
+    "clinic-filler",
+    "clinic-tmd",
+    "field-stunt"
+   ],
+   "products": []
+  },
+  {
+   "id": 56,
+   "area": "hard",
+   "title": "Genioplastyka a implant",
+   "requires": [
+    55
+   ],
+   "week": 19,
+   "mins": 15,
+   "steps": [
+    {
+     "id": "56-0",
+     "title": "Przeczytaj „Genioplastyka kostna”",
+     "body": "Porównaj opis zmiany położenia kostnej części brody z opisem implantu. Zapisz, co nadal wymaga indywidualnej oceny."
+    },
+    {
+     "id": "56-1",
+     "title": "Ułóż tabelę pytań",
+     "body": "Dla obu opcji wypisz pytania o czucie wargi, zgryz, ewentualne poprawki i kontrolę efektu z profilu. Uwzględnij pozostawienie bez zmian."
+    },
+    {
+     "id": "56-2",
+     "title": "Zaznacz granice porównania",
+     "body": "Oddziel skutki opisane w źródłach od przewidywań na podstawie zdjęć. Wykreśl samodzielne szacunki przesunięć w milimetrach."
+    }
+   ],
+   "cards": [
+    "clinic-implant",
+    "clinic-genio",
+    "clinic-jaws"
+   ],
+   "products": []
+  },
+  {
+   "id": 57,
+   "area": "sales",
+   "title": "Dowód wyniku",
+   "requires": [
+    26,
+    54
+   ],
+   "week": 19,
+   "mins": 15,
+   "steps": [
+    {
+     "id": "57-0",
+     "title": "Wybierz dwa porównywalne okresy",
+     "body": "Ustal podobną długość, rodzaj rozmów i definicję okazji. Zapisz, co zmieniło się w ofercie lub ruchu klientów."
+    },
+    {
+     "id": "57-1",
+     "title": "Oblicz udział ofert i decyzji",
+     "body": "Podziel liczbę ofert przez liczbę okazji, a decyzje na tak przez liczbę ofert. Obok procentów zachowaj liczebności. Przy zerowym mianowniku pomiń wynik."
+    },
+    {
+     "id": "57-2",
+     "title": "Opisz swoją zmianę",
+     "body": "Zapisz jedną rzecz, którą przećwiczyłeś, i dwa inne możliwe wyjaśnienia różnicy. Jeśli brakuje danych, zaplanuj okres pomiaru."
+    }
+   ],
+   "cards": [
+    "guide-spin"
+   ],
+   "products": []
+  },
+  {
+   "id": 58,
+   "area": "hard",
+   "title": "Zgryz i pełny dzień rozmów",
+   "requires": [
+    36,
+    56
+   ],
+   "week": 20,
+   "mins": 15,
+   "steps": [
+    {
+     "id": "58-0",
+     "title": "Przejrzyj kartę o zgryzie",
+     "body": "W „Chirurgia ortognatyczna i zgryz” odszukaj role ortodonty i chirurga. Zapisz pytanie o możliwość postępowania bez operacji."
+    },
+    {
+     "id": "58-1",
+     "title": "Rozpisz możliwe etapy",
+     "body": "Zaznacz na osi czasu ocenę, ewentualne leczenie ortodontyczne, kontrole i powrót do obowiązków. Bez własnych terminów rekonwalescencji."
+    },
+    {
+     "id": "58-2",
+     "title": "Nazwij wymagania stanowiska",
+     "body": "Rozdziel możliwość krótkiej rozmowy i całej zmiany w sprzedaży. Zapisz, jakich informacji o mówieniu i jedzeniu brakuje do oszacowania przerwy."
+    }
+   ],
+   "cards": [
+    "clinic-jaws",
+    "clinic-ortho",
+    "field-bimax"
+   ],
+   "products": []
+  },
+  {
+   "id": 59,
+   "area": "sales",
+   "title": "Co składa się na wypłatę",
+   "requires": [
+    57
+   ],
+   "week": 20,
+   "mins": 15,
+   "steps": [
+    {
+     "id": "59-0",
+     "title": "Przejrzyj własne rozliczenia",
+     "body": "Wybierz trzy dostępne miesiące. Rozdziel podstawę, prowizję, dodatki i korekty. Porównuj kwoty w tej samej konwencji brutto lub netto."
+    },
+    {
+     "id": "59-1",
+     "title": "Sprawdź zasady miesiąca",
+     "body": "Zapisz okres naliczenia i termin wypłaty. Przy zmianie progów oznacz, dla którego miesiąca obowiązywał dany wariant."
+    },
+    {
+     "id": "59-2",
+     "title": "Policz wynik na godzinę",
+     "body": "Dla każdego miesiąca podziel porównywalną kwotę przez faktyczne godziny pracy. Zostaw prywatne kwoty poza publicznym portfolio."
+    }
+   ],
+   "cards": [
+    "guide-spin"
+   ],
+   "products": []
+  },
+  {
+   "id": 60,
+   "area": "sales",
+   "title": "Kierunek kolejnej roli",
+   "requires": [
+    57,
+    59
+   ],
+   "week": 20,
+   "mins": 15,
+   "steps": [
+    {
+     "id": "60-0",
+     "title": "Wybierz dwa ogłoszenia sprzedażowe",
+     "body": "Zapisz datę, link i realne obowiązki. Wyróżnij aktywne pozyskiwanie, prowadzenie rozmów i opiekę po sprzedaży."
+    },
+    {
+     "id": "60-1",
+     "title": "Porównaj sposób wynagradzania",
+     "body": "Zestaw podstawę, warunki prowizji, dojazd i godziny. Oddziel gwarantowane kwoty od przykładów podanych przez rekrutera."
+    },
+    {
+     "id": "60-2",
+     "title": "Znajdź lukę w doświadczeniu",
+     "body": "Wybierz jedno wymaganie bez pokrycia w Twoich przykładach. Rozpisz ćwiczenie, które pozwoli je pokazać w rozmowie rekrutacyjnej."
+    }
+   ],
+   "cards": [
+    "field-sojo",
+    "guide-spin"
+   ],
+   "products": []
+  },
+  {
+   "id": 61,
+   "area": "hard",
+   "title": "Kto odpowiada za opiekę",
+   "requires": [
+    58
+   ],
+   "week": 21,
+   "mins": 10,
+   "steps": [
+    {
+     "id": "61-0",
+     "title": "Przeczytaj kartę o lekarzu",
+     "body": "W „Jak sprawdzić lekarza w Polsce” znajdź oficjalną ścieżkę weryfikacji. Zapisz dane potrzebne do odróżnienia osób o tym samym nazwisku."
+    },
+    {
+     "id": "61-1",
+     "title": "Przejrzyj przykładową ofertę",
+     "body": "Sprawdź, czy podano nazwisko operatora, specjalizację i miejsce udzielania świadczenia. Zaznacz, czego sam wpis w rejestrze nie wyjaśnia."
+    },
+    {
+     "id": "61-2",
+     "title": "Ułóż pytania o powikłania",
+     "body": "Kto przyjmuje pilne zgłoszenia po wyjściu, gdzie odbywają się kontrole i kto pokrywa kolejne wizyty? Zapisz niewiadome bez rezerwowania terminu."
+    }
+   ],
+   "cards": [
+    "clinic-check",
+    "clinic-decision"
+   ],
+   "products": []
+  },
+  {
+   "id": 62,
+   "area": "sales",
+   "title": "Historia na rozmowę o pracę",
+   "requires": [
+    57,
+    60
+   ],
+   "week": 21,
+   "mins": 15,
+   "steps": [
+    {
+     "id": "62-0",
+     "title": "Nazwij sytuację i zadanie",
+     "body": "Wybierz własny przykład z trudnym warunkiem, np. ograniczony czas na rozpoznanie potrzeb. Usuń dane firmy i klientów."
+    },
+    {
+     "id": "62-1",
+     "title": "Nagraj minutę o działaniu",
+     "body": "Opowiedz, co zmieniłeś, jak sprawdziłeś wynik i co zrobiłbyś inaczej. Podawaj tylko dane, które wolno ujawnić."
+    },
+    {
+     "id": "62-2",
+     "title": "Przygotuj odpowiedź na dopytanie",
+     "body": "„Skąd wiesz, że to pomogło?”. Oddziel własny wkład od pracy zespołu i zmian warunków."
+    }
+   ],
+   "cards": [
+    "field-voice",
+    "guide-spin"
+   ],
+   "products": [
+    "p-phone"
+   ]
+  },
+  {
+   "id": 63,
+   "area": "sales",
+   "title": "Rozmowa o stawce",
+   "requires": [
+    59,
+    62
+   ],
+   "week": 21,
+   "mins": 10,
+   "steps": [
+    {
+     "id": "63-0",
+     "title": "Ustal zakres rozmowy",
+     "body": "Własny cel, akceptowalne minimum i alternatywę zapisz prywatnie. Oddziel podstawę od premii zależnej od wyników."
+    },
+    {
+     "id": "63-1",
+     "title": "Przećwicz otwarcie",
+     "body": "„W ostatnim okresie przejąłem X i osiągnąłem Y. Chcę porozmawiać o podstawie w wysokości Z”. Użyj prawdziwych danych i zrób pauzę."
+    },
+    {
+     "id": "63-2",
+     "title": "Przygotuj wariant po odmowie",
+     "body": "„Jakie dwa wyniki muszę pokazać i kiedy możemy do tego wrócić?”. W scence ustal miernik i datę przeglądu."
+    }
+   ],
+   "cards": [
+    "field-voice",
+    "guide-spin"
+   ],
+   "products": [
+    "p-voss"
+   ]
+  },
+  {
+   "id": 64,
+   "area": "hard",
+   "title": "Koszt całej ścieżki",
+   "requires": [
+    55,
+    58,
+    61
+   ],
+   "week": 22,
+   "mins": 15,
+   "steps": [
+    {
+     "id": "64-0",
+     "title": "Otwórz kartę o budżecie",
+     "body": "W „Budżet zabiegu i powrotu do pracy” znajdź pozycje poza ceną samej procedury. Przepisz je do prywatnej notatki."
+    },
+    {
+     "id": "64-1",
+     "title": "Oznacz źródło każdej kwoty",
+     "body": "Przy każdej znanej pozycji zapisz datę, walutę i co obejmuje. Oddziel cenę „od” od pełnej wyceny. Puste pola oznaczają niewiadome."
+    },
+    {
+     "id": "64-2",
+     "title": "Sprawdź możliwe dopłaty",
+     "body": "Dopisz pytania o dojazdy, opiekę, leki, dodatkowe kontrole i koszty powikłań. Nie dodawaj ponownie rzeczy wliczonych w pakiet."
+    }
+   ],
+   "cards": [
+    "clinic-budget",
+    "clinic-check",
+    "field-hexum"
+   ],
+   "products": []
+  },
+  {
+   "id": 65,
+   "area": "sales",
+   "title": "Dochód w czasie przerwy",
+   "requires": [
+    58,
+    59
+   ],
+   "week": 22,
+   "mins": 10,
+   "steps": [
+    {
+     "id": "65-0",
+     "title": "Ustal, co wymaga potwierdzenia",
+     "body": "W zasadach prowizji znajdź zapisy o nieobecności i okresie rozliczeniowym. Przy braku odpowiedzi wpisz pytanie do kadr."
+    },
+    {
+     "id": "65-1",
+     "title": "Porównaj dwa warianty pracy",
+     "body": "Dla krótszej i dłuższej hipotetycznej przerwy wypisz, które dochody mogą się zmienić. Nie zakładaj utraty całej wypłaty."
+    },
+    {
+     "id": "65-2",
+     "title": "Oszacuj różnicę, jeśli masz dane",
+     "body": "Odejmij przewidywany dochód za dany okres od porównywalnego zwykłego dochodu. Oddziel szacunek od potwierdzonych warunków."
+    }
+   ],
+   "cards": [
+    "clinic-budget",
+    "field-bimax"
+   ],
+   "products": []
+  },
+  {
+   "id": 66,
+   "area": "hard",
+   "title": "Co jeszcze warto sprawdzić",
+   "requires": [
+    34,
+    35,
+    56,
+    64,
+    65
+   ],
+   "week": 22,
+   "mins": 15,
+   "steps": [
+    {
+     "id": "66-0",
+     "title": "Zbierz otwarte pytania",
+     "body": "Osobno dla okolicy oka, brody i zgryzu zapisz cel, źródło, niewiadomą i możliwy koszt. Pomiń tematy, które przestały Cię interesować."
+    },
+    {
+     "id": "66-1",
+     "title": "Porównaj dwa budżety",
+     "body": "Połącz potwierdzone pozycje z oszacowaniem przerwy. W drugim wariancie zaznacz dodatkowe koszty. Niepełny wynik podpisz jako częściowy."
+    },
+    {
+     "id": "66-2",
+     "title": "Zamknij lub odłóż temat",
+     "body": "Wybierz „odpuszczam”, „wrócę później” albo „potrzebuję niezależnej opinii”. Zapisz, co mogłoby zmienić decyzję i czego nie akceptujesz."
+    }
+   ],
+   "cards": [
+    "clinic-decision",
+    "clinic-budget",
+    "clinic-mind",
+    "field-hexum",
+    "field-bimax"
+   ],
+   "products": []
+  },
+  {
+   "id": 67,
+   "area": "social",
+   "title": "Pomysł na miniserię",
+   "requires": [
+    44,
+    49,
+    53
+   ],
+   "week": 23,
+   "mins": 15,
+   "steps": [
+    {
+     "id": "67-0",
+     "title": "Połącz styl i sprzedaż",
+     "body": "Wybierz problem, który umiesz pokazać na sobie, np. „Jak dobrać kurtkę do pracy w ruchu?”. Nazwij odbiorcę i jego ograniczenie."
+    },
+    {
+     "id": "67-1",
+     "title": "Rozpisz trzy odcinki",
+     "body": "Pierwszy pokazuje problem, drugi próbę w ruchu, trzeci decyzję z kosztem. Każdy ma mieć sens także osobno."
+    },
+    {
+     "id": "67-2",
+     "title": "Zdecyduj, co zostaje prywatne",
+     "body": "Wyłącz zdjęcia bazowe, historię medyczną, rozmowy z randek i wewnętrzne wyniki z pracy. Przygotuj osobną listę ujęć do publikacji."
+    }
+   ],
+   "cards": [
+    "guide-ig",
+    "field-shorts"
+   ],
+   "products": []
+  },
+  {
+   "id": 68,
+   "area": "style",
+   "title": "Rekwizyty z własnej szafy",
+   "requires": [
+    51,
+    67
+   ],
+   "week": 23,
+   "mins": 15,
+   "steps": [
+    {
+     "id": "68-0",
+     "title": "Przygotuj dwa warianty",
+     "body": "Wybierz rzeczy, które masz. Zapisz rozmiar, materiał z metki i jedną różnicę, którą pokaże kamera."
+    },
+    {
+     "id": "68-1",
+     "title": "Ustal wspólną próbę",
+     "body": "Ten sam ruch wykonaj w obu wariantach, np. założenie torby na ramię i siadanie. Sprawdź, z którego kąta najlepiej widać różnicę."
+    },
+    {
+     "id": "68-2",
+     "title": "Zapisz ograniczenia werdyktu",
+     "body": "Podaj, komu drugi wariant może pasować bardziej. Jeśli nie pamiętasz ceny, pomiń ją albo zaznacz datę aktualnej oferty."
+    }
+   ],
+   "cards": [
+    "field-fit",
+    "guide-fit"
+   ],
+   "products": [
+    "p-tee",
+    "p-denim",
+    "p-oxford",
+    "p-lint",
+    "p-shoe"
+   ]
+  },
+  {
+   "id": 69,
+   "area": "body",
+   "title": "Plan dnia zdjęciowego",
+   "requires": [
+    39,
+    67
+   ],
+   "week": 23,
+   "mins": 10,
+   "steps": [
+    {
+     "id": "69-0",
+     "title": "Znajdź wolne okno w grafiku",
+     "body": "Zostaw czas na dojazd, jedzenie i powrót. Wybierz jedno miejsce blisko domu oraz wariant pod dachem."
+    },
+    {
+     "id": "69-1",
+     "title": "Spakuj mały zestaw",
+     "body": "Zabierz znany posiłek, wodę, naładowany telefon i ubrania z listy. Zaznacz, co łatwo zostawić w domu."
+    },
+    {
+     "id": "69-2",
+     "title": "Ustal wersję minimum",
+     "body": "Jeśli brakuje sił lub światła, nagraj jedno porównanie w domu. Kolejne ujęcia przenieś na wolny termin."
+    }
+   ],
+   "cards": [
+    "clinic-food",
+    "clinic-sleep"
+   ],
+   "products": [
+    "p-lunch"
+   ]
+  },
+  {
+   "id": 70,
+   "area": "face",
+   "title": "Ciągłość między ujęciami",
+   "requires": [
+    13,
+    52,
+    69
+   ],
+   "week": 24,
+   "mins": 10,
+   "steps": [
+    {
+     "id": "70-0",
+     "title": "Zapisz układ na start",
+     "body": "Zrób roboczy kadr fryzury, kołnierza i światła. Zaznacz pozycję aparatu, żeby odtworzyć ujęcie po przerwie."
+    },
+    {
+     "id": "70-1",
+     "title": "Sprawdź twarz w obu zestawach",
+     "body": "Przy identycznym świetle zobacz, czy zmiana ubrania wpływa na jasność obrazu. Jeśli tak, skoryguj ustawienie przed nagraniem."
+    },
+    {
+     "id": "70-2",
+     "title": "Zostaw jeden kadr kontrolny",
+     "body": "Porównaj początek i koniec sesji. Zaznacz, które ujęcie warto dograć z powodu różnicy w świetle lub stylizacji."
+    }
+   ],
+   "cards": [
+    "clinic-styling",
+    "field-concealer"
+   ],
+   "products": [
+    "p-paste",
+    "p-comb",
+    "p-blot"
+   ]
+  },
+  {
+   "id": 71,
+   "area": "sales",
+   "title": "Werdykt w dwudziestu sekundach",
+   "requires": [
+    42,
+    68
+   ],
+   "week": 24,
+   "mins": 10,
+   "steps": [
+    {
+     "id": "71-0",
+     "title": "Otwórz materiał potrzebą",
+     "body": "„Jeśli cały dzień nosisz torbę na ramieniu, sprawdź to w przymierzalni”. Dopasuj zdanie do własnego testu."
+    },
+    {
+     "id": "71-1",
+     "title": "Uzasadnij wybór na obrazie",
+     "body": "Wskaż jeden widoczny szczegół, podaj koszt, jeśli jest znany, i nazwij kompromis. Zaznacz, gdy to subiektywna preferencja."
+    },
+    {
+     "id": "71-2",
+     "title": "Zakończ użytecznym pytaniem",
+     "body": "„W czym najczęściej przeszkadza Ci krój kurtki?”. Zostaw pytanie, na które naprawdę chcesz usłyszeć odpowiedź."
+    }
+   ],
+   "cards": [
+    "field-voice",
+    "guide-spin"
+   ],
+   "products": [
+    "p-phone"
+   ]
+  },
+  {
+   "id": 72,
+   "area": "social",
+   "title": "Gotowy odcinek",
+   "requires": [
+    41,
+    70,
+    71
+   ],
+   "week": 24,
+   "mins": 25,
+   "steps": [
+    {
+     "id": "72-0",
+     "title": "Nagraj dwa warianty w tej samej skali",
+     "body": "Utrzymaj położenie aparatu i identyczny ruch. Dodaj detal oraz krótkie podsumowanie głosowe."
+    },
+    {
+     "id": "72-1",
+     "title": "Zmontuj materiał do telefonu",
+     "body": "Ustaw napisy poza obszarem przycisków. Wycisz niepotrzebne tło i sprawdź, czy porównanie jest jasne bez słuchawek."
+    },
+    {
+     "id": "72-2",
+     "title": "Wyeksportuj kopię do pokazu",
+     "body": "Obejrzyj gotowy plik od początku do końca. Usuń przypadkowe odbicia innych osób, nazwiska i szczegóły lokalizacji."
+    }
+   ],
+   "cards": [
+    "field-clip",
+    "guide-yt"
+   ],
+   "products": [
+    "p-tripod"
+   ]
+  },
+  {
+   "id": 73,
+   "area": "social",
+   "title": "Wizytówka publiczna",
+   "requires": [
+    24,
+    72
+   ],
+   "week": 25,
+   "mins": 15,
+   "steps": [
+    {
+     "id": "73-0",
+     "title": "Wybierz trzy przykłady",
+     "body": "Zestaw portret, krótki film i opis testu. Przy każdym podaj, za co odpowiadasz i jaką decyzję pokazujesz."
+    },
+    {
+     "id": "73-1",
+     "title": "Zrób próbę widoku gościa",
+     "body": "Przygotuj osobną wersję portfolio dla obcej osoby. Sprawdź na telefonie, czy prowadzi wyłącznie do wybranych materiałów."
+    },
+    {
+     "id": "73-2",
+     "title": "Wybierz zakres publikacji",
+     "body": "Zachowaj prywatny podgląd albo samodzielnie udostępnij wyłącznie zatwierdzone prace. Publiczny profil nie wymaga otwierania prywatnego archiwum."
+    }
+   ],
+   "cards": [
+    "field-marlon",
+    "guide-ig"
+   ],
+   "products": []
+  },
+  {
+   "id": 74,
+   "area": "sales",
+   "title": "Przykład dla rekrutera",
+   "requires": [
+    62,
+    71,
+    73
+   ],
+   "week": 25,
+   "mins": 15,
+   "steps": [
+    {
+     "id": "74-0",
+     "title": "Napisz opis projektu",
+     "body": "Zmieść w czterech zdaniach problem odbiorcy, porównanie rozwiązań, własną rekomendację i jej ograniczenie."
+    },
+    {
+     "id": "74-1",
+     "title": "Dobierz dowód do tezy",
+     "body": "Podlinkuj swój klip lub załącz kadr pokazujący test. W odrębnym zdaniu zapisz pytanie, które zadałbyś klientowi przed poleceniem produktu."
+    },
+    {
+     "id": "74-2",
+     "title": "Przećwicz pokaz w minutę",
+     "body": "Poproś znajomego o wskazanie momentu, w którym zrozumiał Twój tok decyzji. Usuń zbędne wprowadzenie."
+    }
+   ],
+   "cards": [
+    "field-voice",
+    "guide-spin"
+   ],
+   "products": []
+  },
+  {
+   "id": 75,
+   "area": "social",
+   "title": "Ocena po premierze lub pokazie",
+   "requires": [
+    40,
+    73
+   ],
+   "week": 25,
+   "mins": 10,
+   "steps": [
+    {
+     "id": "75-0",
+     "title": "Wróć do pierwszej miary",
+     "body": "Dla opublikowanego materiału użyj tego samego okresu obserwacji co wcześniej. Przy pokazie prywatnym poproś o streszczenie w jednym zdaniu."
+    },
+    {
+     "id": "75-1",
+     "title": "Znajdź punkt utraty uwagi",
+     "body": "Sprawdź dostępny wykres oglądania lub zapytaj widza, gdzie stracił wątek. Zanotuj sekundę i możliwą przyczynę."
+    },
+    {
+     "id": "75-2",
+     "title": "Popraw tylko jeden fragment",
+     "body": "Skróć wstęp, dodaj zbliżenie albo zmień podpis. Zostaw obie wersje i zapisz, co sprawdzisz następnym razem."
+    }
+   ],
+   "cards": [
+    "field-shorts",
+    "guide-yt"
+   ],
+   "products": []
+  },
+  {
+   "id": 76,
+   "area": "dating",
+   "title": "Życie poza profilem",
+   "requires": [
+    45,
+    48
+   ],
+   "week": 26,
+   "mins": 10,
+   "steps": [
+    {
+     "id": "76-0",
+     "title": "Wybierz wartościowe sytuacje",
+     "body": "Zapisz dwa rodzaje spotkań, po których miałeś energię i ochotę na dalszy kontakt. Gdy brakuje przykładów, nazwij sytuację do wypróbowania."
+    },
+    {
+     "id": "76-1",
+     "title": "Zdecyduj, co ograniczyć",
+     "body": "Porównaj czas w aplikacjach z satysfakcją z rozmów. Ustal, czy chcesz krótszych sesji, przerwy lub więcej okazji na żywo."
+    },
+    {
+     "id": "76-2",
+     "title": "Wpisz jeden realny plan",
+     "body": "Znajdź wydarzenie, na które poszedłbyś także bez perspektywy randki. Zapisz termin, koszt i sposób powrotu."
+    }
+   ],
+   "cards": [
+    "guide-consent",
+    "clinic-mind",
+    "field-blackpill"
+   ],
+   "products": [
+    "p-gottman"
+   ]
+  },
+  {
+   "id": 77,
+   "area": "social",
+   "title": "Prywatny szkic dla społeczności",
+   "requires": [
+    66,
+    74,
+    75
+   ],
+   "week": 26,
+   "mins": 15,
+   "steps": [
+    {
+     "id": "77-0",
+     "title": "Wybierz lekcję do przekazania",
+     "body": "Opcjonalnie opisz jeden odwracalny test, który rzeczywiście zrobiłeś. Przygotuj go dla osoby z innym budżetem i bez doświadczenia."
+    },
+    {
+     "id": "77-1",
+     "title": "Rozdziel doświadczenie i dowody",
+     "body": "Oznacz, co zaobserwowałeś u siebie, co pochodzi z forum, a co potwierdza publikacja. Dodaj datę oraz warunki przerwania próby."
+    },
+    {
+     "id": "77-2",
+     "title": "Zapisz zasady przyszłej grupy",
+     "body": "Uwzględnij zgodę na publikację, zakaz oceniania cudzych twarzy bez pytania i granice porad medycznych. Pozostaw szkic lokalnie bez rekrutacji."
+    }
+   ],
+   "cards": [
+    "clinic-decision",
+    "clinic-mind",
+    "guide-ig"
+   ],
+   "products": []
+  },
+  {
+   "id": 78,
+   "area": "sales",
+   "title": "Plan na następne 90 dni",
+   "requires": [
+    63,
+    66,
+    74,
+    75,
+    76
+   ],
+   "week": 26,
+   "mins": 20,
+   "steps": [
+    {
+     "id": "78-0",
+     "title": "Wybierz trzy udokumentowane zmiany",
+     "body": "Z dziennika wyciągnij wynik zawodowy, użyteczny materiał i zmianę codziennej rutyny. Przy każdym zapisz dowód lub brak danych."
+    },
+    {
+     "id": "78-1",
+     "title": "Rozdziel czas i pieniądze",
+     "body": "Wyznacz tygodniowy czas na trening sprzedaży, wygląd i twórczość. Uwzględnij też odpoczynek oraz miesięczny limit wydatków. Oddziel badanie kosztów zabiegów od zobowiązań."
+    },
+    {
+     "id": "78-2",
+     "title": "Ustal pierwszy przegląd",
+     "body": "Wybierz jeden wynik na kwartał i zapisz konkretną datę kontroli za cztery tygodnie. Wypisz zadanie na pierwszy dzień oraz rzecz, z której świadomie rezygnujesz."
+    }
+   ],
+   "cards": [
+    "clinic-mind",
+    "guide-spin",
+    "guide-ig"
+   ],
+   "products": []
+  }
+ ]
+}
