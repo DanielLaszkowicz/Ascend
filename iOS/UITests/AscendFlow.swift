@@ -38,15 +38,20 @@ final class AscendFlow: XCTestCase {
         first.tap()
         app.tabBars.buttons["Ascend"].tap()
         let node=app.buttons["star-1"]
-        XCTAssertTrue(node.waitForExistence(timeout:8))
+        XCTAssertTrue(app.buttons["node-career"].waitForExistence(timeout:8))
         capture("Mapa")
+        app.buttons["atlas-layers"].tap()
+        app.swipeUp()
         app.buttons["Wszystkie tematy"].firstMatch.tap()
         XCTAssertTrue(app.navigationBars["Drzewo rozwoju"].waitForExistence(timeout:8))
         capture("Drzewo")
-        app.navigationBars.buttons.firstMatch.tap()
+        XCTAssertTrue(node.waitForExistence(timeout:8))
         node.tap()
         XCTAssertTrue(app.buttons["Śledź misję"].waitForExistence(timeout:5))
         capture("Misja")
+        app.navigationBars.buttons.firstMatch.tap()
+        app.navigationBars.buttons.firstMatch.tap()
+        app.buttons["atlas-close"].tap()
         app.tabBars.buttons["Profil"].tap()
         capture("Profil")
         app.buttons["Podgląd widżetów"].tap()
@@ -342,5 +347,120 @@ final class AscendFlow: XCTestCase {
         app.swipeUp(velocity:.fast)
         app.swipeUp(velocity:.fast)
         shot("KoniecSciezki")
+    }
+}
+
+extension AscendFlow {
+    @MainActor func testAtlas() throws {
+        #if targetEnvironment(simulator)
+        let app=XCUIApplication()
+        continueAfterFailure=false
+        app.launchArguments=["-AppleLanguages","(pl)","-AppleLocale","pl_PL"]
+        app.launchEnvironment["ASCEND_TEST_SESSION"]=UUID().uuidString
+        app.launchEnvironment["ASCEND_DAY_PREVIEW"]="Empty"
+        app.launch()
+        func shot(_ name:String){
+            let image=XCTAttachment(screenshot:app.screenshot())
+            image.name=name;image.lifetime = .keepAlways;add(image)
+        }
+        func tap(_ key:String){
+            let button=app.buttons[key].firstMatch
+            XCTAssertTrue(button.waitForExistence(timeout:8),key)
+            button.tap()
+        }
+        XCTAssertTrue(app.tabBars.buttons["Ascend"].waitForExistence(timeout:15))
+        print("ATLAS_RECORD_START")
+        sleep(2)
+        app.tabBars.buttons["Ascend"].tap()
+        sleep(1)
+        shot("Overview")
+        tap("node-career")
+        sleep(2)
+        shot("Career")
+        let p=app.coordinate(withNormalizedOffset:CGVector(dx:0.51,dy:0.45))
+        p.press(forDuration:0.12,thenDragTo:p.withOffset(CGVector(dx:24,dy:-38)),withVelocity:.slow,thenHoldForDuration:0.18)
+        sleep(1)
+        tap("node-price")
+        sleep(2)
+        shot("Price")
+        print("ATLAS_DRAW_MS",app.buttons["node-price"].value as? String ?? "")
+        tap("atlas-open")
+        sleep(1)
+        shot("Detail")
+        tap("atlas-learn")
+        XCTAssertTrue(app.buttons["Spis treści"].waitForExistence(timeout:10))
+        shot("Course")
+        app.navigationBars.buttons.firstMatch.tap()
+        tap("atlas-close")
+        sleep(1)
+        shot("Return")
+        tap("atlas-center")
+        sleep(2)
+        shot("ZoomOut")
+        print("ATLAS_RECORD_END")
+        tap("atlas-search")
+        let field=app.searchFields.firstMatch
+        XCTAssertTrue(field.waitForExistence(timeout:6))
+        field.tap();field.typeText("sprzedaz")
+        shot("Search")
+        tap("find-sales")
+        sleep(1)
+        tap("atlas-layers")
+        sleep(1)
+        shot("Layers")
+        tap("atlas-close")
+        tap("atlas-search")
+        app.searchFields.firstMatch.tap();app.searchFields.firstMatch.typeText("cenowe")
+        tap("find-price")
+        sleep(2)
+        tap("atlas-open")
+        for _ in 0..<4 {
+            if app.buttons["plan-sales7"].isHittable {break}
+            app.swipeUp(velocity:.slow)
+        }
+        tap("plan-sales7")
+        tap("save-task")
+        tap("atlas-close")
+        app.tabBars.buttons["Dzisiaj"].tap()
+        sleep(1)
+        XCTAssertTrue(app.buttons["check-practice-sales7"].waitForExistence(timeout:8))
+        shot("Plan")
+        tap("check-practice-sales7")
+        tap("edit-practice-sales7")
+        tap("task-map")
+        XCTAssertTrue(app.buttons["node-price"].waitForExistence(timeout:8))
+        app.terminate()
+        app.launch()
+        app.tabBars.buttons["Ascend"].tap()
+        XCTAssertTrue(app.buttons["node-price"].waitForExistence(timeout:8))
+        XCTAssertTrue(app.buttons["atlas-open"].label.contains("Obiekcje cenowe"))
+    #else
+        throw XCTSkip("Tylko izolowany profil symulatora")
+    #endif
+    }
+
+    @MainActor func testPinchOnAtlas() throws {
+        #if targetEnvironment(simulator)
+        let app=XCUIApplication()
+        continueAfterFailure=false
+        app.launchArguments=["-AtlasPreview","-AppleLanguages","(pl)","-AppleLocale","pl_PL"]
+        app.launchEnvironment["ASCEND_TEST_SESSION"]=UUID().uuidString
+        app.launchEnvironment["ASCEND_DAY_PREVIEW"]="Empty"
+        app.launchEnvironment["ATLAS_ZOOM"]="1"
+        app.launch()
+        let price=app.buttons["node-price"]
+        XCTAssertTrue(price.waitForExistence(timeout:12))
+        // Pinch inside the canvas, away from the tab bar and context panel.
+        price.pinch(withScale:0.53,velocity:-1.1)
+        sleep(1)
+        let image=XCTAttachment(screenshot:app.screenshot())
+        image.name="Pinch";image.lifetime = .keepAlways;add(image)
+        XCTAssertTrue(app.buttons["node-communication"].waitForExistence(timeout:5))
+        app.buttons["atlas-center"].tap()
+        sleep(1)
+        XCTAssertTrue(app.buttons["node-sales"].waitForExistence(timeout:5))
+        #else
+        throw XCTSkip("Tylko izolowany profil symulatora")
+        #endif
     }
 }
