@@ -43,4 +43,4 @@ Sekcja zawiera lokalny katalog z 22.12.2026. Ceny pochodzą z ofert DOZ i cennik
 ## Grudniowa zmiana wyglądu
 W Dzisiaj stuknij baner, by otworzyć mapę. Odkrywaj zawiera przewijane karty, kategorie oraz dostęp do pełnej biblioteki pod lupą i zakładką. W Ascend wybierz temat z planu dnia i otwórz go dolnym przyciskiem. Ikona warstw otwiera pełne drzewo. Połączenia na ekranie skrótu grupują dzisiejsze tematy. Właściwe wymagania sprawdzisz w pełnym drzewie.
 
-Odkrywaj zawiera 86 kart offline. Przesuń kartę, aby przejść dalej. Źródła znajdziesz po rozwinięciu sekcji pod tekstem.
+Odkrywaj zawiera 89 artykułów offline. Przewijaj pionowo i stuknij blok, aby przeczytać tekst. Źródła znajdziesz po rozwinięciu sekcji pod tekstem.

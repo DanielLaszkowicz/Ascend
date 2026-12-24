@@ -95,7 +95,7 @@ struct IllustrationGallery:View {
                     }
                 }.background(Color(white:16/255))
                 if let c=Atlas.live.cards.first(where:{store.assignments[$0.id]==item.id}) ?? Atlas.live.cards.first {
-                    Paper(c:c,color:c.shade,preview:item.id){sample=nil}
+                    EditorialBlock(c:c,preview:item.id){sample=nil}
                 }
             }.padding()
         }

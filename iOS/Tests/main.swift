@@ -1,6 +1,6 @@
 import Foundation
 let a=try JSONDecoder().decode(Atlas.self,from:Data(contentsOf:URL(fileURLWithPath:"Shared/base.json")))
-assert(a.topics.count==78 && a.cards.count==86 && a.products.count==46)
+assert(a.topics.count==78 && a.cards.count==89 && a.products.count==46)
 var s=ProgressData()
 let now=Date()
 assert(s.tasks(a,now).map{$0.id}==["1-0","2-0","3-0"])
@@ -69,4 +69,4 @@ for area in Set(a.topics.map(\.area)) {
     }
 }
 print("OK — map covers all 78 topics and places prerequisites first")
-assert(Set(a.cards.map{$0.id}).count == 86)
+assert(Set(a.cards.map{$0.id}).count == 89)

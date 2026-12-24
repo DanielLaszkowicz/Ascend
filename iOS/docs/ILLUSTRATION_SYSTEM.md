@@ -23,7 +23,7 @@ Najpierw sprawdzany jest jawny identyfikator, potem poprzedni wybór. Przy nowym
 
 Przy remisie resolver unika ostatnich ośmiu grafik, szczególnie ostatniej, następnie porównuje częstość i id. Późniejsze filtrowanie talii nie zmienia przypisań.
 
-Paper w Odkrywaj używa EditorialIllustration. Arkusz JPG jest dekodowany przy pierwszym użyciu, pojedyncze pola są wydzielane bez obcinania marginesów. Core Image skaluje je metodą Lanczosa do 320 px na potrzeby Retina. Interpolacja nie przywraca detali źródła. NSCache przechowuje tylko wykorzystane obrazy z limitem kosztu 12 MiB. Rysunki są dekoracyjne. Standardowe 104 pt odpowiadają 312 px na ekranie 3×. Tło karty odpowiada ciemnemu tłu arkusza. Tekst można przewijać w pionie, a karty w poziomie.
+EditorialBlock w Odkrywaj używa EditorialIllustration. Arkusz JPG jest dekodowany przy pierwszym użyciu, pojedyncze pola są wydzielane bez obcinania marginesów. Core Image skaluje je metodą Lanczosa do 320 px na potrzeby Retina. Interpolacja nie przywraca detali źródła. NSCache przechowuje tylko wykorzystane obrazy z limitem kosztu 12 MiB. Rysunki są dekoracyjne. Pionowy LazyVStack pokazuje bloki z krótkim blockTitle i teaser. Ilustracja zajmuje prawą stronę tła i jest kadrowana w obrębie bloku. Przy rozmiarach dostępności przechodzi pod tekst. Zakładka działa niezależnie od otwierania artykułu.
 
 ## Dodawanie zasobów
 
@@ -42,4 +42,3 @@ W tym projekcie nie ma serwera AI. Serializuj wynik resolver.choices(category:"k
 
 Generator może zwrócić null. Przekazuj wyłącznie id z bieżącej listy lub null. Resolver sprawdza istnienie id także po stronie aplikacji, przy braku lub błędzie używa lokalnego doboru. W starszych kartach pole area nadal działa. Utrzymuj stabilne identyfikatory artykułów przy aktualizacjach bazy.
 
-W kompaktowej talii (szerokość poniżej 415 pt lub wysokość obszaru talii poniżej 560 pt) aplikacja stosuje 80 pt oraz mniejsze style Dynamic Type. Dłuższy tekst pozostaje przewijalny.

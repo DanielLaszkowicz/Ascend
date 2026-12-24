@@ -98,7 +98,6 @@ extension Resource {
         default:return number%2+1
         }
     }
-    var headline:String {id=="clinic-photo" ? "Dlaczego selfie zmienia proporcje twarzy?" : label}
 }
 struct Cover:View {
     let card:Resource
@@ -233,104 +232,55 @@ extension Resource {
     var minutes:Int { max(1,Int(ceil(Double([summary,body,action,caution].compactMap{$0}.joined(separator:" ").split(whereSeparator:{$0.isWhitespace}).count)/185))) }
     var section:String {sections.first{$0.0==area}?.1 ?? kind}
 }
-struct Paper:View {
+struct EditorialBlock:View {
     let c:Resource
-    let color:Color
-    var compact=false
     var preview:String?=nil
     let read:()->Void
+    @Environment(\.dynamicTypeSize) private var type
+    @ScaledMetric(relativeTo:.title2) private var titleSize:CGFloat=27
+    private var category:String {
+        ["face":"Wygląd","hard":"Wygląd","style":"Styl","sales":"Kariera","dating":"Relacje","social":"Relacje","body":"Forma"][c.area ?? ""] ?? c.section
+    }
     var body:some View {
         let store=EditorialStore.shared
-        let id=preview ?? store.assignments[c.id]
-        let image=id.flatMap{store.image($0)}
-        let category=id.flatMap{store.resolver.byID[$0]?.category} ?? ""
-        let paperTint=["wyglad":Color(red:0.80,green:0.74,blue:0.96),"styl":shades[1],"kariera":shades[0],"forma":Color(red:0.69,green:0.88,blue:0.76)][category] ?? color
-        let ink:Color=image==nil ? .black:.white
-        let accent:Color=image==nil ? .black:paperTint
-        VStack(alignment:.leading,spacing:compact ? 6:10){
-            HStack {
-                Text(c.section.uppercased()).tracking(1.3).font(.caption.bold()).foregroundStyle(accent)
-                Spacer()
-                SaveCard(card:c).tint(accent)
+        let image=(preview ?? store.assignments[c.id]).flatMap{store.image($0)}
+        let shape=RoundedRectangle(cornerRadius:19,style:.continuous)
+        let wide=image==nil || type.isAccessibilitySize
+        Button(action:read){
+            VStack(alignment:.leading,spacing:0) {
+                HStack(spacing:5) {
+                    Text(category.uppercased()).tracking(1.7).font(.footnote.bold())
+                    Text("·  \(c.minutes) min").font(.subheadline)
+                }.padding(.trailing,36)
+                VStack(alignment:.leading,spacing:8){
+                    Text(c.blockTitle ?? c.label)
+                        .font(.system(size:titleSize,weight:.heavy)).tracking(-0.55)
+                        .lineSpacing(0).fixedSize(horizontal:false,vertical:true)
+                    Text(c.teaser ?? c.summary ?? "").font(.subheadline).foregroundStyle(.white.opacity(0.86))
+                        .fixedSize(horizontal:false,vertical:true)
+                }.padding(.top,13)
+                if type.isAccessibilitySize,let image{EditorialIllustration(image:image,size:140)}
             }
-            Divider().overlay(ink.opacity(0.25))
-            ScrollView(showsIndicators:false){
-                VStack(alignment:.leading,spacing:compact ? 9:14){
-                    Text(c.headline).font(.system(compact ? .title2:.largeTitle,design:.serif,weight:.bold)).tracking(-0.8).fixedSize(horizontal:false,vertical:true)
-                    Text(c.summary ?? "").font(compact ? .subheadline:.body).lineSpacing(compact ? 2:4).foregroundStyle(ink.opacity(0.86))
-                    if let image {EditorialIllustration(image:image,size:compact ? 80:104).frame(maxWidth:.infinity)}
-                }.frame(maxWidth:.infinity,alignment:.leading).padding(.vertical,6)
-            }.scrollBounceBehavior(.basedOnSize)
-            Text("\(c.kind)   ·   \(c.minutes) min czytania").font(.subheadline)
-            Button(action:read){
-                Label("Czytaj",systemImage:"arrow.right").font(.headline).foregroundStyle(image==nil ? Color.white:.black).frame(maxWidth:.infinity,minHeight:52).background(image==nil ? Color.black:paperTint,in:Capsule())
-            }
-        }.padding(compact ? 16:20).foregroundStyle(ink).background(image==nil ? color:Color(white:16/255),in:RoundedRectangle(cornerRadius:24))
-        .contentShape(Rectangle())
-    }
-}
-struct Deck:View {
-    let cards:[Resource]
-    let open:(Resource)->Void
-    @State private var page=0
-    @State private var drag:CGFloat=0
-    @State private var flying=false
-    @Environment(\.accessibilityReduceMotion) var reduce
-    let colors=[Color(red:0.80,green:0.74,blue:0.96),Color(red:1,green:0.70,blue:0.43),Color(red:0.62,green:0.8,blue:0.94),Color(red:0.69,green:0.88,blue:0.76),Color(red:0.99,green:0.8,blue:0.78)]
-    func move(_ step:Int,_ width:CGFloat){
-        guard !flying,cards.count>1 else{return}
-        flying=true
-        withAnimation(.easeIn(duration:reduce ? 0.1:0.24),completionCriteria:.removed){
-            drag = -CGFloat(step)*width*1.6
-        } completion:{
-            var t=Transaction()
-            t.disablesAnimations=true
-            withTransaction(t){
-                page=(page+step+cards.count)%cards.count
-                drag=0
-                flying=false
-            }
-        }
-    }
-    var body:some View {
-        GeometryReader { geo in
-            let w=geo.size.width
-            let progress=min(1,abs(drag)/max(1,w*0.85))
-            let step=drag>0 ? -1:1
-            VStack(spacing:4){
-                ZStack {
-                    ForEach((0..<min(3,cards.count)).reversed().map{$0},id:\.self){depth in
-                        let index=(page+step*depth+cards.count)%cards.count
-                        let card=cards[index]
-                        let back=depth==1 ? 4.5 : -5.0
-                        Group {
-                            if depth==0 {
-                                Paper(c:card,color:colors[index%colors.count],compact:w<415 || geo.size.height<560){open(card)}
-                                    .id(card.id).accessibilityIdentifier("paper")
-                            } else {
-                                RoundedRectangle(cornerRadius:24).fill(colors[index%colors.count]).accessibilityHidden(true)
-                            }
-                        }
-                        .frame(width:w-68,height:max(180,geo.size.height-104))
-                        .rotationEffect(.degrees(reduce ? 0 : depth==0 ? Double(drag/w)*19 : back*Double(1-progress)),anchor:depth==0 ? .bottom:.center)
-                        .offset(x:depth==0 && !reduce ? drag:0,y:depth==0 && !reduce ? abs(drag)*0.13:0)
-                        .opacity(depth==0 && reduce ? 1-progress:1)
+            .padding(.leading,19).padding(.trailing,wide ? 20:0)
+            .frame(maxWidth:.infinity,alignment:.leading)
+            .containerRelativeFrame(.horizontal,alignment:.leading){width,_ in max(0,width-28) * (wide ? 1 : 0.54)}
+            .padding(.vertical,19)
+            .frame(maxWidth:.infinity,minHeight:wide ? 155:207,alignment:.topLeading)
+            .background {
+                GeometryReader{g in
+                    let w=g.size.width
+                    if let image,!wide {
+                        EditorialIllustration(image:image,size:w*0.78)
+                            .position(x:w*0.715,y:g.size.height*0.51)
+                        LinearGradient(stops:[.init(color:.black,location:0),.init(color:.black.opacity(0.93),location:0.32),.init(color:.black.opacity(0.68),location:0.475),.init(color:.clear,location:0.63)],startPoint:.leading,endPoint:.trailing)
+                        RadialGradient(colors:[.black.opacity(0.7),.clear],center:.topTrailing,startRadius:4,endRadius:74)
                     }
-                }.frame(maxWidth:.infinity,maxHeight:.infinity)
-                .simultaneousGesture(DragGesture(minimumDistance:16).onChanged{v in
-                    if !flying && abs(v.translation.width)>abs(v.translation.height){drag=v.translation.width}
-                }.onEnded{v in
-                    guard !flying else{return}
-                    if abs(drag)>w*0.22 || (abs(drag)>24 && abs(v.predictedEndTranslation.width)>w*0.42){move(drag<0 ? 1:-1,w)}
-                    else {withAnimation(.spring(duration:0.32)){drag=0}}
-                })
-                HStack(spacing:24) {
-                    Button{move(-1,w)}label:{Image(systemName:"arrow.left").frame(width:48,height:44)}.accessibilityLabel("Poprzednia karta")
-                    Text("\(page+1) / \(cards.count)").monospacedDigit().font(.subheadline.bold()).accessibilityIdentifier("position")
-                    Button{move(1,w)}label:{Image(systemName:"arrow.right").frame(width:48,height:44)}.accessibilityLabel("Następna karta")
-                }.disabled(flying || cards.count<2)
-            }
-        }
+                }
+            }.background(.black).clipShape(shape).contentShape(shape)
+        }.buttonStyle(.plain).multilineTextAlignment(.leading).foregroundStyle(.white)
+        .accessibilityIdentifier("article-"+c.id)
+        .overlay(alignment:.topTrailing){SaveCard(card:c).font(.title3).tint(.white).padding(3)}
+        .overlay{shape.strokeBorder(.white.opacity(0.32),lineWidth:0.8).allowsHitTesting(false)}
     }
 }
 struct Discover:View {
@@ -359,7 +309,15 @@ struct Discover:View {
             }
             CategoryBar(names:names,group:$group)
             if cards.isEmpty {ContentUnavailableView("Brak kart",systemImage:"rectangle.stack")}
-            else {Deck(cards:cards){selection=$0}.id(group)}
+            else {
+                ScrollView {
+                    LazyVStack(spacing:11){
+                        ForEach(cards){card in
+                            EditorialBlock(c:card){selection=card}
+                        }
+                    }.padding(.horizontal,14).padding(.bottom,32)
+                }.id(group)
+            }
         }.toolbar(.hidden,for:.navigationBar)
         .sheet(item:$selection){Reader(card:$0)}
         .sheet(isPresented:Binding(get:{library != nil},set:{if !$0{library=nil}})){
@@ -495,7 +453,7 @@ struct Shelf:View {
     @State var selection:Resource?
     var body:some View {
         let ids=saved.split(separator:"|").map(String.init)
-        let cards=Atlas.live.cards.filter{(filter==0 || ids.contains($0.id)) && (query.isEmpty || ($0.label+" "+($0.body ?? "")).localizedCaseInsensitiveContains(query))}
+        let cards=Atlas.live.cards.filter{(filter==0 || ids.contains($0.id)) && (query.isEmpty || ($0.label+" "+($0.blockTitle ?? "")+" "+($0.body ?? "")).localizedCaseInsensitiveContains(query))}
         VStack(spacing:12) {
             CategoryBar(names:["Wszystkie","Zapisane · \(ids.count)"],group:$filter)
             SearchLine(text:$query,hint:"Szukaj w bibliotece")
