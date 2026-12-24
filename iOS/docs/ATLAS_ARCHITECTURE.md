@@ -1,4 +1,4 @@
-# Atlas kompetencji · Ascend 2.2
+# Atlas kompetencji · Ascend 2.2.1
 
 Ekran centralnej zakładki zajmuje jeden SkillMap osadzony przez LiveAtlas w SwiftUI. UIKit rozpoznaje gesty. Core Graphics rysuje tło, przewody, tekst, symbole i obrazy w tym samym układzie współrzędnych. Osobny kontekst rysowania daje kontrolę nad geometrią bez tworzenia kilkudziesięciu osobnych widoków SwiftUI na klatkę. CADisplayLink działa podczas animacji kamery i zostaje odłączony po jej zakończeniu. Zmiany położenia w trakcie gestu nie trafiają do Journal.
 
@@ -14,18 +14,19 @@ Ekran centralnej zakładki zajmuje jeden SkillMap osadzony przez LiveAtlas w Swi
 
 ## Nawigacja
 
-Stuknięcie obszaru otwiera jego sieć. Stuknięcie podkategorii centruje ją, kolejne odsłania listę. Strzałka w panelu prowadzi do ścieżki Academy, listy gałęzi albo szczegółów konkretnej kompetencji. Wybranie nazwy z lupki przywraca potrzebną kategorię, jeżeli filtr ją wygasił. Przytrzymanie celownika otwiera skróty. W Warstwach są alternatywna lista bez gestów, poprzedni program i historia nauki. Dostęp do TopicScreen i do odsyłaczy ascend://topic pozostaje dostępny przez Player. World i StarMap zachowują dawne zależności.
+Stuknięcie obszaru otwiera jego sieć. Stuknięcie podkategorii centruje ją, kolejne odsłania listę. Strzałka w panelu prowadzi do listy wybranego obszaru, listy gałęzi albo szczegółów konkretnej kompetencji. Z listy obszaru można też otworzyć podpisaną ścieżkę Academy. Wybranie nazwy z lupki przywraca potrzebną kategorię, jeżeli filtr ją wygasił. Przytrzymanie celownika otwiera skróty. W Warstwach są alternatywna lista bez gestów, poprzedni program i historia nauki. Dostęp do TopicScreen i do odsyłaczy ascend://topic pozostaje dostępny przez Player. World i StarMap zachowują dawne zależności.
 
 ## Stan
 
-Klucz ascend.atlas.v1 w UserDefaults zawiera zoom, środek, obszar, gałąź, aktualną i ostatnią kompetencję, wybór kategorii i filtry. Kamera jest zapisywana po ustaleniu pozycji, po zmianie warstw i danych oraz przy opuszczeniu widoku. Uszkodzony zapis lub usunięte ID powodują powrót do widoku ogólnego. Konfiguracje symulatora używają kluczy z sufiksem testowym. Zawartość poprzedniego zapisu Academy i Player pozostaje w oryginalnym miejscu.
+Klucz ascend.atlas.v2 w UserDefaults zawiera skalę, środek, jeden wybrany identyfikator, ostatnią kompetencję oraz warstwy. Jeżeli istnieje tylko zapis v1, aplikacja odzyskuje identyfikatory i filtry, po czym dopasowuje kadr do nowych współrzędnych. Stary wpis pozostaje na miejscu. Kamera jest zapisywana po ustaleniu pozycji, po zmianie warstw i przy opuszczeniu widoku. Uszkodzony zapis lub usunięte ID powodują powrót do widoku ogólnego. Konfiguracje symulatora używają kluczy z sufiksem testowym. Zawartość poprzedniego zapisu Academy i Player pozostaje w oryginalnym miejscu.
 
 ## Diagnostyka
 
-W kompilacji DEBUG otwórz Warstwy i przewiń do Diagnostyki. Dostępne są współrzędne, skala, poziom, liczniki, ostatni czas rysowania, obwiednie, punkty załamań, skróty i reset. Siatkę wyłącza się w sekcji Na mapie. Testy wykonuj wyłącznie w pionie na iPhonie 16 Pro Max.
+W kompilacji DEBUG otwórz Warstwy i przewiń do Diagnostyki. Dostępne są współrzędne, skala, poziom, liczniki, ostatni czas rysowania, obwiednie, punkty załamań, skróty i reset. Siatkę wyłącza się w sekcji Na mapie. Urządzeniem referencyjnym pozostaje iPhone 16 Pro Max w pionie.
 
 - [Schemat grafu](ATLAS_GRAPH_SCHEMA.md)
 - [Kamera i gesty](ATLAS_SEMANTIC_ZOOM.md)
 - [Zasoby](ATLAS_ILLUSTRATIONS.md)
 - [Postęp](ATLAS_PROGRESS.md)
-- [Weryfikacja](ATLAS_VISUAL_QA.md)
+- [Weryfikacja wersji 2.2.1](ASCEND_2_2_1_CHECKPOINT.md)
+- [Archiwum 2.2.0](ATLAS_VISUAL_QA.md)

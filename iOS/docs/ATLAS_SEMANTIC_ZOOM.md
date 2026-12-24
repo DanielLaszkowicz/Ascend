@@ -1,15 +1,19 @@
-# Kamera i przybliżanie
+# Kamera i przybliżanie · 2.2.1
 
-SkillCamera przechowuje środek w jednostkach świata. Projekcja odejmuje środek, mnoży różnicę przez skalę i dodaje środek widocznego obszaru nad panelem. Funkcja world odwraca te operacje. Pozycja panelu i obszar przewidziany dla grafu zależą od skali. Kamera ogranicza skalę do 0,25–1,25.
+`SkillLayout.shared` wyznacza raz położenia 94 węzłów. Płótno leży pomiędzy nagłówkiem a panelem. Jego rozmiar uwzględnia już bezpieczne obszary. Punkt na ekranie ma współrzędne `środek płótna + (punkt świata − środek kamery) × skala`. Transformacja odwrotna służy do zakotwiczenia gestu.
 
-| Skala | Kompozycja |
+| Poziom | Co widać |
 |---|---|
-| 0,25 | Pięć dziedzin, punkty, rozgałęzienia, ewentualne ostatnie zaznaczenie |
-| 0,60 | Dziedzina, trzy podkategorie, symbole, ścieżka edukacyjna |
-| 1,00 | Wybrany obiekt, narożniki, do czterech powiązań, panel materiałów |
+| Cała mapa, poniżej 0,37 | Pięć dziedzin, rozgałęzienia i punkty informacyjne. Nazwa dziedziny może wskazywać ostatnią ścieżkę. |
+| Obszar | Ilustracje gałęzi i symbole tematów. Dotknięcie gałęzi odsłania dodatkowe podpisy, jeśli jest miejsce. |
+| Temat, od 0,825 przy wybranym temacie | Tytuł i narożniki, rodzic i maksymalnie trzy kolejne powiązania. |
 
-Punkty docelowe wylicza SkillLayout na podstawie rozmiaru płótna i identyfikatorów aktywnego kontekstu. Interpolacja smoothstep 0,30–0,60 oraz 0,65–1,00 dotyczy kompozycji węzłów. Widoczność opisów i grafik ma osobne progi. Zmiana logicznego poziomu w czasie gestu ma histerezę. Panel SwiftUI reaguje na zmianę poziomu. Współrzędne i dotyk są obliczane dla tej samej pozycji prezentacyjnej. Zmiany postępu nie przeliczają położenia węzłów.
+Dopasowanie używa mniejszego z ilorazów dostępnej szerokości i wysokości przez odpowiedni wymiar treści. Margines uwzględnia wielkość grafik w punktach ekranu. Maksymalna skala wynosi 1,25. Przy powrocie do całej mapy minimalna skala zależy od rozmiaru płótna.
 
-Podczas gestu dwoma palcami punkt sprzed zmiany skali jest przenoszony pod nowy środek gestu. Dodatkowa kompensacja uwzględnia zmianę pozycji wybranego punktu podczas przejścia między kompozycjami. Na końcu gestu działa bliskie przyciąganie z tolerancją 0,023 i ograniczenie wychylenia. Przesunięcie jednym palcem ma krótkie wyhamowanie. W trybie ograniczenia ruchu kamera przechodzi bez lotu i bez bezwładności.
+`SkillCamera.choice` przechowuje identyfikator świadomego wyboru. `presented` określa treść dla danej skali. Oddalenie tematu przenosi panel na dziedzinę, następnie na całą mapę. Przybliżenie bez wcześniejszego wyboru nie przypisuje automatycznie tematu. Współrzędne wybranego obiektu pozostają stałe. Pozycje opisów relacji w dużym przybliżeniu są wyliczane z góry względem tego obiektu. Dane relacje pochodzą z grafu. Każdy identyfikator występuje najwyżej raz w jednej klatce. Przejście rozkłada wygaszanie w czasie, żeby pośredni kadr nadal zawierał kontekst.
 
-Trasy są łamanymi ortogonalnymi. Przy stałej skali i układzie punkty trasy są przenoszone z kamerą. Zmiana skali lub kontekstu unieważnia pamięć geometrii. Tło pod motywami i tekstem maskuje linie. Aktywna droga jest grubsza i pomarańczowa, powiązania dodatkowe przerywane. Rysunki i teksty są buforowane. Kosztowne malowanie ilustracji pomija obiekty poza widokiem.
+Gest dwoma palcami bierze kamerę z początku gestu, łączną zmianę skali i aktualny środek palców. Zmiana wysokości panelu przesuwa początek projekcji. W trakcie gestu kamera kompensuje tę różnicę. Ograniczenia przy krawędzi chronią widoczność wybranego obszaru. Po puszczeniu następuje co najwyżej korekta środka. Skala nie przeskakuje do najbliższego poziomu. Przesunięcie jednym palcem ma niewielki sprężysty opór na granicy.
+
+Jedna animacja może działać naraz. Rozpoczęcie gestu odłącza poprzedni CADisplayLink. W trybie ograniczonego ruchu dopasowanie jest natychmiastowe. Celownik dopasowuje bieżący kontekst, a przy już dopasowanym kadrze wraca do całości. Przytrzymanie zapewnia skrót do całej mapy i ostatniego tematu.
+
+Linia ciągła przedstawia hierarchię, pomarańczowa oznacza aktywną drogę, przerywana oznacza powiązanie. Widok ogólny pomija długie skróty. W drugim rzędzie symboli przewód przechodzi przez przerwę między ikonami. Maski chronią tytuły i obrazy. Te same prostokąty sterują rysowaniem, dotykiem i dostępnością.

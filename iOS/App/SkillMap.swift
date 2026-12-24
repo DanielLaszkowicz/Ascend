@@ -1,12 +1,14 @@
+import SwiftUI
 import UIKit
 
-@MainActor func skillArt(_ id: String) -> UIImage? {
-  id.hasPrefix("atlas-") ? UIImage(named: id) : EditorialStore.shared.image(id)
+@MainActor func skillArt(_ id: String, compact: Bool = false) -> UIImage? {
+  id.hasPrefix("atlas-")
+    ? UIImage(named: id) : EditorialStore.shared.image(id, scale: compact ? 2 : 3)
 }
 
 private struct MapGlyph {
   let n: Skill, at: CGPoint, diameter: CGFloat, alpha: CGFloat, art: CGFloat, icon: CGFloat
-  let label: CGRect, text: NSAttributedString?, caption: CGFloat, selected: Bool, pill: Bool
+  var label: CGRect, text: NSAttributedString?, caption: CGFloat, selected: Bool, pill: Bool
   var image: CGRect { at.box(diameter, diameter) }
   var hit: CGRect { at.box(max(44, diameter), max(44, diameter)).union(label) }
 }
@@ -22,30 +24,22 @@ final class SkillMap: UIView {
   let model: AtlasController
   private let g = SkillGraph.shared
   private(set) var camera: SkillCamera
-  private var layout: SkillLayout!
-  private var source: SkillLayout?
-  private var transition: CGFloat = 1
+  private let layout = SkillLayout.shared
   private var symbols = [String: UIImage]()
   private var texts = [String: NSAttributedString]()
   private var glyphs = [MapGlyph]()
-  private var routes = [String: [CGPoint]]()
-  private var routeScale: CGFloat = -1
-  private var routeOrigin = CGPoint.zero
-  private var routeLayout: String = ""
-  private var routeSize = CGSize.zero
   private var warming: Task<Void, Never>?
   private var display: CADisplayLink?
   private var begin = SkillCamera(), target = SkillCamera()
   private var started = 0.0, duration = 0.0
-  private var followup: (() -> Void)?
-  private var touch = CGPoint.zero
-  private var anchorID = ""
-  private var panStart = CGPoint.zero
-  private let ink = UIColor(red: 8 / 255, green: 9 / 255, blue: 10 / 255, alpha: 1)
-  private let orange = UIColor(red: 0.965, green: 0.632, blue: 0.173, alpha: 1)
+  private var anchor = CGPoint.zero
+  private var viewport = CGSize.zero
+  private var touching = false, fitting = false
+  private let ink = UIColor(DS.rgb(0x08090A))
+  private let orange = UIColor(DS.accent)
   private let line = UIColor(white: 0.68, alpha: 1)
-  private var level: SkillLevel
   private var reduced: Bool { UIAccessibility.isReduceMotionEnabled }
+
   #if DEBUG
     private(set) var wires = 0, visible = 0, drawMS = 0.0
     private var samples = [Double]()
@@ -54,9 +48,11 @@ final class SkillMap: UIView {
   init(_ controller: AtlasController) {
     model = controller
     camera = controller.snapshot
-    level = camera.level
     super.init(frame: .zero)
     model.canvas = self
+    NotificationCenter.default.addObserver(
+      self, selector: #selector(releaseCache),
+      name: UIApplication.didReceiveMemoryWarningNotification, object: nil)
     backgroundColor = ink
     isOpaque = true
     clipsToBounds = true
@@ -74,12 +70,34 @@ final class SkillMap: UIView {
   required init?(coder: NSCoder) { fatalError() }
   override func layoutSubviews() {
     super.layoutSubviews()
-    if layout?.size != bounds.size {
-      layout = SkillLayout(camera, bounds.size)
-      camera.center = camera.limited(bounds.size)
-      setNeedsDisplay()
+    let size = bounds.size
+    guard size.width > 0, size.height > 0, size != viewport else { return }
+    let old = viewport
+    viewport = size
+    if old == .zero {
+      fitting = model.needsFit
+      model.needsFit = false
     }
+    if fitting {
+      if display != nil {
+        target = layout.fitted(target, size)
+      } else {
+        camera = layout.fitted(camera, size)
+      }
+    } else if old != .zero && touching {
+      camera.center = camera.center.moved(
+        (size.width - old.width) / (2 * camera.z), (size.height - old.height) / (2 * camera.z))
+    } else if display == nil {
+      camera.center = layout.limited(camera, size)
+    }
+    setNeedsDisplay()
   }
+  @objc private func releaseCache() {
+    warming?.cancel()
+    texts.removeAll()
+    symbols.removeAll()
+  }
+
   override func didMoveToWindow() {
     super.didMoveToWindow()
     warming?.cancel()
@@ -89,7 +107,9 @@ final class SkillMap: UIView {
     }
     // Warm glyphs after the first frame in small batches. Never compete with a live gesture.
     let first = camera.domain
-    let nodes = g.nodes.filter { $0.domain == first } + g.nodes.filter { $0.domain != first }
+    let ordered = g.nodes.filter { $0.domain == first } + g.nodes.filter { $0.domain != first }
+    // A branch thumbnail fits in 320 px at 3x. Warm these before the smaller symbols.
+    let nodes = ordered.filter { $0.kind == .branch } + ordered.filter(\.leaf)
     warming = Task { [weak self] in
       try? await Task.sleep(for: .milliseconds(90))
       for n in nodes {
@@ -100,7 +120,8 @@ final class SkillMap: UIView {
           if Task.isCancelled { return }
           try? await Task.sleep(for: .milliseconds(50))
         }
-        if n.leaf { self.prepareSymbol(n.symbol) } else if n.domain == first { _ = skillArt(n.art) }
+        guard !Task.isCancelled else { return }
+        if n.leaf { self.prepareSymbol(n.symbol) } else { _ = skillArt(n.art, compact: true) }
         try? await Task.sleep(for: .milliseconds(5))
       }
     }
@@ -109,268 +130,195 @@ final class SkillMap: UIView {
     guard symbols[name] == nil,
       let source = UIImage(
         systemName: name,
-        withConfiguration: UIImage.SymbolConfiguration(pointSize: 18, weight: .regular))
+        withConfiguration: UIImage.SymbolConfiguration(pointSize: 23, weight: .regular))
     else { return }
     let white = source.withTintColor(.white, renderingMode: .alwaysOriginal)
     symbols[name] = UIGraphicsImageRenderer(size: white.size).image { _ in
       white.draw(at: .zero)
     }
   }
-  func stop() {
+  private func interrupt() {
     display?.invalidate()
     display = nil
-    followup = nil
+    fitting = false
+  }
+  func stop() {
+    warming?.cancel()
+    warming = nil
+    settle()
   }
   func settle() {
-    stop()
-    level = camera.level
-    model.save(camera)
-    setNeedsDisplay()
+    display?.invalidate()
+    display = nil
+    touching = false
+    if viewport != .zero {
+      if fitting {
+        camera = layout.fitted(camera, viewport)
+      } else {
+        camera.center = layout.limited(camera, viewport)
+      }
+      model.save(camera)
+      setNeedsDisplay()
+    }
   }
   #if DEBUG
-    func reset() {
-      var v = SkillCamera()
-      v.layers = model.layers
-      animate(v, 0.42)
-    }
+    func reset() { animate(SkillCamera(), fit: true) }
   #endif
   func home() {
-    var v = camera
-    v.z = 0.25
-    v.center = .zero
-    v.branch = ""
-    animate(v, 0.65)
+    var next = camera
+    next.select(nil)
+    animate(next, fit: true)
   }
   func recenter() {
-    if camera.center.distance(.zero) * camera.z < 4 && camera.z > 0.26 {
+    var next = camera
+    next.select(camera.presented.id)
+    let ideal = layout.fitted(next, viewport)
+    if camera.center.distance(ideal.center) * camera.z < 5 && abs(camera.z - ideal.z) < 0.015 {
       home()
-      return
+    } else {
+      animate(next, fit: true)
     }
-    var v = camera
-    v.center = .zero
-    v.branch = ""
-    v.z = v.level == .atlas ? 0.25 : v.level == .area ? 0.60 : 1
-    animate(v, 0.44)
   }
   func visit(_ id: String) {
-    guard let n = g.byID[id] else { return }
-    model.muted = false
+    guard g.byID[id] != nil else { return }
     layoutIfNeeded()
-    if !reduced && camera.domain != n.domain && camera.z > 0.32 {
-      var out = camera
-      out.z = 0.25
-      out.center = .zero
-      animate(out, 0.42) { [weak self] in self?.visit(id) }
-      return
-    }
-    if !reduced && n.leaf && camera.z > 0.67 && id != camera.selected {
-      var middle = camera
-      middle.z = 0.6
-      middle.center = .zero
-      animate(middle, 0.32) { [weak self] in self?.visit(id) }
-      return
-    }
-    var v = camera
-    if n.domain != v.domain { v.selected = "" }
-    v.domain = n.domain
-    v.center = .zero
-    v.branch = ""
-    if n.leaf {
-      v.selected = id
-      v.last = id
-      v.z = 1
-    } else {
-      v.z = 0.6
-      if n.kind == .branch {
-        v.branch = id
-        v.center = SkillLayout(v, bounds.size).area[id] ?? .zero
-      }
-    }
-    animate(v, abs(camera.z - v.z) > 0.55 ? 0.92 : n.leaf ? 0.55 : 0.61)
+    var next = camera
+    next.select(id)
+    animate(next, fit: true)
   }
-  private func animate(_ v: SkillCamera, _ time: Double, then: (() -> Void)? = nil) {
-    stop()
+  private func animate(_ value: SkillCamera, fit: Bool) {
+    interrupt()
+    touching = false
+    fitting = fit
     begin = camera
-    target = v
-    if v.z >= 0.6 && camera.z < 0.6 {
-      for id in g.children[v.domain] ?? [] { _ = skillArt(g[id].art) }
-    }
-    if v.z >= 1, let active = g.byID[v.selected] { _ = skillArt(active.art) }
-    if camera.selected != v.selected || camera.domain != v.domain {
-      source = layout
-      transition = 0
-      camera.domain = v.domain
-      camera.selected = v.selected
-      camera.last = v.last
-      layout = SkillLayout(v, bounds.size)
-    }
-    camera.branch = v.branch
-    if reduced || time == 0 {
-      camera = v
-      transition = 1
-      source = nil
+    target = fit ? layout.fitted(value, viewport) : value
+    if reduced || viewport == .zero || target == begin {
+      camera = target
       settle()
-      then?()
       return
     }
-    followup = then
-    duration = time
     started = CACurrentMediaTime()
+    duration = fit ? 0.36 : 0.16
     let link = CADisplayLink(target: self, selector: #selector(tick(_:)))
-    link.preferredFrameRateRange = CAFrameRateRange(minimum: 30, maximum: 120, preferred: 120)
-    link.add(to: .main, forMode: .common)
     display = link
+    link.add(to: .main, forMode: .common)
   }
   @objc private func tick(_ link: CADisplayLink) {
-    let t = smoothAtlas(0, 1, (link.targetTimestamp - started) / duration)
-    camera.center = begin.center.towards(target.center, t)
-    camera.z = begin.z + (target.z - begin.z) * t
-    if source != nil { transition = max(transition, t) }
-    changed()
+    guard link === display else { return }
+    let t = min(1, max(0, (link.targetTimestamp - started) / duration))
     if t >= 1 {
-      let next = followup
       camera = target
-      source = nil
-      transition = 1
       settle()
-      next?()
+      return
     }
+    let u = smoothAtlas(0, 1, t)
+    let crossing = begin.domain != target.domain && begin.domain != nil && target.domain != nil
+    let leaving = begin.isTopic && begin.choice != target.choice
+    let pivot = crossing ? layout.overview(viewport).zoom : 0.62
+    let change = begin.choice != target.choice
+    if (leaving || crossing) && min(begin.z, target.z) > pivot {
+      // One interruptible flight. Change context at a scale where neither focus is visible.
+      camera = u < 0.5 ? begin : target
+      camera.z = pivot + ((u < 0.5 ? begin.z : target.z) - pivot) * abs(2 * u - 1)
+    } else {
+      camera = change && (leaving || target.choice == nil) && u < 0.80 ? begin : target
+      camera.z = begin.z + (target.z - begin.z) * u
+    }
+    // Interpolate projected positions rather than sweeping far past a corner region.
+    let travel = begin.z + (target.z - begin.z) * u
+    camera.center = begin.center.towards(target.center, u * target.z / travel)
+    changed()
   }
   private func changed() {
-    let next = camera.level(after: level)
-    if level != next {
-      level = next
-      model.snapshot = camera
-      if !reduced { UISelectionFeedbackGenerator().selectionChanged() }
-    }
+    if model.snapshot.presented != camera.presented { model.snapshot = camera }
     setNeedsDisplay()
   }
-  private func nearest(_ point: CGPoint, where accepts: (Skill) -> Bool) -> String? {
-    glyphs.filter { $0.alpha > 0.16 && accepts($0.n) }.min {
-      $0.at.distance(point) < $1.at.distance(point)
-    }?.n.id
+  private func eligible(_ v: MapGlyph) -> Bool {
+    v.alpha > 0.48 && v.diameter >= 28 && bounds.contains(v.at)
+      && (camera.level != .atlas || v.n.kind == .domain)
   }
-  private func choose(_ point: CGPoint) {
-    let old = camera
-    if camera.z <= 0.30 {
-      if let id = nearest(point, where: { $0.kind == .domain }), id != camera.domain {
-        camera.domain = id
-        camera.selected = ""
-        camera.branch = ""
-      }
+  private func hit(_ p: CGPoint) -> MapGlyph? {
+    glyphs.filter { eligible($0) && $0.hit.contains(p) }.min {
+      $0.at.distance(p) < $1.at.distance(p)
     }
-    if camera.z <= 0.65 && camera.selected.isEmpty {
-      let group = g.children[camera.domain] ?? []
-      let ids = group.flatMap { g.children[$0] ?? [] }.filter { model.matches.contains($0) }
-      let id =
-        nearest(point, where: { $0.leaf && $0.domain == self.camera.domain }) ?? ids.first
-        ?? group.flatMap { g.children[$0] ?? [] }.first
-      if let id {
-        camera.selected = id
-        camera.last = id
-      }
-    }
-    if camera != old {
-      source = layout
-      transition = 0
-    }
-    layout = SkillLayout(camera, bounds.size)
   }
   @objc private func double(_ tap: UITapGestureRecognizer) {
     let p = tap.location(in: self)
-    if camera.z >= 0.95 {
-      visit(camera.domain)
-      return
+    if camera.level == .detail, let key = camera.domain {
+      visit(key)
+    } else if let node = hit(p) {
+      visit(node.n.id)
+    } else if camera.level != .atlas {
+      home()
+    } else if let n = glyphs.filter({ eligible($0) }).min(by: {
+      $0.at.distance(p) < $1.at.distance(p)
+    }) {
+      visit(n.n.domain)
     }
-    stop()
-    let next: CGFloat = camera.z < 0.56 ? 0.6 : 1
-    if next == 1, let id = nearest(p, where: { $0.leaf && $0.domain == self.camera.domain }) {
-      visit(id)
-      return
-    }
-    if let id = nearest(p, where: { $0.kind == .domain }) { visit(id) }
   }
   @objc private func single(_ tap: UITapGestureRecognizer) {
-    let point = tap.location(in: self)
-    guard
-      let id = glyphs.filter({ $0.alpha > 0.16 && $0.hit.contains(point) }).min(by: {
-        $0.at.distance(point) < $1.at.distance(point)
-      })?.n.id
-    else {
-      model.muted.toggle()
-      return
-    }
-    activate(id)
+    if let v = hit(tap.location(in: self)) { activate(v.n.id) } else { model.muted.toggle() }
   }
   private func activate(_ id: String) {
-    let n = g[id]
+    guard model.matches.contains(id) else { return }
     model.muted = false
-    if camera.level == .atlas {
-      visit(n.domain)
-    } else if camera.level == .detail && camera.selected == id {
-      model.sheet = .detail(id)
-    } else if camera.branch == id {
-      model.sheet = .list(id)
+    switch camera.presented {
+    case .topic(id): model.sheet = .detail(id)
+    case .category(id): model.sheet = .list(id)
+    default: visit(id)
+    }
+  }
+  private func finishGesture() {
+    touching = false
+    var adjusted = camera
+    adjusted.center = layout.limited(camera, viewport)
+    if adjusted.center.distance(camera.center) * camera.z < 0.3 {
+      settle()
     } else {
-      visit(id)
+      animate(adjusted, fit: false)
     }
   }
   @objc private func pan(_ drag: UIPanGestureRecognizer) {
-    if drag.state == .began {
-      stop()
-      panStart = camera.center
+    switch drag.state {
+    case .began:
+      interrupt()
+      touching = true
+      begin = camera
+    case .changed:
+      guard touching else { return }
+      let d = drag.translation(in: self)
+      camera.center = begin.center.moved(-d.x / begin.z, -d.y / begin.z)
+      camera.center = layout.limited(camera, viewport, rubber: true)
+      changed()
+    case .ended, .cancelled, .failed: if touching { finishGesture() }
+    default: break
     }
-    let p = drag.translation(in: self)
-    camera.center = panStart.moved(-p.x / camera.z, -p.y / camera.z)
-    camera.center = camera.limited(bounds.size, rubber: true)
-    if drag.state == .ended || drag.state == .cancelled {
-      let velocity = drag.velocity(in: self)
-      var v = camera
-      if !reduced && drag.state == .ended {
-        v.center = v.center.moved(-velocity.x * 0.068 / v.z, -velocity.y * 0.068 / v.z)
-      }
-      v.center = v.limited(bounds.size)
-      animate(v, 0.24)
-    }
-    changed()
   }
   @objc private func pinch(_ pinch: UIPinchGestureRecognizer) {
-    let p = pinch.location(in: self)
-    if pinch.state == .began {
-      stop()
-      touch = p
+    switch pinch.state {
+    case .began:
+      interrupt()
+      touching = true
       begin = camera
-      choose(p)
-      anchorID = nearest(p, where: { $0.domain == self.camera.domain }) ?? camera.domain
-    }
-    if pinch.state == .changed {
-      let old = projected(anchorID, camera)
-      camera.pinch(pinch.scale, from: touch, to: p, in: bounds.size)
-      if source != nil { transition = max(transition, smoothAtlas(0.65, 0.95, camera.z)) }
-      let new = projected(anchorID, camera)
-      camera.center = camera.center.moved(new.x - old.x, new.y - old.y)
+      anchor = begin.world(pinch.location(in: self), viewport)
       pinch.scale = 1
-      touch = p
+    case .changed:
+      guard touching, pinch.numberOfTouches >= 2 else { return }
+      camera = begin
+      camera.pinch(
+        pinch.scale, anchor: anchor, to: pinch.location(in: self), in: viewport,
+        minimum: layout.overview(viewport).zoom)
+      // Preserve the centroid until the selected cluster is about to leave the canvas.
+      if camera.isTopic, camera.s > 0, let id = camera.choice, let point = layout.points[id] {
+        let p = camera.screen(point, viewport)
+        let x = max(68, min(viewport.width - 68, p.x))
+        let y = max(86, min(viewport.height - 100, p.y))
+        camera.center = camera.center.moved(
+          (p.x - x) * camera.s / camera.z, (p.y - y) * camera.s / camera.z)
+      }
       changed()
-    }
-    if pinch.state == .ended || pinch.state == .cancelled {
-      var v = camera
-      for z: CGFloat in [0.25, 0.6, 1] where abs(v.z - z) < 0.023 {
-        v.pinch(z / v.z, from: touch, to: touch, in: bounds.size)
-      }
-      if v.s > 0 {
-        v.last = v.selected
-      } else if transition == 0 && source?.selected == "" {
-        camera.selected = ""
-        camera.last = begin.last
-        v.selected = ""
-        v.last = camera.last
-        layout = SkillLayout(v, bounds.size)
-        source = nil
-        transition = 1
-      }
-      v.center = v.limited(bounds.size)
-      animate(v, 0.20)
+    case .ended, .cancelled, .failed: if touching { finishGesture() }
+    default: break
     }
   }
 
@@ -388,7 +336,7 @@ final class SkillMap: UIView {
           ctx.addLine(to: i == 0 ? CGPoint(x: v, y: bounds.height) : CGPoint(x: bounds.width, y: v))
         }
       }
-      ctx.setStrokeColor(UIColor.white.withAlphaComponent(0.044 * opacity).cgColor)
+      ctx.setStrokeColor(UIColor.white.withAlphaComponent(0.038 * opacity).cgColor)
       ctx.strokePath()
     }
     layer(80 * z, 1)
@@ -410,177 +358,238 @@ final class SkillMap: UIView {
     ctx.setStrokeColor(UIColor.white.withAlphaComponent(0.32).cgColor)
     ctx.strokePath()
   }
-  private func projected(_ id: String, _ c: SkillCamera) -> CGPoint {
-    let w = layout.position(id, c)
-    return source?.position(id, c).towards(w, transition) ?? w
-  }
   private func glyph(_ n: Skill) -> MapGlyph? {
-    let id = n.id
     let c = camera
-    let d = c.d
-    let s = c.s
+    let id = n.id
+    guard model.matches.contains(id), var point = layout.points[id] else { return nil }
+    let selected = c.choice == id && n.leaf
     let root = n.kind == .domain
     let branch = n.kind == .branch
-    let local = n.domain == c.domain
-    let selected = c.selected == id
-    let close = layout.focus[id] != nil && (model.layers.links || local)
-    let fade = local ? 1 : 1 - smoothAtlas(0.31, 0.51, c.z)
-    let localFade = 1 - smoothAtlas(0.68, n.leaf ? 0.79 : 0.855, c.z)
-    let strength: CGFloat =
-      close ? (local ? 1 : max(fade, smoothAtlas(0.75, 0.92, c.z))) : fade * localFade
-    let alpha = strength * (model.matches.contains(id) ? 1 : 0.095)
+    let local = c.domain == nil || c.domain == n.domain
+    var alpha: CGFloat = local ? 1 : 1 - smoothAtlas(0.27, 0.5, c.z)
+    var nearby = false
+    if !selected, c.isTopic, let key = c.choice {
+      if c.focusAnnotations, let q = layout.context[key]?[id],
+        model.layers.links || n.domain == c.domain
+      {
+        nearby = true
+        point = q
+        alpha = c.visibility(linked: true)
+      } else {
+        alpha *= c.visibility(linked: layout.context[key]?[id] != nil)
+      }
+    }
     guard alpha > 0.008 else { return nil }
-    let world = projected(id, c)
-    let p = c.screen(world, bounds.size)
-    let active = selected ? transition : 0
-    let leafSize: CGFloat = 4 + 29 * d + active * (39 - 15 * d)
-    let base: CGFloat = root ? 100 + 28 * d : branch ? 7 + 79 * d : leafSize
-    let emerge = smoothAtlas(0.76, 0.96, c.z)
-    let size = close ? base + ((selected ? 149 : 111) - base) * (selected ? s : emerge) : base
+    let p = c.screen(point, viewport)
+    guard bounds.insetBy(dx: -170, dy: -210).contains(p) else { return nil }
+    let d = c.d
+    let focus: CGFloat = selected ? c.s : 0
+    let size: CGFloat
+    if nearby {
+      size = 72
+    } else if root {
+      size = min(80, 358 * c.z) + 12 * d
+    } else if branch {
+      size = 7 + 61 * d
+    } else {
+      size = 4 + 32 * d + 84 * focus
+    }
     let art: CGFloat =
-      root
+      nearby || root ? 1 : branch ? smoothAtlas(0.30, 0.48, c.z) : smoothAtlas(0.14, 0.56, focus)
+    let icon: CGFloat = n.leaf && !nearby ? smoothAtlas(0.34, 0.51, c.z) * (1 - art) : 0
+    let highlighted = c.highlight == id && !nearby
+    let pill = branch && !nearby
+    let extra =
+      n.leaf && !nearby && focus == 0
+      && (model.layers.labels || c.choice == n.parent || (!c.isTopic && c.z > 0.77))
+    let caption: CGFloat =
+      nearby || root
       ? 1
       : branch
-        ? smoothAtlas(0.33, 0.55, c.z) : max(active, close ? smoothAtlas(0.82, 0.91, c.z) : 0)
-    let icon: CGFloat = n.leaf ? (1 - art) * smoothAtlas(0.38, 0.54, c.z) : 0
-    let pill = branch && s < 0.5
-    var caption: CGFloat = root || branch ? 1 : max(active, close ? smoothAtlas(0.87, 0.96, c.z) : 0)
-    if branch && d < 1 {
-      let rowRadius = (4 + 29 * d) / 2
-      let minY = (g.children[id] ?? []).map { child in
-        c.screen(projected(child, c), bounds.size).y - rowRadius
-      }.min() ?? p.y
-      caption = c.branchLabelAlpha(clearance: minY - p.y - size / 2)
-    }
-    let extra = model.layers.labels && n.leaf && !selected && d > 0.95 && s < 0.3
-    if extra { caption = 1 }
-    let font: CGFloat =
-      extra
-      ? 10 : selected ? 12 + 2 * d + 7 * s : root && local ? 18 + 4 * d : branch ? 15 + 2 * s : 17
-    var text: NSAttributedString?
+        ? smoothAtlas(0.42, 0.54, c.z)
+        : extra ? smoothAtlas(0.52, 0.65, c.z) : smoothAtlas(0.4, 0.8, focus)
     var box = CGRect.null
+    var text: NSAttributedString?
     if caption > 0.01 {
-      let maxWidth: CGFloat =
-        extra ? 46 : selected ? 84 + 46 * d + 166 * s : root ? 172 : branch ? 154 : 186
-      let key = id + "#\(Int(font.rounded()))#\(selected)#\(extra)"
+      let base: CGFloat = extra ? 12 : nearby ? 15 : root ? 17 + 2 * d : branch ? 16 : 19
+      let font = min(
+        base * 1.23,
+        max(base, UIFontMetrics.default.scaledValue(for: base, compatibleWith: traitCollection))
+      ).rounded()
+      let width: CGFloat =
+        extra
+        ? 74
+        : nearby
+          ? min(183, viewport.width * 0.42)
+          : root ? 148 : branch ? 146 : min(340, viewport.width - 32)
+      let key = "\(id)-\(Int(font))-\(highlighted)-\(Int(width))"
       if let cached = texts[key] {
         text = cached
       } else {
-        let title = extra ? String(n.title.prefix(6)) + (n.title.count > 6 ? "…" : "") : n.title
-        var f = UIFont.systemFont(ofSize: font.rounded(), weight: .semibold)
-        let w = (title as NSString).size(withAttributes: [.font: f]).width
-        if w > maxWidth { f = f.withSize(f.pointSize * maxWidth / w) }
-        text = NSAttributedString(
-          string: title,
+        var f = UIFont.systemFont(ofSize: font, weight: extra ? .medium : .semibold)
+        let w = (n.title as NSString).size(withAttributes: [.font: f]).width
+        if w > width {
+          if extra {
+            return MapGlyph(
+              n: n, at: p, diameter: size, alpha: alpha, art: art, icon: icon, label: .null,
+              text: nil, caption: 0, selected: false, pill: false)
+          }
+          f = f.withSize(f.pointSize * width / w)
+        }
+        let title = NSAttributedString(
+          string: n.title,
           attributes: [
-            .font: f, .foregroundColor: selected ? orange : UIColor(white: 0.96, alpha: 1),
+            .font: f, .foregroundColor: highlighted ? orange : UIColor(white: 0.96, alpha: 1),
           ])
-        texts[key] = text
+        texts[key] = title
+        text = title
       }
-      let m = text!.size()
-      box = p.moved(0, size / 2 + m.height / 2 + (selected ? 9 : pill ? 6 : 2)).box(
-        ceil(m.width), ceil(m.height))
+      if let m = text?.size() {
+        box = p.moved(0, size / 2 + m.height / 2 + (selected && focus > 0 ? 10 : pill ? 8 : 3)).box(
+          ceil(m.width), ceil(m.height))
+      }
     }
     return MapGlyph(
       n: n, at: p, diameter: size, alpha: alpha, art: art, icon: icon, label: box, text: text,
-      caption: caption, selected: selected, pill: pill)
+      caption: caption, selected: selected && focus > 0.40, pill: pill)
+  }
+  private func visibleGlyphs() -> [MapGlyph] {
+    var items = g.nodes.compactMap { glyph($0) }
+    let scope = CGRect(x: bounds.maxX - 64, y: bounds.maxY - 54, width: 56, height: 54)
+    var reserved = [scope]
+    let order = items.indices.sorted { a, b in
+      let v = items[a]
+      let w = items[b]
+      if v.n.id == camera.choice { return w.n.id != v.n.id }
+      if w.n.id == camera.choice { return false }
+      return v.diameter * v.alpha > w.diameter * w.alpha
+    }
+    var hidden = Set<Int>()
+    for i in order {
+      let v = items[i]
+      let frame = v.image.insetBy(dx: -2, dy: -2)
+      if !v.selected && reserved.dropFirst().contains(where: { $0.intersects(frame) }) {
+        hidden.insert(i)
+        continue
+      }
+      reserved.append(frame)
+      guard !v.label.isNull else { continue }
+      let label = v.label.insetBy(dx: v.pill ? -12 : -3, dy: v.pill ? -5 : -1)
+      if !bounds.contains(label) || reserved.dropLast().contains(where: { $0.intersects(label) })
+        || (v.n.leaf && !v.selected && v.diameter < 45
+          && items.contains(where: {
+            $0.n.id != v.n.id && $0.image.insetBy(dx: -4, dy: -5).intersects(label)
+          }))
+      {
+        items[i].text = nil
+        items[i].label = .null
+      } else {
+        reserved.append(label)
+      }
+    }
+    return items.indices.compactMap { hidden.contains($0) ? nil : items[$0] }
   }
   private func connections(_ ctx: CGContext, _ items: [String: MapGlyph]) {
     let c = camera
-    let d = c.d
-    let s = c.s
-    let parent = g.byID[c.selected]?.parent
-    let key = c.domain + "/" + c.selected
-    let start = c.screen(.zero, bounds.size)
-    if c.z != routeScale || key != routeLayout || bounds.size != routeSize || source != nil {
-      routes.removeAll(keepingCapacity: true)
-      routeScale = source == nil ? c.z : -1
-      routeOrigin = start
-      routeLayout = key
-      routeSize = bounds.size
-    }
-    let dx = start.x - routeOrigin.x
-    let dy = start.y - routeOrigin.y
-    func path(
-      _ a: String, _ b: String, _ opacity: CGFloat, active: Bool = false, dashed: Bool = false,
-      vertical: Bool = true
+    ctx.saveGState()
+    defer { ctx.restoreGState() }
+    ctx.setLineJoin(.round)
+    ctx.setLineCap(.round)
+    func wire(
+      _ a: MapGlyph, _ b: MapGlyph, secondary: Bool = false, active: Bool = false,
+      main: Bool = false
     ) {
-      guard let u = items[a], let v = items[b], opacity > 0.005 else { return }
-      let x = u.at
-      let y = v.at
-      guard
-        CGRect(origin: x, size: .zero).union(CGRect(origin: y, size: .zero)).insetBy(dx: -1, dy: -1)
-          .intersects(bounds)
-      else { return }
-      let edgeID = a + "/" + b
-      if routes[edgeID] == nil {
-        let mid = x.towards(y, 0.5)
-        var bus = mid.y
-        if v.n.leaf && u.n.kind == .branch && !dashed {
-          let spacing = (bounds.height - c.panel - 12) * 0.14
-          bus = mid.y + (x.y + spacing - mid.y) * d
-        }
-        if a == c.selected { bus = x.y + (y.y - x.y) * (y.y > x.y ? 0.632 : 0.49) }
-        if u.n.kind == .domain && v.n.kind == .branch && d > 0 {
-          bus = mid.y + (x.y + (bounds.height - c.panel - 12) * 0.141 - mid.y) * d
-        }
-        let axis: CGFloat = vertical ? 1 : d
-        let lane = mid.x + (x.x - mid.x) * axis
-        let turn = x.y + (bus - x.y) * axis
-        let end = y.y + (bus - y.y) * axis
-        let m = CGPoint(x: lane, y: turn)
-        let t = CGPoint(x: y.x, y: end)
-        var steps = [x, CGPoint(x: x.x, y: turn), m, CGPoint(x: lane, y: end), t, y]
-        if active && b == c.selected && g.children[c.domain]?.last != a {
-          let edge: CGFloat = a == g.children[c.domain]?.first ? -1 : 1
-          let rail = mid.x + (x.x + edge * bounds.width * 0.218 - mid.x) * d
-          let y1 = x.y + (bounds.height - c.panel - 12) * 0.14 * d
-          steps = [x, CGPoint(x: x.x, y: y1), CGPoint(x: rail, y: y1), CGPoint(x: rail, y: y.y), y]
-        }
-        routes[edgeID] = steps.map { $0.moved(-dx, -dy) }
+      let alpha = min(a.alpha, b.alpha)
+      guard alpha > 0.03 else { return }
+      let top = a.at.y < b.at.y ? a : b
+      let bottom = a.at.y < b.at.y ? b : a
+      let x = top.at.x
+      let y = bottom.at.x
+      let start =
+        max(top.image.maxY, top.label.isNull ? top.image.maxY : top.label.maxY + (top.pill ? 5 : 0))
+        + 3
+      let end = bottom.image.minY - 3
+      let path: [CGPoint]
+      if main {
+        let dir: CGFloat = a.at.x < b.at.x ? 1 : -1
+        let p = a.at.moved(dir * (a.diameter / 2 + 3), 0)
+        let q = b.at.moved(-dir * (b.diameter / 2 + 3), 0)
+        if abs(a.at.x - b.at.x) < a.diameter { return }
+        let mid =
+          a.n.id == "career" ? a.at.x + dir * (b.at.y > a.at.y ? 360 : 119) * c.z : (p.x + q.x) / 2
+        path = [p, CGPoint(x: mid, y: p.y), CGPoint(x: mid, y: q.y), q]
+      } else if !c.focusAnnotations && top.n.kind == .branch && bottom.n.leaf
+        && top.n.id == bottom.n.parent,
+        let firstID = g.children[top.n.id]?.first, let pos = layout.points[firstID],
+        bottom.at.y - c.screen(pos, viewport).y > 10
+      {
+        // Route the second row through the gap between the first row's symbols.
+        let first = c.screen(pos, viewport)
+        let cols = ((g.children[top.n.id]?.count ?? 1) + 1) / 2
+        let gap = cols.isMultiple(of: 2) ? x : x + (x < bounds.midX ? 1 : -1) * 42.5 * c.z
+        let rail = start + max(0, (first.y - bottom.diameter / 2 - 3 - start) * 0.46)
+        let mid = (first.y + bottom.at.y) / 2
+        path = [
+          CGPoint(x: x, y: start), CGPoint(x: x, y: rail), CGPoint(x: gap, y: rail),
+          CGPoint(x: gap, y: mid), CGPoint(x: y, y: mid), CGPoint(x: y, y: end),
+        ]
+      } else if start < end {
+        let mid = start + (end - start) * 0.46
+        path = [
+          CGPoint(x: x, y: start), CGPoint(x: x, y: mid), CGPoint(x: y, y: mid),
+          CGPoint(x: y, y: end),
+        ]
+      } else if abs(x - y) > 18 && top.n.kind == .domain {
+        let first = top.image.maxY - 4
+        path = [CGPoint(x: x, y: first), CGPoint(x: y, y: first), CGPoint(x: y, y: end)]
+      } else {
+        return
       }
-      guard let route = routes[edgeID], route.count >= 4 else { return }
-      let m = route[2].moved(dx, dy)
-      let t = route[route.count - 2].moved(dx, dy)
-      ctx.setAlpha(min(u.alpha, v.alpha) * opacity)
-      let color = active ? orange : line
-      ctx.setStrokeColor(color.cgColor)
-      ctx.setFillColor(color.cgColor)
-      ctx.setLineWidth(active ? 1.65 : dashed ? 0.8 : 0.86)
-      if dashed { ctx.setLineDash(phase: 0, lengths: [4, 3]) }
-      ctx.saveGState()
-      ctx.translateBy(x: dx, y: dy)
-      ctx.addLines(between: route)
+      ctx.setLineDash(phase: 0, lengths: secondary ? [4, 5] : [])
+      ctx.setLineWidth(active ? 1.65 : main ? 1.25 : b.n.leaf ? 0.8 : 1.05)
+      ctx.setStrokeColor((active ? orange : line).cgColor)
+      ctx.setAlpha(alpha * (active ? 1 : main ? 0.78 : b.n.leaf ? 0.53 : 0.79))
+      ctx.addLines(between: path)
       ctx.strokePath()
-      ctx.restoreGState()
-      if dashed { ctx.setLineDash(phase: 0, lengths: []) }
-      if !v.n.leaf || dashed || active { ctx.fill(t.box(3.6, 3.6)) }
       #if DEBUG
         wires += 1
         if model.ports {
-          ctx.setFillColor(UIColor.cyan.cgColor)
-          ctx.fill(m.box(5, 5))
-          ctx.fill(t.box(5, 5))
+          for p in [path.first!, path.last!] {
+            ctx.setFillColor(UIColor.systemPink.cgColor)
+            ctx.fillEllipse(in: p.box(5, 5))
+          }
         }
       #endif
     }
-    if model.layers.links {
-      for id in ["look", "style", "fitness", "social"] { path("career", id, 0.8 * (1 - d)) }
+    if c.isTopic, c.focusAnnotations, let key = c.choice, let hub = items[key] {
+      for id in layout.neighbours[key] ?? [] {
+        if let n = items[id] {
+          wire(hub, n, secondary: id != hub.n.parent, active: id == hub.n.parent)
+        }
+      }
+      return
     }
-    for item in glyphs where item.n.kind != .domain {
-      let n = item.n
-      let vertical = abs((layout.overview[n.id]?.x ?? 0) - (layout.overview[n.parent]?.x ?? 0)) < 1
-      if n.id != c.selected { path(n.parent, n.id, 0.76 * (1 - s), vertical: vertical) }
-    }
-    if let parent {
-      path(c.domain, parent, (1 - s) * transition, active: true, vertical: false)
-      path(parent, c.selected, (1 - s) * transition, active: true, vertical: false)
-      for id in layout.nearby {
-        path(c.selected, id, s, active: id == parent, dashed: id != parent)
+    if model.layers.links && c.z < 0.49 {
+      for (a, b) in layout.links {
+        if let first = items[a], let last = items[b], abs(first.at.y - last.at.y) < 1200 * c.z {
+          wire(first, last, secondary: true, main: true)
+        }
       }
     }
-    ctx.setAlpha(1)
+    for v in glyphs where v.n.kind != .domain {
+      guard let a = items[v.n.parent] else { continue }
+      let chosen =
+        c.highlight == v.n.id
+        || (c.level == .atlas && c.highlight == v.n.domain
+          && (c.last == v.n.id || g.byID[c.last]?.parent == v.n.id))
+      wire(a, v, active: chosen)
+    }
   }
+
+  private static let narrow: Set<String> = [
+    "styl-sneakers", "wyglad-pomada", "kariera-laptop", "forma-hantel", "forma-mata",
+    "wyglad-obiektyw", "wyglad-wlosy", "styl-jeansy",
+  ]
   private func paint(_ v: MapGlyph, _ ctx: CGContext) {
     let p = v.at
     let r = v.image
@@ -590,19 +599,21 @@ final class SkillMap: UIView {
     ctx.setAlpha(v.alpha)
     if v.art > 0.01 {
       let id = n.art
-      if let image = skillArt(id) {
+      if let image = skillArt(id, compact: n.kind != .domain && size <= 76) {
         ctx.setAlpha(v.alpha * v.art)
-        let scale = size / max(image.size.width, image.size.height)
+        // 2A drawings occupy ~61–76% of their canvas. The three dedicated
+        // Atlas images already fill ~90%. Keep the same optical footprint.
+        let optical: CGFloat = id.hasPrefix("atlas-") ? 1 : Self.narrow.contains(id) ? 1.30 : 1.19
+        let scale = size * optical / max(image.size.width, image.size.height)
         let frame = p.box(image.size.width * scale, image.size.height * scale)
-        let swap = n.id == "sales" ? smoothAtlas(0.77, 0.91, camera.z) : 0
         ctx.setAlpha(1)
-        image.draw(in: frame, blendMode: .normal, alpha: v.alpha * v.art * (1 - swap))
-        if swap > 0 {
-          skillArt("atlas-case")?.draw(in: r, blendMode: .normal, alpha: v.alpha * swap)
-        }
+        image.draw(in: frame, blendMode: .normal, alpha: v.alpha * v.art)
+      } else {
+        prepareSymbol(n.symbol)
+        symbols[n.symbol]?.draw(in: r.insetBy(dx: size * 0.2, dy: size * 0.2))
       }
     }
-    if v.art + v.icon < 1 && size < 22 {
+    if v.art + v.icon < 1 && size < 32 {
       ctx.setAlpha(v.alpha * (1 - v.art - v.icon))
       ctx.setFillColor(line.cgColor)
       if n.kind == .branch {
@@ -671,7 +682,7 @@ final class SkillMap: UIView {
     #endif
   }
   override func draw(_ rect: CGRect) {
-    guard let ctx = UIGraphicsGetCurrentContext(), layout != nil else { return }
+    guard let ctx = UIGraphicsGetCurrentContext() else { return }
     #if DEBUG
       let start = CACurrentMediaTime()
       wires = 0
@@ -679,10 +690,10 @@ final class SkillMap: UIView {
     ctx.setFillColor(ink.cgColor)
     ctx.fill(bounds)
     let c = camera
-    ctx.interpolationQuality = display == nil ? .high : .medium
-    ctx.clip(to: CGRect(x: 0, y: 0, width: bounds.width, height: bounds.height - c.panel - 6))
+    ctx.interpolationQuality = display == nil && !touching ? .high : .medium
+
     if model.layers.grid { grid(ctx) }
-    glyphs = g.nodes.compactMap { glyph($0) }
+    glyphs = visibleGlyphs()
     let items = Dictionary(uniqueKeysWithValues: glyphs.map { ($0.n.id, $0) })
     connections(ctx, items)
     for v in glyphs where v.diameter > 10 && bounds.intersects(v.hit) {
@@ -692,11 +703,11 @@ final class SkillMap: UIView {
       if !v.label.isNull { ctx.fill(v.label.insetBy(dx: -5, dy: -3)) }
     }
     for v in glyphs where !v.selected { paint(v, ctx) }
-    if let selected = items[c.selected] { paint(selected, ctx) }
+    if let key = c.choice, let selected = items[key], selected.selected { paint(selected, ctx) }
     ctx.setAlpha(1)
-    if display == nil {
+    if display == nil && !touching {
       accessibilityElements = glyphs.filter {
-        $0.alpha > 0.4 && bounds.contains($0.at) && (c.level != .atlas || $0.n.kind == .domain)
+        eligible($0)
       }.map { v in
         let el = VoiceNode(accessibilityContainer: self)
         el.accessibilityLabel = v.n.title
@@ -708,8 +719,8 @@ final class SkillMap: UIView {
               separator: ",")
           }
         #endif
-        el.accessibilityTraits = v.selected ? [.selected, .button] : .button
-        el.accessibilityFrameInContainerSpace = v.hit
+        el.accessibilityTraits = c.presented.id == v.n.id ? [.selected, .button] : .button
+        el.accessibilityFrameInContainerSpace = v.hit.intersection(bounds)
         el.activate = { [weak self] in self?.activate(v.n.id) }
         return el
       }
@@ -717,7 +728,9 @@ final class SkillMap: UIView {
     #if DEBUG
       visible = glyphs.filter { bounds.intersects($0.image) }.count
       drawMS = (CACurrentMediaTime() - start) * 1000
-      if display != nil && ProcessInfo.processInfo.environment["ASCEND_TEST_SESSION"] != nil {
+      if (display != nil || touching)
+        && ProcessInfo.processInfo.environment["ASCEND_TEST_SESSION"] != nil
+      {
         samples.append(drawMS)
         if samples.count > 600 { samples.removeFirst(300) }
       }

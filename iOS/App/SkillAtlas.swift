@@ -4,7 +4,6 @@ enum MapSheet: Identifiable, Equatable {
   case search, layers
   case detail(String)
   case list(String)
-  case track(String)
   var id: String { String(describing: self) }
 }
 @MainActor final class AtlasController: ObservableObject {
@@ -15,9 +14,18 @@ enum MapSheet: Identifiable, Equatable {
   @Published var muted = false
   @Published var matches = Set<String>()
   @Published var progress = [String: SkillProgress]()
-  @Published var layers = MapLayers() { didSet { refresh() } }
+  @Published var layers = MapLayers() {
+    didSet {
+      if visible {
+        refresh()
+        save(canvas?.camera ?? snapshot)
+      }
+    }
+  }
   var recommendations = Set<String>()
-  var storage = "ascend.atlas.v1"
+  var visible = false
+  var needsFit = true
+  var storage = "ascend.atlas.v2"
   var initialSheet: MapSheet?
   #if DEBUG
     @Published var boxes = false { didSet { canvas?.setNeedsDisplay() } }
@@ -33,8 +41,9 @@ enum MapSheet: Identifiable, Equatable {
       }
       if env["ASCEND_DAY_PREVIEW"] != nil, let scale = env["ATLAS_ZOOM"].flatMap(Double.init) {
         let id = env["ATLAS_NODE"] ?? "price"
-        if let n = graph.byID[id], n.leaf {
-          snapshot = SkillCamera(z: scale, domain: n.domain, selected: id, last: id)
+        if let n = graph.byID[id] {
+          snapshot.select(scale < 0.37 ? nil : scale < 0.70 ? n.domain : id)
+          snapshot.z = scale
           switch env["ATLAS_SHEET"] {
           case "detail": initialSheet = .detail(id)
           case "layers": initialSheet = .layers
@@ -47,7 +56,14 @@ enum MapSheet: Identifiable, Equatable {
         }
       }
     #endif
-    snapshot = SkillCamera.restore(UserDefaults.standard.data(forKey: storage))
+    if let data = UserDefaults.standard.data(forKey: storage) {
+      snapshot = SkillCamera.restore(data)
+      needsFit = snapshot == SkillCamera()
+    } else {
+      snapshot = SkillCamera.migrate(
+        UserDefaults.standard.data(
+          forKey: storage.replacingOccurrences(of: "atlas.v2", with: "atlas.v1")))
+    }
     layers = snapshot.layers
   }
   func update(_ j: Journal, _ p: ProgressData, _ catalog: Catalog) {
@@ -63,9 +79,11 @@ enum MapSheet: Identifiable, Equatable {
         ids.formUnion([n.id, n.parent, n.domain])
       }
     }
-    matches = ids
+    if matches != ids { matches = ids }
+    if let map = canvas, let id = map.camera.choice, !ids.contains(id) {
+      map.home()
+    }
     canvas?.setNeedsDisplay()
-    save(canvas?.camera ?? snapshot)
   }
   func save(_ c: SkillCamera) {
     var value = c
@@ -98,7 +116,6 @@ struct SkillAtlasView: View {
   @EnvironmentObject var school: Academy
   @EnvironmentObject var player: Player
   @Environment(\.scenePhase) var phase
-  @Environment(\.accessibilityReduceMotion) var reduced
   private func sync() { model.update(school.journal, player.data, school.catalog) }
   private func follow() {
     guard let id = player.skillTarget, model.canvas != nil else { return }
@@ -121,7 +138,7 @@ struct SkillAtlasView: View {
         }
         .accessibilityLabel("Warstwy mapy").accessibilityIdentifier("atlas-layers")
       }
-      ZStack(alignment: .bottom) {
+      ZStack(alignment: .bottomTrailing) {
         LiveAtlas(model: model).frame(maxWidth: .infinity, maxHeight: .infinity)
         VStack(alignment: .trailing, spacing: 9) {
           if model.matches.isEmpty {
@@ -142,12 +159,13 @@ struct SkillAtlasView: View {
                 Button(n.title) { model.focus(n.id) }
               }
             }
-          panel.opacity(model.muted ? 0.62 : 1)
+
         }.padding(.horizontal, 16).padding(.bottom, 5)
-          .animation(reduced ? nil : .easeInOut(duration: 0.23), value: model.snapshot.level)
       }
+      panel.opacity(model.muted ? 0.7 : 1).padding(.horizontal, 16).padding(.vertical, 6)
     }.background(DS.rgb(0x08090A)).toolbar(.hidden, for: .navigationBar)
       .onAppear {
+        model.visible = true
         sync()
         if let s = model.initialSheet {
           model.sheet = s
@@ -156,9 +174,16 @@ struct SkillAtlasView: View {
         DispatchQueue.main.async { follow() }
       }
       .onChange(of: player.skillTarget) { _, _ in follow() }
-      .onReceive(school.$journal) { model.update($0, player.data, school.catalog) }
-      .onReceive(player.$data) { model.update(school.journal, $0, school.catalog) }
-      .onDisappear { model.canvas?.settle() }
+      .onReceive(school.$journal) {
+        if model.visible { model.update($0, player.data, school.catalog) }
+      }
+      .onReceive(player.$data) {
+        if model.visible { model.update(school.journal, $0, school.catalog) }
+      }
+      .onDisappear {
+        model.visible = false
+        model.canvas?.stop()
+      }
       .onChange(of: phase) { _, v in if v != .active { model.canvas?.settle() } }
       .sheet(item: $model.sheet) { item in
         NavigationStack {
@@ -168,10 +193,6 @@ struct SkillAtlasView: View {
             case .list(let key): SkillSearch(model: model, parent: key)
             case .layers: AtlasLayers(model: model)
             case .detail(let id): SkillDetail(model: model, n: model.graph[id])
-            case .track(let id):
-              if let path = school.catalog.tracks.first(where: { $0.id == id }) {
-                Curriculum(t: path)
-              }
             }
           }.toolbar {
             ToolbarItem(placement: .confirmationAction) {
@@ -187,65 +208,63 @@ struct SkillAtlasView: View {
     return String(total)
       + (total == 1 ? " obszar" : (2...4).contains(total) ? " obszary" : " obszarów")
   }
+  private func status(_ n: Skill) -> String {
+    if !n.leaf {
+      let count = model.graph.nodes.filter { $0.leaf && ($0.domain == n.id || $0.parent == n.id) }
+        .count
+      let topics = atlasCount(count, "temat", "tematy", "tematów")
+      guard n.kind == .domain else { return topics }
+      return atlasCount(
+        model.graph.children[n.id]?.count ?? 0, "podkategoria", "podkategorie", "podkategorii")
+        + " · " + topics
+    }
+    guard let p = model.progress[n.id], p.count > 0 else {
+      return n.topics.isEmpty ? "Mapa wiedzy" : "Misje i praktyka"
+    }
+    let minutes = school.catalog.courses.filter { n.courses.contains($0.id) }.reduce(0) {
+      $0 + $1.minutes
+    }
+    return "Ukończone kursy \(p.finished)/\(p.count)" + (minutes > 0 ? " · \(minutes) min" : "")
+  }
   @ViewBuilder private var panel: some View {
-    let c = model.snapshot
     let g = model.graph
-    let isSkill = c.level == .detail && !c.selected.isEmpty
-    let n = g[isSkill ? c.selected : c.branch.isEmpty ? c.domain : c.branch]
-    let t = school.catalog.tracks.first { $0.id == SkillGraph.tracks[c.domain] }
-    let radius: CGFloat = c.level == .atlas ? 16 : 22
     Group {
-      if c.level != .atlas && !model.matches.contains(n.id) {
-        Button("Pokaż pasujące obszary") { model.canvas?.home() }.frame(
-          maxWidth: .infinity, minHeight: 52)
-      } else if c.level == .atlas {
+      if let id = model.snapshot.presented.id, let n = g.byID[id] {
+        if model.matches.contains(id) {
+          Button {
+            model.sheet = n.leaf ? .detail(id) : .list(id)
+          } label: {
+            HStack(spacing: 14) {
+              VStack(alignment: .leading, spacing: 4) {
+                if n.kind != .domain {
+                  Text((g[n.domain].title + (n.leaf ? " · " + g[n.parent].title : "")).uppercased())
+                    .font(.caption.weight(.bold)).tracking(1.3).foregroundStyle(DS.detail)
+                }
+                Text(n.title).font(.title3.bold()).fixedSize(horizontal: false, vertical: true)
+                Text(status(n)).font(.subheadline).foregroundStyle(DS.detail)
+                if n.leaf, let ratio = model.progress[id]?.fraction {
+                  ProgressView(value: ratio).tint(DS.accent).padding(.top, 3)
+                }
+              }.frame(maxWidth: .infinity, alignment: .leading)
+              Image(systemName: "arrow.right").font(.title3.weight(.semibold)).foregroundStyle(
+                .black
+              )
+              .frame(width: 46, height: 46).background(DS.accent, in: Circle())
+            }.padding(.horizontal, 18).padding(.vertical, 10).frame(minHeight: n.leaf ? 104 : 80)
+              .contentShape(Rectangle())
+          }.buttonStyle(.plain).accessibilityIdentifier("atlas-open")
+        } else {
+          Button("Pokaż pasujące obszary") { model.canvas?.home() }.frame(
+            maxWidth: .infinity, minHeight: 52)
+        }
+      } else {
         HStack {
           Text("Cała mapa").font(.headline)
           Spacer()
           Text(areaCount).foregroundStyle(DS.detail)
-        }
-        .padding(.horizontal, 18).frame(minHeight: 48)
-      } else {
-        Button {
-          if isSkill {
-            model.sheet = .detail(n.id)
-          } else if let t, c.branch.isEmpty {
-            model.sheet = .track(t.id)
-          } else {
-            model.sheet = .list(n.id)
-          }
-        } label: {
-          HStack(spacing: 14) {
-            VStack(alignment: .leading, spacing: isSkill ? 5 : 3) {
-              Text(g[c.domain].title.uppercased()).font(.caption.weight(.bold)).tracking(1.7)
-                .foregroundStyle(DS.detail)
-              Text(isSkill || !c.branch.isEmpty ? n.title : t?.title ?? n.title)
-                .font(isSkill ? .title2.bold() : .title3.bold()).fixedSize(
-                  horizontal: false, vertical: true)
-              if isSkill, let p = model.progress[n.id] {
-                if let ratio = p.fraction {
-                  Text("\(p.finished) z \(p.count) kursów").font(.subheadline).foregroundStyle(
-                    DS.detail)
-                  HStack(spacing: 14) {
-                    ProgressView(value: ratio).tint(DS.accent)
-                    Text(ratio, format: .percent.precision(.fractionLength(0))).font(
-                      .subheadline.weight(.semibold))
-                  }
-                } else {
-                  Text(n.topics.isEmpty ? "Mapa wiedzy" : "Misje i praktyka").font(.subheadline)
-                    .foregroundStyle(DS.detail)
-                }
-              }
-            }.frame(maxWidth: .infinity, alignment: .leading)
-            Image(systemName: "arrow.right").font(.title3.weight(.semibold)).foregroundStyle(.black)
-              .frame(width: 46, height: 46).background(DS.accent, in: Circle())
-          }.padding(.horizontal, 18).padding(.vertical, 10).frame(minHeight: isSkill ? 132 : 76)
-            .contentShape(Rectangle())
-        }.buttonStyle(.plain).accessibilityIdentifier("atlas-open")
+        }.padding(.horizontal, 18).frame(minHeight: 48)
       }
-    }.foregroundStyle(DS.text).background(
-      DS.rgb(0x141416), in: RoundedRectangle(cornerRadius: radius)
-    )
-    .overlay(RoundedRectangle(cornerRadius: radius).stroke(.white.opacity(0.16)))
+    }.foregroundStyle(DS.text).background(DS.secondary, in: RoundedRectangle(cornerRadius: 20))
+      .overlay(RoundedRectangle(cornerRadius: 20).stroke(.white.opacity(0.16)))
   }
 }

@@ -13,6 +13,15 @@ struct SkillSearch: View {
   }
   var body: some View {
     List {
+      if query.isEmpty,
+        let track = school.catalog.tracks.first(where: { $0.id == SkillGraph.tracks[parent] })
+      {
+        NavigationLink {
+          Curriculum(t: track)
+        } label: {
+          Label(track.title, systemImage: "books.vertical")
+        }
+      }
       ForEach(results) { n in
         Button {
           model.focus(n.id)
@@ -97,12 +106,12 @@ struct AtlasLayers: View {
             Text(String(format: "Ostatnie rysowanie %.2f ms", map.drawMS))
             Toggle("Obwiednie", isOn: $model.boxes)
             Toggle("Punkty połączeń", isOn: $model.ports)
-            Button("25% · Cała mapa") {
+            Button("Cała mapa") {
               model.sheet = nil
               map.home()
             }
-            Button("60% · Kariera") { model.focus("career") }
-            Button("100% · Obiekcje cenowe") { model.focus("price") }
+            Button("Kariera") { model.focus("career") }
+            Button("Obiekcje cenowe") { model.focus("price") }
             Button("Reset kamery") {
               model.sheet = nil
               map.reset()
