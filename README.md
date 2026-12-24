@@ -1,3 +1,44 @@
+# Ascend
+
+Plan dnia, kursy i ścieżki rozwoju. Aktualny cel projektu to **iPhone 16 Pro Max**. Projektowanie, implementacja i testy interfejsu dotyczą wyłącznie tego modelu. Obsługę pozostałych rozmiarów ekranu odkładamy do osobnego etapu.
+
+## Aplikacja iOS
+
+Otwórz [projekt Xcode](iOS/Ascend.xcodeproj), wybierz schemat Ascend i iPhone 16 Pro Max. Instrukcje dotyczące podpisywania i widżetów znajdziesz w [dokumentacji iOS](iOS/README.md).
+
+- [Stan wersji 2.1.1](iOS/docs/ASCEND_2_1_1_CHECKPOINT.md)
+- [System wizualny](iOS/docs/DESIGN_SYSTEM.md)
+- [Planer](iOS/docs/DAILY_PLANNER.md)
+- [Katalog kursów](iOS/docs/COURSES.md)
+
+## Historia projektu
+
+Historię odtworzono z lokalnej wersji webowej i sześciu zachowanych archiwów iOS. Daty commitów wskazują moment importu. Numer 3.0 dotyczy systemu ilustracji.
+
+| Tag | Zakres |
+| --- | --- |
+| web-mvp | Lokalna aplikacja na Maca |
+| ios-2a | Pierwszy zachowany projekt iOS, WidgetKit i ilustracje |
+| ios-blocks | Pionowe bloki w Odkrywaj |
+| illustrations-3.0 | Grafiki Retina i manifest |
+| v2.0.0 | Kursy, ścieżki, ćwiczenia i quizy |
+| v2.1.0 | Planer i wspólne komponenty |
+| v2.1.1 | Postęp, rekomendacje i poprawki interfejsu |
+
+## Testy i treści
+
+Z katalogu głównego uruchom na Macu z Xcode
+
+```sh
+bash iOS/Tests/check-learning.sh
+bash iOS/Tests/check-planner.sh
+bash iOS/Tests/check-art.sh
+```
+
+Pliki źródłowe kursów znajdują się w `learning/`. Polecenie `python3 learning/build.py` odtwarza katalog w `iOS/App/Academy/`. Do katalogu Art dołączono grafiki używane przez generator z odpowiedniego wydania aplikacji.
+
+---
+
 # Danny Ascending
 
 Prywatny sezon 01 • 21 grudnia 2026 • macOS
