@@ -39,6 +39,7 @@ targets:
       properties:
         CFBundleDisplayName: Ascend
         UILaunchScreen: {}
+        CADisableMinimumFrameDurationOnPhone: true
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         UIApplicationSceneManifest:
           UIApplicationSupportsMultipleScenes: false

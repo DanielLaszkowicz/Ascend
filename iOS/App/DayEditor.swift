@@ -109,6 +109,9 @@ struct TaskEditor:View {
                 if existing || t.exercise {
                     Section {
                         LabeledContent("Źródło",value:t.source)
+                        if let n=SkillGraph.shared.byID[t.skillID ?? ""] ?? SkillGraph.shared.nodes.first(where:{$0.leaf && $0.courses.contains(t.course)}) {
+                            Button("Pokaż na mapie · "+n.title){dismiss();player.showSkill(n.id)}.accessibilityIdentifier("task-map")
+                        }
                         if !t.notes.isEmpty {Text(t.notes).lineSpacing(4)}
                         if let c=school.catalog.courses.first(where:{$0.id==t.course}) {
                             NavigationLink{CourseReader(c:c,resume:true)}label:{Label(c.title,systemImage:"book")}

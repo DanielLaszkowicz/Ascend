@@ -17,10 +17,16 @@ struct AscendApp: App {
     }
 }
 @MainActor final class Player:ObservableObject {
+    @Published var skillTarget:String?
+    func showSkill(_ id:String){
+        path=[]
+        skillTarget=id
+        tab=1
+    }
     @Published var data=ProgressData()
     @Published var issue:String?
     #if DEBUG
-    @Published var tab=ProcessInfo.processInfo.arguments.contains("-DiscoverPreview") ? 3:0
+    @Published var tab=ProcessInfo.processInfo.arguments.contains("-AtlasPreview") ? 1:ProcessInfo.processInfo.arguments.contains("-DiscoverPreview") ? 3:0
     #else
     @Published var tab=0
     #endif
@@ -54,7 +60,7 @@ struct Root:View {
             NavigationStack{TodayScreen()}.tag(0).tabItem{Label("Dzisiaj",systemImage:"house")}
             NavigationStack{Discover()}.tag(3).tabItem{Label("Odkrywaj",systemImage:"safari")}
             NavigationStack(path:$player.path){
-                Summit().navigationDestination(for:Int.self){ id in
+                SkillAtlasView().navigationDestination(for:Int.self){ id in
                     if let topic=Atlas.live.topic(id){TopicScreen(topic:topic)}
                 }
             }.tag(1).tabItem{Label("Ascend",systemImage:"mountain.2")}
@@ -203,60 +209,6 @@ struct EditorialBlock:View {
         .overlay{shape.strokeBorder(.white.opacity(0.06),lineWidth:0.7).allowsHitTesting(false)}
         .accessibilityIdentifier("article-"+c.id)
         .overlay(alignment:.topTrailing){SaveCard(card:c).font(.body).tint(.white.opacity(0.76))}
-    }
-}
-struct Summit:View {
-    @EnvironmentObject var player:Player
-    @State var chosen:Int?
-    @State var full=false
-    var body:some View {
-        let data=player.data
-        let topics=data.tasks(.live,Date()).compactMap{Atlas.live.parent($0.id)}
-        let active=topics.first{$0.id==chosen} ?? topics.first{!data.completed($0)} ?? topics.first
-        VStack(alignment:.leading,spacing:8) {
-            PageHeader(title:"Mapa rozwoju"){
-                NavigationLink{StudyHistory()}label:{Image(systemName:"book").headerIcon()}.accessibilityLabel("Postęp nauki")
-                Button{full=true}label:{Image(systemName:"square.3.layers.3d").headerIcon()}.accessibilityLabel("Wszystkie tematy")
-            }
-            Button{full=true}label:{HStack{Text(data.week(Date())==1 ? "Pierwsze wrażenie" : "Tydzień \(data.week(Date()))");Image(systemName:"chevron.down")}.font(.headline).foregroundStyle(.white)}.padding(.horizontal,20)
-            GeometryReader{g in
-                let w=g.size.width,h=g.size.height
-                ZStack {
-                    Image("Peaks").resizable().scaledToFill().frame(width:w,height:h).clipped().mask(LinearGradient(stops:[.init(color:.clear,location:0),.init(color:.black,location:0.09),.init(color:.black,location:0.85),.init(color:.clear,location:1)],startPoint:.top,endPoint:.bottom))
-                    ForEach(Array(topics.enumerated()),id:\.element.id){i,t in
-                        let x=w*CGFloat(i+1)/CGFloat(topics.count+1)+(topics.count==3 ? CGFloat(i-1)*w*0.066:0)
-                        Path{p in
-                            p.move(to:CGPoint(x:w/2,y:h*0.30))
-                            p.addCurve(to:CGPoint(x:x,y:h*0.56),control1:CGPoint(x:w/2,y:h*0.44),control2:CGPoint(x:x,y:h*0.40))
-                            p.addCurve(to:CGPoint(x:w/2,y:h*0.84),control1:CGPoint(x:x,y:h*0.73),control2:CGPoint(x:w/2,y:h*0.68))
-                        }.stroke(Color(red:1,green:0.79,blue:0.4),lineWidth:1.6)
-                        Button{chosen=t.id}label:{
-                            node(t.area=="sales" ? "mic" : t.area=="style" ? "hanger" : t.area=="face" ? "camera" : "diamond",sections.first{$0.0==t.area}?.1 ?? t.area,active?.id==t.id)
-                        }.position(x:x,y:h*0.56).accessibilityIdentifier("focus-\(t.id)")
-                    }
-                    Button{full=true}label:{node("square.3.layers.3d","Drzewo",false)}.position(x:w/2,y:h*0.30)
-                    Button{player.tab=0}label:{node("checkmark","\(topics.filter{data.completed($0)}.count)/\(topics.count) tematów",false)}.position(x:w/2,y:h*0.84)
-                }.frame(width:w,height:h)
-            }
-            if let t=active {
-                Button{player.show(t.id)}label:{
-                    HStack {
-                        VStack(alignment:.leading,spacing:5){
-                            Text(t.title).font(.system(.title,weight:.bold))
-                            Text(t.steps.first{data.done[$0.id]==nil}?.title ?? "Ukończono").font(.subheadline).foregroundStyle(.secondary)
-                        }
-                        Spacer()
-                        Image(systemName:"arrow.right").font(.title2).foregroundStyle(.black).frame(width:46,height:46).background(.orange,in:Circle())
-                    }.ascendPanel()
-                }.buttonStyle(.plain).padding(.horizontal,20).accessibilityIdentifier("star-\(t.id)")
-            }
-        }.padding(.bottom,12).toolbar(.hidden,for:.navigationBar)
-        .navigationDestination(isPresented:$full){World().toolbar(.visible,for:.navigationBar)}
-    }
-    func node(_ icon:String,_ title:String,_ lit:Bool)->some View {
-        VStack(spacing:6){Image(systemName:icon).font(.title2).foregroundStyle(lit ? Color.orange : .white);Text(title).font(.caption.bold()).lineLimit(1).minimumScaleFactor(0.65)}
-            .foregroundStyle(.white).frame(width:88,height:88).background(Color(white:0.045),in:Circle())
-            .overlay(Circle().stroke(lit ? Color.orange : .gray,lineWidth:2)).shadow(color:lit ? .orange:.black,radius:lit ? 13:4)
     }
 }
 struct SaveCard:View {

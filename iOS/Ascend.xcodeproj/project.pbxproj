@@ -19,6 +19,11 @@
 		1C7DBFEDAD834226989BA6F7 /* DayEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C047797F1A14DC1B5A24DD8 /* DayEditor.swift */; };
 		3FF1057DE9424112B8B476B8 /* Planner.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA1D2D5DCDE94DC28175F5D1 /* Planner.swift */; };
 		13D784E15812413C8C6C09F4 /* Today.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED95DE76FEE241ACA3135601 /* Today.swift */; };
+		79922327F4F546BA9B0E0ED3 /* SkillDetail.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA47FBCA27854CDA86008F82 /* SkillDetail.swift */; };
+		9C9A9FB7D5134B8290392646 /* SkillAtlas.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78927162B7E6468C83F2E390 /* SkillAtlas.swift */; };
+		B7E7C5A3B0724A98B45BF328 /* SkillMap.swift in Sources */ = {isa = PBXBuildFile; fileRef = F31E04720F8F4827A5E1F19D /* SkillMap.swift */; };
+		EA008E4472E04FC0B76EE28B /* SkillCamera.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A2041B542DA49DBBFFB0CC4 /* SkillCamera.swift */; };
+		29660E918EC144C7B4705CF7 /* Skills.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3E2AC5CC139437F81E20D8D /* Skills.swift */; };
 		123EE37C9B864E9D92A549E0 /* Design.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48F374682AC0405E98170207 /* Design.swift */; };
 		01D07B59323C4E73AD6371CD /* Lesson.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B90063F48504C569992E2A0 /* Lesson.swift */; };
 		4A9435033FD84132B6B3B7E3 /* Courses.swift in Sources */ = {isa = PBXBuildFile; fileRef = A563D11F127A4EF89556B18E /* Courses.swift */; };
@@ -84,6 +89,11 @@
 		6C047797F1A14DC1B5A24DD8 /* DayEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayEditor.swift; sourceTree = "<group>"; };
 		CA1D2D5DCDE94DC28175F5D1 /* Planner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Planner.swift; sourceTree = "<group>"; };
 		ED95DE76FEE241ACA3135601 /* Today.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Today.swift; sourceTree = "<group>"; };
+		CA47FBCA27854CDA86008F82 /* SkillDetail.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SkillDetail.swift; sourceTree = "<group>"; };
+		78927162B7E6468C83F2E390 /* SkillAtlas.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SkillAtlas.swift; sourceTree = "<group>"; };
+		F31E04720F8F4827A5E1F19D /* SkillMap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SkillMap.swift; sourceTree = "<group>"; };
+		4A2041B542DA49DBBFFB0CC4 /* SkillCamera.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SkillCamera.swift; sourceTree = "<group>"; };
+		F3E2AC5CC139437F81E20D8D /* Skills.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Skills.swift; sourceTree = "<group>"; };
 		48F374682AC0405E98170207 /* Design.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Design.swift; sourceTree = "<group>"; };
 		4B90063F48504C569992E2A0 /* Lesson.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Lesson.swift; sourceTree = "<group>"; };
 		A563D11F127A4EF89556B18E /* Courses.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Courses.swift; sourceTree = "<group>"; };
@@ -151,6 +161,11 @@
 				6C047797F1A14DC1B5A24DD8 /* DayEditor.swift */,
 				CA1D2D5DCDE94DC28175F5D1 /* Planner.swift */,
 				ED95DE76FEE241ACA3135601 /* Today.swift */,
+				CA47FBCA27854CDA86008F82 /* SkillDetail.swift */,
+				78927162B7E6468C83F2E390 /* SkillAtlas.swift */,
+				F31E04720F8F4827A5E1F19D /* SkillMap.swift */,
+				4A2041B542DA49DBBFFB0CC4 /* SkillCamera.swift */,
+				F3E2AC5CC139437F81E20D8D /* Skills.swift */,
 				48F374682AC0405E98170207 /* Design.swift */,
 				4B90063F48504C569992E2A0 /* Lesson.swift */,
 				A563D11F127A4EF89556B18E /* Courses.swift */,
@@ -324,6 +339,11 @@
 				1C7DBFEDAD834226989BA6F7 /* DayEditor.swift in Sources */,
 				3FF1057DE9424112B8B476B8 /* Planner.swift in Sources */,
 				13D784E15812413C8C6C09F4 /* Today.swift in Sources */,
+				79922327F4F546BA9B0E0ED3 /* SkillDetail.swift in Sources */,
+				9C9A9FB7D5134B8290392646 /* SkillAtlas.swift in Sources */,
+				B7E7C5A3B0724A98B45BF328 /* SkillMap.swift in Sources */,
+				EA008E4472E04FC0B76EE28B /* SkillCamera.swift in Sources */,
+				29660E918EC144C7B4705CF7 /* Skills.swift in Sources */,
 				123EE37C9B864E9D92A549E0 /* Design.swift in Sources */,
 				01D07B59323C4E73AD6371CD /* Lesson.swift in Sources */,
 				4A9435033FD84132B6B3B7E3 /* Courses.swift in Sources */,

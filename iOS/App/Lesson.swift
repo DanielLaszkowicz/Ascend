@@ -47,6 +47,7 @@ struct CourseReader:View {
     }
 }
 private struct ReadingPage:View {
+    @EnvironmentObject var player:Player
     @EnvironmentObject var school:Academy
     @Environment(\.accessibilityReduceMotion) var reduceMotion
     @Environment(\.scenePhase) var phase
@@ -238,6 +239,11 @@ private struct ReadingPage:View {
             }
             if let next=school.next(c){
                 Button{save();advance(next)}label:{Label("Dalej · "+next.title,systemImage:"arrow.right.circle")}.accessibilityIdentifier("next-course")
+            }
+            DisclosureGroup("Rozwijane kompetencje"){
+                ForEach(SkillGraph.shared.nodes.filter{$0.leaf && $0.courses.contains(c.id)}){n in
+                    Button{save();player.showSkill(n.id)}label:{Label(n.title,systemImage:"map").padding(.vertical,8)}
+                }
             }
             DisclosureGroup("Źródła i dalsza lektura"){
                 Text("Przykłady, dialogi i zadania są autorskimi ćwiczeniami.").font(.footnote).foregroundStyle(.secondary)
