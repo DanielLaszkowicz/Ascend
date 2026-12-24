@@ -390,9 +390,22 @@ extension AscendFlow {
         tap("atlas-learn")
         XCTAssertTrue(app.buttons["Spis treści"].waitForExistence(timeout:10))
         shot("Course")
+        tap("Spis treści")
+        let third=app.buttons.matching(NSPredicate(format:"label BEGINSWITH '3. '")).firstMatch
+        XCTAssertTrue(third.waitForExistence(timeout:5))
+        third.tap()
+        sleep(1)
         app.navigationBars.buttons.firstMatch.tap()
         tap("atlas-close")
         sleep(1)
+        let before=app.buttons["node-price"].frame
+        app.tabBars.buttons["Odkrywaj"].tap()
+        let current=app.buttons["course-sales7"].firstMatch
+        XCTAssertTrue(current.waitForExistence(timeout:6))
+        XCTAssertTrue(current.label.contains("Rozdział 3"),current.label)
+        app.tabBars.buttons["Ascend"].tap()
+        XCTAssertTrue(app.buttons["node-price"].waitForExistence(timeout:5))
+        XCTAssertEqual(app.buttons["node-price"].frame,before)
         shot("Return")
         tap("atlas-center")
         sleep(2)
@@ -464,3 +477,125 @@ extension AscendFlow {
         #endif
     }
 }
+
+#if targetEnvironment(simulator)
+extension AscendFlow {
+    @MainActor func testAtlasPolish() throws {
+        let app=XCUIApplication()
+        continueAfterFailure=false
+        app.launchArguments=["-AppleLanguages","(pl)","-AppleLocale","pl_PL"]
+        app.launchEnvironment["ASCEND_TEST_SESSION"]=UUID().uuidString
+        app.launchEnvironment["ASCEND_DAY_PREVIEW"]="Empty"
+        app.launch()
+        func shot(_ name:String){
+            let image=XCTAttachment(screenshot:app.screenshot())
+            image.name=name;image.lifetime = .keepAlways;add(image)
+        }
+        func tap(_ key:String){
+            let button=app.buttons[key].firstMatch
+            XCTAssertTrue(button.exists || button.waitForExistence(timeout:8),key)
+            button.tap()
+            usleep(650000)
+        }
+        func node(_ id:String,_ name:String) {
+            tap("node-"+id)
+            let panel=app.buttons.matching(identifier:"atlas-open")
+                .matching(NSPredicate(format:"label CONTAINS %@",name)).firstMatch
+            XCTAssertTrue(panel.exists || panel.waitForExistence(timeout:6),id)
+        }
+        func tab(_ key:String) {
+            app.tabBars.buttons[key].tap()
+            usleep(550000)
+        }
+        func home(){
+            tap("atlas-center")
+            if app.buttons["atlas-open"].exists {tap("atlas-center")}
+            XCTAssertTrue(app.buttons["node-career"].exists || app.buttons["node-career"].waitForExistence(timeout:4))
+            XCTAssertFalse(app.buttons["atlas-open"].exists)
+        }
+        XCTAssertTrue(app.tabBars.buttons["Ascend"].waitForExistence(timeout:15))
+        print("MEASURE_BASELINE")
+        sleep(5)
+        print("ATLAS_RECORD_START")
+        sleep(1)
+        tab("Ascend")
+        shot("Overview")
+        node("career","Kariera")
+        shot("Career")
+        node("price","Obiekcje cenowe")
+        shot("Focus")
+        print("ATLAS_DRAW_MS",app.buttons["node-price"].value as? String ?? "")
+        home()
+        shot("ReturnOverview")
+        node("fitness","Forma")
+        shot("Fitness")
+        node("recovery","Regeneracja")
+        node("rest","Odpoczynek")
+        shot("Recovery")
+        XCTAssertFalse(app.buttons["atlas-open"].label.contains("0/0"))
+        app.buttons["node-rest"].pinch(withScale:0.66,velocity:-1.6)
+        usleep(450000)
+        shot("Intermediate")
+        XCTAssertGreaterThan(app.buttons.matching(NSPredicate(format:"identifier BEGINSWITH 'node-'")).count,1)
+        let p=app.coordinate(withNormalizedOffset:CGVector(dx:0.48,dy:0.45))
+        p.press(forDuration:0.07,thenDragTo:p.withOffset(CGVector(dx:61,dy:-52)),withVelocity:.fast,thenHoldForDuration:0.05)
+        tab("Dzisiaj")
+        print("ATLAS_RECORD_END")
+        tab("Ascend")
+        home()
+        node("career","Kariera")
+        XCTAssertFalse(app.buttons["node-rest"].exists)
+        home()
+        node("fitness","Forma")
+        node("training","Trening")
+        node("plan","Plan treningu")
+        tap("atlas-open")
+        XCTAssertTrue(app.staticTexts["Plan treningu"].waitForExistence(timeout:6))
+        tap("atlas-close")
+        app.buttons["node-plan"].pinch(withScale:0.53,velocity:-1.1)
+        sleep(1)
+        node("recovery","Regeneracja")
+        node("rest","Odpoczynek")
+        tap("atlas-open")
+        XCTAssertTrue(app.staticTexts["Odpoczynek"].waitForExistence(timeout:6))
+        tap("atlas-close")
+        home()
+        node("style","Styl")
+        shot("Style")
+        node("basics","Fundamenty")
+        node("ratio","Proporcje")
+        app.buttons["node-ratio"].pinch(withScale:0.53,velocity:-1.1)
+        sleep(1)
+        node("closet","Garderoba")
+        home()
+        node("look","Wygląd")
+        shot("Appearance")
+        home()
+        node("social","Relacje")
+        shot("Relationships")
+        home()
+        print("MEASURE_GESTURES")
+        for _ in 0..<10 {
+            app.buttons["node-career"].pinch(withScale:1.55,velocity:1.8)
+            app.buttons["node-career"].pinch(withScale:0.55,velocity:-1.6)
+        }
+        home()
+        for key in ["look","style","career","fitness","social"] {
+            tap("node-"+key)
+            home()
+        }
+        print("MEASURE_IDLE")
+        sleep(20)
+        tab("Dzisiaj")
+        print("MEASURE_HIDDEN")
+        sleep(6)
+        for _ in 0..<2 {
+            for key in ["Ascend","Odkrywaj","Ascend","Profil","Ascend","Dzisiaj"] {tab(key)}
+        }
+        tab("Ascend")
+        XCUIDevice.shared.press(.home)
+        app.activate()
+        XCTAssertTrue(app.buttons["node-career"].waitForExistence(timeout:6))
+    }
+}
+#endif

@@ -23,6 +23,11 @@ import Foundation
     let edges = Set(
       g.nodes.flatMap { n in n.links.map { [n.id, $0].sorted().joined(separator: "/") } })
     precondition(g.byID.count == g.nodes.count && Set(g.children[""]!) == Set(SkillGraph.domains))
+    for (parent, children) in g.children {
+      let art = Set(children.map { g[$0].art })
+      precondition(art.count == children.count, "Repeated artwork under " + parent)
+      if let p = g.byID[parent] { precondition(!art.contains(p.art), parent) }
+    }
     for n in g.nodes {
       precondition(ids.contains(n.art) && !n.summary.isEmpty && !n.symbol.isEmpty, n.id)
       precondition(!n.links.contains(n.id) && n.links.allSatisfy { g.byID[$0] != nil })
@@ -49,89 +54,111 @@ import Foundation
       "Graph", g.nodes.count, skills.count, "relations", edges.count, "art",
       Set(g.nodes.map(\.art)).count, "topics", a.topics.count, "missions",
       a.topics.flatMap(\.steps).count, "courses", catalog.courses.count)
-    let size = CGSize(width: 440, height: 742)
-    let point = CGPoint(x: 105, y: 402)
-    let to = CGPoint(x: 160, y: 440)
-    var c = SkillCamera()
-    let world = c.world(point, size)
-    precondition(c.screen(world, size).distance(point) < 0.001)
-    c.pinch(2.4, from: point, to: to, in: size)
-    precondition(c.level == .area && c.screen(world, size).distance(to) < 0.001)
-    c.pinch(10, from: point, to: to, in: size)
+    let size = CGSize(width: 440, height: 626)
+    let layout = SkillLayout.shared
+    precondition(layout.points.count == g.nodes.count && layout.points == SkillLayout().points)
+    precondition(Set(layout.points.values.map { "\($0.x)/\($0.y)" }).count == g.nodes.count)
+    let home = layout.fitted(SkillCamera(), size)
+    for (a, b) in layout.links {
+      precondition(
+        a != b
+          && g.nodes.contains { n in
+            n.leaf && n.links.contains { Set([g[$0].domain, n.domain]) == Set([a, b]) }
+          })
+    }
+    for node in g.nodes where node.kind == .branch {
+      let camera = layout.fitted(SkillCamera(choice: node.id), size)
+      precondition(camera.center.distance(layout.limited(camera, size)) < 0.001)
+      for id in (g.children[node.id] ?? []) + [node.id] {
+        let p = camera.screen(layout.points[id]!, size)
+        precondition(CGRect(origin: .zero, size: size).contains(p.box(44, 44)), id)
+      }
+    }
+    var c = home
+    for pos in layout.points.values {
+      let p = c.screen(pos, size)
+      precondition(p.x >= 30 && p.x <= 410 && p.y >= 53 && p.y <= 573)
+      precondition(c.world(p, size).distance(pos) < 0.0001)
+    }
+    for i in 0..<20 {
+      let p = CGPoint(
+        x: CGFloat([220, 8, 432, 120, 290][i % 5]), y: CGFloat([313, 15, 607, 175][i % 4]))
+      let anchor = c.world(p, size)
+      let end = p.moved(8, -21)
+      c.pinch(2.4, anchor: anchor, to: end, in: size, minimum: home.z)
+      precondition(c.screen(anchor, size).distance(end) < 0.001 && c.choice == nil)
+      c.pinch(1 / 2.4, anchor: anchor, to: p, in: size, minimum: home.z)
+      precondition(c.center.distance(home.center) < 0.001)
+    }
+    c.pinch(200, anchor: .zero, to: .zero, in: size, minimum: home.z)
     precondition(c.z == 1.25)
-    c.pinch(0.001, from: point, to: point, in: size)
-    precondition(c.z == 0.25)
-    c = SkillCamera(z: 1, domain: "career", selected: "price", last: "price")
+    c.pinch(0.001, anchor: .zero, to: .zero, in: size, minimum: home.z)
+    precondition(c.z == home.z && layout.limited(c, size).distance(home.center) < 0.001)
+    let fit = SkillLayout.fit(
+      CGRect(x: 10, y: 15, width: 100, height: 100), in: CGSize(width: 250, height: 140),
+      padding: CGSize(width: 20, height: 20), cap: 3)
+    precondition(fit.zoom == 1 && fit.center == CGPoint(x: 60, y: 65))
+    for n in g.nodes {
+      c.select(n.id)
+      c = layout.fitted(c, size)
+      precondition(c.presented.id == n.id && c.highlight == n.id)
+      if n.kind == .domain {
+        let local = g.nodes.filter { $0.domain == n.id }
+        for v in local {
+          let point = c.screen(layout.points[v.id]!, size)
+          precondition(point.x >= 22 && point.x <= 418 && point.y >= 46 && point.y <= 580, v.id)
+          for w in local where v.id != w.id {
+            precondition(point.distance(c.screen(layout.points[w.id]!, size)) >= 44, v.id)
+          }
+        }
+      } else if n.leaf {
+        let p = layout.points[n.id]!
+        precondition(c.level == .detail && c.screen(p, size) == c.origin(size))
+        let list = layout.neighbours[n.id]!
+        precondition(list.first == n.parent && list.allSatisfy { g.related(n.id).contains($0) })
+        var boxes = [c.origin(size).moved(0, 16).box(340, 164)]
+        for id in list {
+          let q = c.screen(layout.context[n.id]![id]!, size)
+          let frame = q.moved(0, 14).box(184, 110)
+          precondition(
+            CGRect(origin: .zero, size: size).contains(frame)
+              && !boxes.contains { $0.intersects(frame) }, n.id)
+          boxes.append(frame)
+        }
+        c.z = 0.56
+        precondition(c.presented == .region(n.domain) && c.choice == n.id && c.s == 0)
+        c.z = home.z
+        precondition(c.presented == .overview && c.highlight == n.domain)
+      } else {
+        precondition(c.presented == .category(n.id))
+      }
+    }
+    c.select("rest")
+    c = layout.fitted(c, size)
+    precondition(c.presented == .topic("rest") && !layout.neighbours["rest"]!.contains("career"))
+    for i in 650...950 {
+      var mid = c
+      mid.z = CGFloat(i) / 1000
+      precondition(max(mid.visibility(linked: true), mid.visibility(linked: false)) > 0.5)
+      precondition(mid.choice == "rest")
+    }
     c.layers.grid = false
     let restored = SkillCamera.restore(try JSONEncoder().encode(c))
     precondition(c == restored)
-    var stale = c
-    stale.selected = "orphan"
-    let reset = SkillCamera.restore(try JSONEncoder().encode(stale))
-    precondition(reset == SkillCamera() && SkillCamera.restore(Data()) == reset)
-    let layout = SkillLayout(c, size)
-    precondition(layout.nearby == ["sales", "negotiate", "listen", "social"])
+    c.choice = "gone"
+    let reset = SkillCamera.restore(try JSONEncoder().encode(c))
+    precondition(reset.choice == nil && reset.presented == .overview && !reset.layers.grid)
+    precondition(SkillCamera.restore(Data()) == SkillCamera())
+    let oldState = Data(
+      #"{"z":1,"domain":"fitness","selected":"rest","branch":"","last":"rest","layers":{"filter":"Wszystkie kompetencje","domains":["fitness"],"grid":true,"links":true,"progress":false,"labels":false}}"#
+        .utf8)
+    precondition(SkillCamera.migrate(oldState).presented == .topic("rest"))
     precondition(
-      layout.focus == SkillLayout(c, size).focus && layout.overview.count == g.nodes.count)
-    var last: CGFloat = 0
-    var lastPosition: CGPoint?
-    var previousLabel: CGFloat = 0
-    precondition(SkillCamera(z: 0.451).level(after: .atlas) == .atlas)
-    precondition(SkillCamera(z: 0.82).level(after: .detail) == .detail)
-    precondition(SkillCamera(z: 0.25).level == .atlas && c.level == .detail)
-    precondition(SkillCamera(z: 0.825).level == .detail)
-    precondition(SkillCamera(z: 0.4).d > 0 && SkillCamera(z: 0.8).s > 0)
-
-    for i in 250...1000 {
-      c.z = CGFloat(i) / 1000
-      let f = c.d + c.s
-      precondition(f >= last && f - last < 0.006)
-      precondition(c.panel >= 48 && c.panel <= 132)
-      let projected = c.screen(layout.position("price", c), size)
-      if let lastPosition { precondition(projected.distance(lastPosition) < 4) }
-      lastPosition = projected
-      let opacity = c.branchLabelAlpha(clearance: 50)
-      precondition(opacity >= previousLabel && opacity - previousLabel < 0.014)
-      precondition(c.branchLabelAlpha(clearance: 27) == 0)
-      previousLabel = opacity
-      last = f
-    }
-    for d in SkillGraph.domains {
-      c = SkillCamera(z: 0.6, domain: d)
-      let l = SkillLayout(c, size)
-      let ps = l.area.filter { g[$0.key].leaf }
-      for (id, pos) in ps {
-        let p = c.screen(pos, size)
-        precondition(p.x >= 22 && p.x <= 418 && p.y < size.height - c.panel - 22)
-        for (id2, q) in ps where id != id2 { precondition(p.distance(c.screen(q, size)) >= 44) }
-      }
-    }
-    for n in skills {
-      c = SkillCamera(z: 1, domain: n.domain, selected: n.id)
-      let l = SkillLayout(c, size)
-      var boxes = [CGRect]()
-      for (id, pos) in l.focus {
-        let p = c.screen(pos, size)
-        let frame = p.moved(0, 14).box(id == n.id ? 300 : 190, id == n.id ? 182 : 136)
-        precondition(!boxes.contains { $0.intersects(frame) }, n.id)
-        precondition(
-          frame.minX >= 0 && frame.maxX <= 440 && frame.minY >= 0
-            && frame.maxY < size.height - c.panel)
-        boxes.append(frame)
-      }
-    }
-    // Check clear horizontal corridors between the full-size illustrations and labels.
-    c = SkillCamera(z: 1, domain: "career", selected: "price")
-    let hub = c.screen(layout.focus["price"]!, size)
-    for id in layout.nearby {
-      let p = c.screen(layout.focus[id]!, size)
-      let lower = p.y > hub.y
-      let bus = hub.towards(p, lower ? 0.632 : 0.49)
-      let topLimit = lower ? hub.y + 74.5 + 9 + 26 : p.y + 55.5 + 2 + 21
-      let bottomLimit = lower ? p.y - 55.5 : hub.y - 74.5
-      precondition(bus.y > topLimit && bus.y < bottomLimit, id)
-    }
+      [1, 2, 12, 22].map { atlasCount($0, "temat", "tematy", "tematów") } == [
+        "1 temat", "2 tematy", "12 tematów", "22 tematy",
+      ])
     print("Camera, semantic zoom, focus and hit areas OK")
+
     var j = Journal()
     var p = ProgressData()
     let n = g["price"]
