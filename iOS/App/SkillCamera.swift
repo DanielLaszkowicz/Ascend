@@ -23,6 +23,10 @@ struct SkillCamera: Codable, Equatable {
   var layers = MapLayers()
   var d: CGFloat { smoothAtlas(0.30, 0.60, z) }
   var s: CGFloat { smoothAtlas(0.65, 1, z) }
+  // Once rows separate, show their heading in the clear band above the first icon.
+  func branchLabelAlpha(clearance: CGFloat) -> CGFloat {
+    smoothAtlas(0.47, 0.58, z) * smoothAtlas(30, 43, clearance)
+  }
   var panel: CGFloat { 48 + 28 * d + 56 * s }
   var level: SkillLevel { z < 0.45 ? .atlas : z < 0.825 ? .area : .detail }
   func level(after old: SkillLevel) -> SkillLevel {

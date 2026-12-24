@@ -444,11 +444,14 @@ final class SkillMap: UIView {
         ? smoothAtlas(0.33, 0.55, c.z) : max(active, close ? smoothAtlas(0.82, 0.91, c.z) : 0)
     let icon: CGFloat = n.leaf ? (1 - art) * smoothAtlas(0.38, 0.54, c.z) : 0
     let pill = branch && s < 0.5
-    var caption: CGFloat =
-      root
-      ? 1
-      : branch
-        ? smoothAtlas(0.42, 0.56, c.z) : max(active, close ? smoothAtlas(0.87, 0.96, c.z) : 0)
+    var caption: CGFloat = root || branch ? 1 : max(active, close ? smoothAtlas(0.87, 0.96, c.z) : 0)
+    if branch && d < 1 {
+      let rowRadius = (4 + 29 * d) / 2
+      let minY = (g.children[id] ?? []).map { child in
+        c.screen(projected(child, c), bounds.size).y - rowRadius
+      }.min() ?? p.y
+      caption = c.branchLabelAlpha(clearance: minY - p.y - size / 2)
+    }
     let extra = model.layers.labels && n.leaf && !selected && d > 0.95 && s < 0.3
     if extra { caption = 1 }
     let font: CGFloat =
