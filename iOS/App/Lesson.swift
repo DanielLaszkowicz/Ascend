@@ -40,9 +40,10 @@ private struct HandleView:UIViewRepresentable {
 struct CourseReader:View {
     // Keep the open lesson independent of reordering in the underlying feed.
     @State private var displayed:Course
-    init(c:Course){_displayed=State(initialValue:c)}
+    let resume:Bool
+    init(c:Course,resume:Bool=false){_displayed=State(initialValue:c);self.resume=resume}
     var body:some View {
-        ReadingPage(c:displayed){next in displayed=next}.id(displayed.id)
+        ReadingPage(c:displayed,resume:resume){next in displayed=next}.id(displayed.id)
     }
 }
 private struct ReadingPage:View {
@@ -52,6 +53,7 @@ private struct ReadingPage:View {
     @Environment(\.dynamicTypeSize) var size
     @StateObject private var handle=ScrollHandle()
     let c:Course
+    let resume:Bool
     let advance:(Course)->Void
     @State private var lesson:Lesson?
     @State private var failed=false
@@ -162,7 +164,9 @@ private struct ReadingPage:View {
                         try? await Task.sleep(for:.milliseconds(24))
                     }
                     guard !Task.isCancelled else{return}
-                    if let rect=handle.frames[location.block] {handle.restore(rect,location.fraction)}
+                    if resume,let r=school.journal.records[c.id],r.read || r.location.progress>=0.999 {
+                        proxy.scrollTo(!r.practiced ? "practice":r.attempts.isEmpty ? "quiz":"end",anchor:.top)
+                    } else if let rect=handle.frames[location.block] {handle.restore(rect,location.fraction)}
                     else if !location.chapter.isEmpty {proxy.scrollTo(location.chapter,anchor:.top)}
                     ready=true
                 }
@@ -233,6 +237,7 @@ private struct ReadingPage:View {
 struct PracticePanel:View {
     @EnvironmentObject var school:Academy
     let c:Course
+    @State private var planning:DayItem?
     let task:Assignment
     var body:some View{
         let r=school.journal.records[c.id] ?? Record()
@@ -242,11 +247,21 @@ struct PracticePanel:View {
             Text(task.instructions).lineSpacing(5)
             TextField("Twoja odpowiedź",text:Binding(get:{school.journal.records[c.id]?.notes ?? ""},set:{v in school.update(c){$0.notes=v}}),axis:.vertical).textFieldStyle(.roundedBorder)
             DisclosureGroup("Jak ocenić swoją próbę?"){Text(task.criteria).padding(.top,8)}
-            if !r.practiced {
-                Button(r.assigned ? "Usuń z Dzisiaj":"Dodaj do Dzisiaj"){school.update(c){$0.assigned.toggle()}}
+            let existing=school.journal.book.entries["practice-"+c.id]
+            if let item=existing,!item.skipped {
+                Button{planning=school.journal.row(item,ProgressData())}label:{
+                    Label("Dodano do planu · "+LocalDay.label(item.day),systemImage:"calendar.badge.checkmark")
+                }.accessibilityIdentifier("planned-"+c.id)
+            } else if !r.practiced {
+                Button("Dodaj do Dzisiaj"){planning=school.exercise(c,task,LocalDay.key(Date()))}
             }
-            Button(r.practiced ? "Cofnij wykonanie ćwiczenia":"Oznacz jako wykonane"){school.update(c){$0.practiced.toggle()}}.buttonStyle(.bordered)
-        }.ascendPanel()
+            Button(r.practiced ? "Cofnij wykonanie ćwiczenia":"Oznacz jako wykonane"){
+                school.update(c){$0.practiced.toggle();$0.practiceDate=$0.practiced ? Date():nil}
+                school.rescheduleAlerts()
+            }.buttonStyle(.bordered)
+        }.ascendPanel().sheet(item:$planning){t in
+            TaskEditor(item:t,existing:school.journal.book.entries[t.id]?.skipped==false)
+        }
     }
 }
 private struct QuizPanel:View {

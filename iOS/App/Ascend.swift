@@ -8,10 +8,10 @@ struct AscendApp: App {
         WindowGroup {
             #if DEBUG
             if ProcessInfo.processInfo.arguments.contains("-IllustrationGallery") {
-                NavigationStack{IllustrationGallery()}.preferredColorScheme(.dark).tint(.orange)
-            } else {Root().preferredColorScheme(.dark).tint(.orange)}
+                NavigationStack{IllustrationGallery()}.preferredColorScheme(.dark).tint(DS.accent)
+            } else {Root().preferredColorScheme(.dark).tint(DS.accent)}
             #else
-            Root().preferredColorScheme(.dark).tint(.orange)
+            Root().preferredColorScheme(.dark).tint(DS.accent)
             #endif
         }
     }
@@ -26,6 +26,13 @@ struct AscendApp: App {
     #endif
     @Published var path=[Int]()
     func change(_ work:(inout ProgressData)throws->Void = {_ in}, notify:Bool=true){
+        #if DEBUG && targetEnvironment(simulator)
+        if ProcessInfo.processInfo.environment["ASCEND_DAY_PREVIEW"] != nil {
+            try? work(&data)
+            data.agenda[LocalDay.key(Date())]=[]
+            return
+        }
+        #endif
         do {
             data=try Disk.run(work)
             if Atlas.live.topics.isEmpty {issue="Brakuje bazy tematów."}
@@ -54,8 +61,9 @@ struct Root:View {
             NavigationStack{HealthHub()}.tag(4).tabItem{Label("Zdrowie",systemImage:"heart.text.square")}
             NavigationStack{Options()}.tag(2).tabItem{Label("Profil",systemImage:"person.circle")}
         }.environmentObject(player).environmentObject(school)
+        .toolbarBackground(.black,for:.tabBar).toolbarBackground(.visible,for:.tabBar)
         .safeAreaInset(edge:.top){if school.warning {Text("Nie udało się odczytać historii. Zapis nauki jest wstrzymany.").foregroundStyle(.orange)}}
-        .onAppear{player.change(notify:false)}
+        .onAppear{player.change(notify:false);school.migrateExercises(Date());school.rescheduleAlerts()}
         .onChange(of:phase){_,new in if new == .active {player.change(notify:false)}}
         .onReceive(NotificationCenter.default.publisher(for:.NSCalendarDayChanged)){_ in player.change()}
         .onOpenURL{url in
@@ -105,7 +113,7 @@ struct Cover:View {
     let card:Resource
     var body:some View {Artwork(index:card.art)}
 }
-private let heading=Font.system(.largeTitle,design:.rounded,weight:.heavy)
+private let heading=DS.title
 
 struct PageHeader<Actions:View>:View {
     let title:String
@@ -116,7 +124,7 @@ struct PageHeader<Actions:View>:View {
         HStack(spacing:8) {
             VStack(alignment:.leading,spacing:4){
                 if let subtitle {Text(subtitle).font(.subheadline).foregroundStyle(.secondary)}
-                Text(title).font(magazine ? .system(.largeTitle,weight:.bold):heading).lineLimit(2).minimumScaleFactor(0.8).accessibilityAddTraits(.isHeader)
+                Text(title).font(magazine ? .system(.largeTitle,weight:.bold):heading).fixedSize(horizontal:false,vertical:true).accessibilityAddTraits(.isHeader)
             }
             Spacer(minLength:0)
             actions().font(.title2).foregroundStyle(.white)
@@ -143,94 +151,11 @@ struct CategoryBar:View {
 extension View {
     func ascendPanel()->some View {
         padding(18).frame(maxWidth:.infinity,alignment:.leading)
-            .background(Color(white:0.105),in:RoundedRectangle(cornerRadius:22))
+            .editorialSurface()
     }
     func headerIcon()->some View {frame(width:44,height:44).contentShape(Rectangle())}
 }
 
-private func dailyCards(_ data:ProgressData)->[Resource] {
-    let topics=data.tasks(.live,Date()).compactMap{Atlas.live.parent($0.id)}
-    let ids=topics.compactMap{$0.cards.first}+topics.flatMap{$0.cards.dropFirst()}
-    let all=Atlas.live.cards
-    let list=ids.enumerated().filter{ids.firstIndex(of:$0.element)==$0.offset}.compactMap{pair in all.first{$0.id==pair.element}}
-    return list+all.filter{!ids.contains($0.id)}
-}
-struct TodayScreen:View {
-    @EnvironmentObject var player:Player
-    @State var selection:Resource?
-    var body:some View {
-        let d=player.data
-        let now=Date()
-        let rows=d.tasks(.live,now)
-        let done=rows.filter{d.done[$0.id] != nil}.count
-        ScrollView {
-            VStack(alignment:.leading,spacing:15) {
-                PageHeader(title:"Cześć, Daniel",subtitle:now.formatted(Date.FormatStyle().weekday(.wide).day().month(.wide).locale(Locale(identifier:"pl_PL"))).capitalizedFirst) {
-                    Button{player.tab=2}label:{
-                        Artwork(index:6).frame(width:60,height:60).clipShape(Circle()).saturation(0)
-                        .padding(3).overlay(Circle().stroke(.white.opacity(0.2),lineWidth:3))
-                        .overlay(Circle().trim(from:0,to:CGFloat(d.xp%100)/100).stroke(.orange,lineWidth:3).rotationEffect(.degrees(-90)))
-                    }.accessibilityLabel("Profil")
-                }.padding(.horizontal,-20)
-                HStack(spacing:12) {
-                    Text("Poziom \(d.xp/100+1)").bold()
-                    ProgressView(value:Double(d.xp%100)/100).tint(.orange)
-                    Text("\(d.xp) XP").monospacedDigit()
-                    Label("\(Activity(d,at:now).streak)",systemImage:"flame.fill").foregroundStyle(.orange).bold()
-                }.font(.subheadline)
-                Button{player.tab=1;player.path=[]}label:{
-                    ZStack(alignment:.leading){
-                        Artwork(index:0)
-                        LinearGradient(colors:[.black.opacity(0.45),.clear],startPoint:.leading,endPoint:.trailing)
-                        VStack(alignment:.leading,spacing:8){
-                            Text("Misja dnia").bold().foregroundStyle(.orange)
-                            Text(d.week(now)==1 ? "Pierwsze\nwrażenie" : "Tydzień \(d.week(now))").font(.system(size:38,weight:.bold,design:.serif)).minimumScaleFactor(0.75)
-                            Text("\(done) z \(rows.count) wykonano").font(.subheadline)
-                        }.padding(.leading,19)
-                    }.aspectRatio(2.06,contentMode:.fit).overlay(alignment:.topTrailing){Image(systemName:"arrow.up.right").font(.title2).padding(14)}.clipShape(RoundedRectangle(cornerRadius:23))
-                }.buttonStyle(.plain)
-                VStack(spacing:0){
-                    ForEach(rows){item in
-                        let checked=d.done[item.id] != nil
-                        HStack(spacing:8){
-                            Button{player.change{$0.mark(item.id,!checked,.live,Date())}}label:{
-                                Image(systemName:checked ? "checkmark.circle.fill":"circle").font(.title2).foregroundStyle(checked ? Color.orange : Color.white).frame(width:40,height:56)
-                            }.accessibilityLabel(checked ? "Cofnij wykonanie":"Zalicz krok").accessibilityIdentifier("mission-\(item.id)")
-                            if let t=Atlas.live.parent(item.id){
-                                Button{player.show(t.id)}label:{
-                                    HStack{
-                                        VStack(alignment:.leading,spacing:4){
-                                            Text(item.title).font(.headline).strikethrough(checked)
-                                            Text("\(t.title) · \(t.mins) min").font(.subheadline).foregroundStyle(.secondary)
-                                        }.frame(maxWidth:.infinity,alignment:.leading)
-                                        Image(systemName:"chevron.right").foregroundStyle(.secondary)
-                                    }.contentShape(Rectangle())
-                                }.buttonStyle(.plain)
-                            }
-                        }.padding(.vertical,4)
-                        Divider().padding(.leading,48)
-                    }
-                }
-                StudyToday(article:$selection)
-                Button{player.tab=3}label:{HStack{Text("Dla Ciebie").font(.title2.bold());Spacer();Image(systemName:"arrow.right").font(.title2)}}.buttonStyle(.plain)
-                ScrollView(.horizontal,showsIndicators:false){
-                    HStack(alignment:.top,spacing:12){
-                        ForEach(dailyCards(d).prefix(6)){c in
-                            Button{selection=c}label:{
-                                VStack(alignment:.leading,spacing:8){
-                                    Cover(card:c).frame(height:113).clipShape(RoundedRectangle(cornerRadius:15))
-                                    Text(c.label).font(.subheadline.bold()).multilineTextAlignment(.leading).lineLimit(2)
-                                }.frame(width:185)
-                            }.buttonStyle(.plain)
-                        }
-                    }
-                }
-                ActivityStrip(activity:Activity(d,at:now))
-                ShareLink(item:"Ascend · \(d.xp) XP · Dziś \(done)/\(rows.count) kroków"){Label("Udostępnij wynik",systemImage:"square.and.arrow.up")}
-            }.padding(.horizontal,20).padding(.bottom,65)
-        }.toolbar(.hidden,for:.navigationBar).sheet(item:$selection){Reader(card:$0)}.sensoryFeedback(.success,trigger:d.xp){old,new in new>old}
-    }
-}
 extension String {var capitalizedFirst:String {prefix(1).uppercased()+dropFirst()}}
 extension Resource {
     var minutes:Int { max(1,Int(ceil(Double([summary,body,action,caution].compactMap{$0}.joined(separator:" ").split(whereSeparator:{$0.isWhitespace}).count)/195))) }
@@ -317,7 +242,7 @@ struct Summit:View {
                 Button{player.show(t.id)}label:{
                     HStack {
                         VStack(alignment:.leading,spacing:5){
-                            Text(t.title).font(.system(.title,design:.serif,weight:.bold))
+                            Text(t.title).font(.system(.title,weight:.bold))
                             Text(t.steps.first{data.done[$0.id]==nil}?.title ?? "Ukończono").font(.subheadline).foregroundStyle(.secondary)
                         }
                         Spacer()
@@ -356,7 +281,7 @@ struct Reader:View {
         NavigationStack {
             ScrollView {
                 VStack(alignment:.leading,spacing:20) {
-                    Text(card.label).font(.system(.largeTitle,design:.serif,weight:.bold))
+                    Text(card.label).font(.system(.largeTitle,weight:.bold))
                     Text("\(card.section) · \(card.minutes) min czytania").font(.subheadline).foregroundStyle(.secondary)
                     if let s=card.summary {Text(s).font(.title3.weight(.medium)).foregroundStyle(card.shade)}
                     ForEach(Array((card.body ?? "").components(separatedBy:"\n\n").enumerated()),id:\.offset){_,s in
@@ -402,7 +327,7 @@ struct ReadingRow:View {
     var body:some View {
         VStack(alignment:.leading,spacing:7){
             Text("\(card.section)  ·  \(card.minutes) min").font(.caption.bold()).foregroundStyle(card.shade)
-            Text(card.label).font(.system(.title3,design:.serif,weight:.bold)).multilineTextAlignment(.leading)
+            Text(card.label).font(.system(.title3,weight:.bold)).multilineTextAlignment(.leading)
         }.frame(maxWidth:.infinity,alignment:.leading).contentShape(Rectangle())
     }
 }
@@ -591,7 +516,7 @@ struct TopicScreen:View{
             VStack(alignment:.leading,spacing:16){
                 VStack(alignment:.leading,spacing:12){
                     Text(sections.first{$0.0==topic.area}?.1 ?? topic.area).font(.headline).foregroundStyle(.orange)
-                    Text(topic.title).font(.system(.largeTitle,design:.serif,weight:.bold))
+                    Text(topic.title).font(.system(.largeTitle,weight:.bold))
                     ProgressView(value:Double(count),total:Double(max(1,topic.steps.count)))
                     Text("Ukończono \(count) z \(topic.steps.count)  ·  \(topic.mins) min").font(.subheadline).foregroundStyle(.secondary)
                     if !d.completed(topic){
@@ -649,6 +574,7 @@ struct TopicScreen:View{
     }
 }
 struct Options:View{
+    @EnvironmentObject var school:Academy
     @EnvironmentObject var player:Player
     @State private var importing=false
     var body:some View{
@@ -660,16 +586,16 @@ struct Options:View{
                 }.padding(.horizontal,-20)
                 VStack(alignment:.leading,spacing:18){
                     HStack(spacing:16){
-                        Artwork(index:6).frame(width:72,height:72).clipShape(Circle()).saturation(0)
-                            .overlay(Circle().stroke(.orange,lineWidth:2)).accessibilityHidden(true)
+                        Monogram(name:school.journal.book.profile)
                         VStack(alignment:.leading,spacing:5){
-                            Text("Daniel").font(.system(.largeTitle,design:.serif,weight:.bold))
+                            Text(school.journal.book.profile.isEmpty ? "Profil":school.journal.book.profile).font(.system(.largeTitle,weight:.bold))
                             Text("Poziom \(data.xp/100+1)  ·  \(data.xp) XP").font(.headline).foregroundStyle(.orange)
                         }
                     }
                     ProgressView(value:Double(data.xp%100)/100).accessibilityLabel("Postęp poziomu")
                     ActivityStrip(activity:Activity(data,at:Date()))
                 }.ascendPanel()
+                NavigationLink{DaySettings()}label:{Label("Imię i harmonogram",systemImage:"calendar")}
                 Text("Widżety").font(.title2.bold())
                 VStack(alignment:.leading,spacing:12){
                     NavigationLink { StudyHistory(preferences:true) } label:{

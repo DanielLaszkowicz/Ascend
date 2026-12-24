@@ -30,30 +30,12 @@ final class AscendFlow: XCTestCase {
         app.buttons["Zamknij"].firstMatch.tap()
         app.tabBars.buttons["Dzisiaj"].tap()
         first.tap()
-        let xp=app.staticTexts.matching(NSPredicate(format:"label BEGINSWITH %@", "10 XP")).firstMatch
-        XCTAssertTrue(xp.waitForExistence(timeout:5))
+        XCTAssertEqual(first.label,"Cofnij wykonanie")
         app.terminate()
         app.launch()
         XCTAssertTrue(first.waitForExistence(timeout:15))
         XCTAssertEqual(first.label,"Cofnij wykonanie")
         first.tap()
-        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"label BEGINSWITH %@", "0 XP")).firstMatch.waitForExistence(timeout:5))
-        app.buttons.matching(NSPredicate(format:"label CONTAINS %@", "Facecard i perspektywa")).firstMatch.tap()
-        let save=app.buttons["Zapisz"].firstMatch
-        XCTAssertTrue(save.waitForExistence(timeout:5))
-        capture("Czytanie")
-        save.tap()
-        app.buttons["Zamknij"].firstMatch.tap()
-        app.tabBars.buttons["Odkrywaj"].tap()
-        capture("Odkrywaj")
-        XCTAssertTrue(app.buttons["Zakładki"].waitForExistence(timeout:6))
-        app.buttons["Zakładki"].tap()
-        app.buttons["Zapisane artykuły"].tap()
-        let saved=app.buttons["Zapisane · 1"]
-        XCTAssertTrue(saved.waitForExistence(timeout:5))
-        saved.tap()
-        capture("Biblioteka")
-        app.buttons["Usuń z zapisanych"].firstMatch.tap()
         app.tabBars.buttons["Ascend"].tap()
         let node=app.buttons["star-1"]
         XCTAssertTrue(node.waitForExistence(timeout:8))
@@ -118,9 +100,11 @@ final class AscendFlow: XCTestCase {
         shot("Pozycja")
         app.terminate()
         app.launch()
-        XCTAssertTrue(app.staticTexts["Kontynuuj naukę"].waitForExistence(timeout:12))
+        app.tabBars.buttons["Dzisiaj"].tap()
+        XCTAssertTrue(app.buttons["focus-action"].waitForExistence(timeout:12))
         shot("Kontynuacja")
-        tap("course-sales1")
+        if app.buttons["course-sales1"].exists {reveal("course-sales1");tap("course-sales1")}
+        else {tap("focus-action")}
         sleep(2)
         shot("Powrot")
         tap("Spis treści")
@@ -128,6 +112,9 @@ final class AscendFlow: XCTestCase {
         shot("Wnioski")
         reveal("Dodaj do Dzisiaj")
         tap("Dodaj do Dzisiaj")
+        shot("Planowanie")
+        tap("save-task")
+        XCTAssertTrue(app.buttons["planned-sales1"].waitForExistence(timeout:8))
         for i in 0..<3 {
             reveal("answer-0")
             tap("answer-0")
@@ -151,9 +138,16 @@ final class AscendFlow: XCTestCase {
         shot("Zapisane")
         XCTAssertTrue(app.buttons["course-sales1"].exists)
         app.tabBars.buttons["Dzisiaj"].tap()
-        reveal("Usuń z Dzisiaj")
-        XCTAssertTrue(app.buttons["Usuń z Dzisiaj"].exists)
+        reveal("check-practice-sales1")
+        tap("check-practice-sales1")
         shot("Zadanie")
+        app.tabBars.buttons["Odkrywaj"].tap()
+        tap("course-sales1")
+        tap("Spis treści")
+        tap("Podsumowanie")
+        reveal("Cofnij wykonanie ćwiczenia")
+        tap("Cofnij wykonanie ćwiczenia")
+        XCTAssertTrue(app.buttons["Oznacz jako wykonane"].exists)
     }
 
     @MainActor
@@ -175,5 +169,85 @@ final class AscendFlow: XCTestCase {
             shot.lifetime = .keepAlways
             add(shot)
         }
+    }
+
+    @MainActor
+    func testToday() throws {
+        let app=XCUIApplication()
+        app.launchArguments=["-AppleLanguages","(pl)","-AppleLocale","pl_PL"]
+        app.launchEnvironment["ASCEND_TEST_SESSION"]=UUID().uuidString
+        app.launch()
+        continueAfterFailure=false
+        func tap(_ name:String){
+            let b=app.buttons[name].firstMatch
+            XCTAssertTrue(b.waitForExistence(timeout:12),name)
+            b.tap()
+        }
+        func shot(_ name:String){
+            sleep(1)
+            let image=XCTAttachment(screenshot:app.screenshot())
+            image.name=name;image.lifetime = .keepAlways;add(image)
+        }
+        XCTAssertTrue(app.buttons["Dodaj zadanie"].waitForExistence(timeout:20))
+        shot("Today")
+        tap("Dodaj zadanie")
+        let title=app.textFields["task-title"].firstMatch
+        if title.exists {title.tap();title.typeText("Plan rozmowy")}
+        else {app.textViews.firstMatch.tap();app.textViews.firstMatch.typeText("Plan rozmowy")}
+        tap("save-task")
+        shot("Manual")
+        tap("Ile masz teraz czasu?")
+        shot("Czas")
+        tap("Zamknij")
+        tap("day-options")
+        tap("Dostosuj dzień")
+        shot("Tryby")
+        tap("Lekki")
+        tap("Zamknij")
+        shot("Lekki")
+        tap("day-options")
+        tap("Podsumowanie")
+        shot("Refleksja")
+        tap("Zapisz refleksję")
+        app.terminate()
+        app.launch()
+        XCTAssertTrue(app.buttons["focus-action"].waitForExistence(timeout:16))
+        XCTAssertTrue(app.buttons["focus-action"].label.contains("Plan rozmowy"))
+    }
+
+    @MainActor
+    func testRoutineDay() throws {
+        let app=XCUIApplication()
+        app.launchEnvironment["ASCEND_TEST_SESSION"]=UUID().uuidString
+        app.launchEnvironment["ASCEND_DAY_PREVIEW"]="Morning"
+        app.launchArguments=["-AppleLanguages","(pl)","-AppleLocale","pl_PL"]
+        continueAfterFailure=false
+        let date=DateFormatter()
+        date.locale=Locale(identifier:"en_US_POSIX")
+        date.dateFormat="yyyy-MM-dd"
+        let today=date.string(from:Date())
+        let tomorrow=date.string(from:Calendar.current.date(byAdding:.day,value:1,to:Date())!)
+        let check="check-warmup@"+today
+        func tap(_ id:String){
+            let button=app.buttons[id].firstMatch
+            XCTAssertTrue(button.waitForExistence(timeout:12),id)
+            button.tap()
+        }
+        app.launch()
+        tap(check)
+        XCTAssertEqual(app.buttons[check].firstMatch.label,"Cofnij wykonanie")
+        tap(check)
+        tap("edit-warmup@"+today)
+        tap("Jutro")
+        tap("save-task")
+        sleep(1)
+        XCTAssertFalse(app.buttons[check].exists)
+        app.terminate()
+        app.launch()
+        tap("day-"+tomorrow)
+        XCTAssertTrue(app.buttons[check].waitForExistence(timeout:6))
+        XCTAssertTrue(app.buttons["check-warmup@"+tomorrow].exists)
+        let shot=XCTAttachment(screenshot:app.screenshot())
+        shot.name="Przelozenie";shot.lifetime = .keepAlways;add(shot)
     }
 }

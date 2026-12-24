@@ -77,6 +77,7 @@ struct Record: Codable {
     var finished: Date?
     var attempts = [Int]()
     var assigned = false, practiced = false
+    var practiceDate:Date?
     var notes = ""
     var status: String {
         if finished != nil { return attempts.isEmpty ? "Ukończono" : "Ukończono · sprawdzono wiedzę" }
@@ -87,6 +88,7 @@ struct RecommendationWeights {
     var goal=30, active=25, interest=20, history=10, fit=10, explore=5, feedback=20
 }
 struct Journal: Codable {
+    var planning:DayBook?
     var records = [String:Record]()
     var saved = Set<String>(), interests = Set<String>(), goals = Set<String>()
     var votes = [String:Int]()
@@ -141,7 +143,14 @@ struct Journal: Codable {
         self.defaults=defaults
         self.catalog=catalog ?? Catalog.load("index") ?? Catalog(tracks:[],courses:[],insights:[])
         #if DEBUG && targetEnvironment(simulator)
-        if let suite=ProcessInfo.processInfo.environment["ASCEND_TEST_SESSION"] {key+="."+suite}
+        if let scenario=ProcessInfo.processInfo.environment["ASCEND_DAY_PREVIEW"] {
+            key+=".preview."+(ProcessInfo.processInfo.environment["ASCEND_TEST_SESSION"] ?? "isolated")
+            if ProcessInfo.processInfo.environment["ASCEND_TEST_SESSION"]==nil || defaults.data(forKey:key)==nil {
+                journal=Journal.preview(scenario)
+                return
+            }
+        }
+        else if let suite=ProcessInfo.processInfo.environment["ASCEND_TEST_SESSION"] {key+="."+suite}
         #endif
         if let bytes = defaults.data(forKey:key) {
             if let value = try? JSONDecoder().decode(Journal.self,from:bytes){journal = value}

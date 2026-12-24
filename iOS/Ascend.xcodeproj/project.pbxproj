@@ -15,6 +15,11 @@
 		FFBFEC292D244263B784A2AE /* Academy in Resources */ = {isa = PBXBuildFile; fileRef = 16DBD88AA88B4A63B4D37182 /* Academy */; };
 		33C7FFFC5992F05FBE283463 /* Widgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C5639FAFDFF0C54BA421BA0 /* Widgets.swift */; };
 		3558B686C097CE4CA55F12E0 /* Health.swift in Sources */ = {isa = PBXBuildFile; fileRef = B421C77B612C554A57001C06 /* Health.swift */; };
+		EB2421BF5A834C4EAA172156 /* DayExtras.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87597CCD20D14DC19F39E962 /* DayExtras.swift */; };
+		1C7DBFEDAD834226989BA6F7 /* DayEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C047797F1A14DC1B5A24DD8 /* DayEditor.swift */; };
+		3FF1057DE9424112B8B476B8 /* Planner.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA1D2D5DCDE94DC28175F5D1 /* Planner.swift */; };
+		13D784E15812413C8C6C09F4 /* Today.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED95DE76FEE241ACA3135601 /* Today.swift */; };
+		123EE37C9B864E9D92A549E0 /* Design.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48F374682AC0405E98170207 /* Design.swift */; };
 		01D07B59323C4E73AD6371CD /* Lesson.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B90063F48504C569992E2A0 /* Lesson.swift */; };
 		4A9435033FD84132B6B3B7E3 /* Courses.swift in Sources */ = {isa = PBXBuildFile; fileRef = A563D11F127A4EF89556B18E /* Courses.swift */; };
 		FBEBA3036ED94F9CB3526195 /* Learning.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6561FF2164F944ED9EF93612 /* Learning.swift */; };
@@ -75,6 +80,11 @@
 		9490AA7B8CD791E2F4AF0A59 /* Ascend.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Ascend.swift; sourceTree = "<group>"; };
 		A7EAB7C846BD00B09E2A78C3 /* Ascend.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Ascend.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		B421C77B612C554A57001C06 /* Health.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Health.swift; sourceTree = "<group>"; };
+		87597CCD20D14DC19F39E962 /* DayExtras.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayExtras.swift; sourceTree = "<group>"; };
+		6C047797F1A14DC1B5A24DD8 /* DayEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayEditor.swift; sourceTree = "<group>"; };
+		CA1D2D5DCDE94DC28175F5D1 /* Planner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Planner.swift; sourceTree = "<group>"; };
+		ED95DE76FEE241ACA3135601 /* Today.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Today.swift; sourceTree = "<group>"; };
+		48F374682AC0405E98170207 /* Design.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Design.swift; sourceTree = "<group>"; };
 		4B90063F48504C569992E2A0 /* Lesson.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Lesson.swift; sourceTree = "<group>"; };
 		A563D11F127A4EF89556B18E /* Courses.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Courses.swift; sourceTree = "<group>"; };
 		6561FF2164F944ED9EF93612 /* Learning.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Learning.swift; sourceTree = "<group>"; };
@@ -137,6 +147,11 @@
 				00000000000000000001863E /* Editorial2A */,
 				16DBD88AA88B4A63B4D37182 /* Academy */,
 				B421C77B612C554A57001C06 /* Health.swift */,
+				87597CCD20D14DC19F39E962 /* DayExtras.swift */,
+				6C047797F1A14DC1B5A24DD8 /* DayEditor.swift */,
+				CA1D2D5DCDE94DC28175F5D1 /* Planner.swift */,
+				ED95DE76FEE241ACA3135601 /* Today.swift */,
+				48F374682AC0405E98170207 /* Design.swift */,
 				4B90063F48504C569992E2A0 /* Lesson.swift */,
 				A563D11F127A4EF89556B18E /* Courses.swift */,
 				6561FF2164F944ED9EF93612 /* Learning.swift */,
@@ -305,6 +320,11 @@
 				FB1D717210D2C93109A7B4E5 /* Ascend.swift in Sources */,
 				D608D57D430786BF9EDBD5A7 /* Dashboard.swift in Sources */,
 				3558B686C097CE4CA55F12E0 /* Health.swift in Sources */,
+				EB2421BF5A834C4EAA172156 /* DayExtras.swift in Sources */,
+				1C7DBFEDAD834226989BA6F7 /* DayEditor.swift in Sources */,
+				3FF1057DE9424112B8B476B8 /* Planner.swift in Sources */,
+				13D784E15812413C8C6C09F4 /* Today.swift in Sources */,
+				123EE37C9B864E9D92A549E0 /* Design.swift in Sources */,
 				01D07B59323C4E73AD6371CD /* Lesson.swift in Sources */,
 				4A9435033FD84132B6B3B7E3 /* Courses.swift in Sources */,
 				FBEBA3036ED94F9CB3526195 /* Learning.swift in Sources */,

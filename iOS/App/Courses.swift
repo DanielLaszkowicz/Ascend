@@ -1,15 +1,7 @@
 import SwiftUI
 
 extension Track {
-    var ink: Color {
-        switch id {
-        case "hair": Color(red:0.83,green:0.72,blue:0.93)
-        case "style": Color(red:0.57,green:0.82,blue:0.72)
-        case "talk": Color(red:0.96,green:0.7,blue:0.65)
-        case "lift": Color(red:0.6,green:0.8,blue:0.94)
-        default: Color(red:0.98,green:0.76,blue:0.45)
-        }
-    }
+    var ink:Color {DS.ink(category)}
 }
 struct Plate:View {
     let name:String
@@ -34,7 +26,7 @@ struct SaveLesson:View {
         }.accessibilityLabel(saved ? "Usuń z zapisanych":"Zapisz kurs").sensoryFeedback(.selection,trigger:saved)
     }
 }
-private struct PressStyle:ButtonStyle {
+struct PressStyle:ButtonStyle {
     @Environment(\.accessibilityReduceMotion) var reduced
     func makeBody(configuration:Configuration)->some View {
         configuration.label.foregroundStyle(Color.white)
@@ -55,11 +47,11 @@ struct CourseTile:View {
         let ink=path?.ink ?? .orange
         let record=school.journal.records[c.id]
         let vertical=type >= .xxLarge
-        let row=vertical ? AnyLayout(VStackLayout(alignment:.leading,spacing:10)):AnyLayout(HStackLayout(spacing:4))
+        let row=vertical ? AnyLayout(VStackLayout(alignment:.leading,spacing:10)):AnyLayout(HStackLayout(alignment:.top,spacing:4))
         NavigationLink {
-            CourseReader(c:c)
+            CourseReader(c:c,resume:resume)
         } label:{
-            VStack(alignment:.leading,spacing:10){
+            VStack(alignment:.leading,spacing:4){
                 Text((path?.category.uppercased() ?? "")+"  ·  \(c.minutes) min  ·  \(c.count) rozdz.")
                     .font(.caption.weight(.semibold)).tracking(0.7).foregroundStyle(ink).padding(.trailing,34)
                 row {
@@ -71,13 +63,16 @@ struct CourseTile:View {
                             if c.headings.indices.contains(n-1) {
                                 Text("\(n). "+c.headings[n-1]).font(.subheadline).foregroundStyle(Color(white:0.77))
                             }
-                            Label(r.location.progress>=0.99 ? "Podsumowanie":"Kontynuuj · ok. \(max(1,Int(ceil(Double(c.minutes)*(1-r.location.progress))))) min",systemImage:"arrow.right").font(.caption.bold()).foregroundStyle(ink)
+                            Label(c.resumeLabel(r),systemImage:"arrow.right").font(.caption.bold()).foregroundStyle(ink)
+                            if !r.read && r.location.progress<0.999 {
+                                Text("Pozostało ok. \(max(1,Int(ceil(Double(c.minutes)*(1-r.location.progress))))) min").font(.caption).foregroundStyle(DS.detail)
+                            }
                         } else {
-                            Text(c.goal).font(.callout).foregroundStyle(Color(white:0.76))
+                            Text(c.goal).font(.callout).foregroundStyle(DS.detail)
                             if c.deep {Text("Pogłębienie").font(.caption.bold()).foregroundStyle(ink)}
                         }
-                    }.frame(maxWidth:.infinity,alignment:.leading).fixedSize(horizontal:false,vertical:true)
-                    Plate(name:c.art,size:resume ? 110:feature ? 178:149).padding(.trailing,vertical ? 0:-10)
+                    }.frame(maxWidth:.infinity,alignment:.leading).fixedSize(horizontal:false,vertical:true).padding(.top,vertical ? 0:14)
+                    Plate(name:c.art,size:resume ? 110:feature ? 190:164).padding(.trailing,vertical ? 0:-10)
                 }
                 if let record {
                     HStack {
@@ -87,9 +82,7 @@ struct CourseTile:View {
                 }
             }.multilineTextAlignment(.leading).padding(19)
                 .frame(maxWidth:.infinity,minHeight:resume ? 185:feature ? 266:221,alignment:.leading)
-                .background(LinearGradient(colors:[Color(white:0.061),ink.opacity(0.09)],startPoint:.leading,endPoint:.bottomTrailing))
-                .clipShape(RoundedRectangle(cornerRadius:22))
-                .overlay(RoundedRectangle(cornerRadius:22).stroke(.white.opacity(0.18),lineWidth:0.8))
+                .editorialSurface(feature ? DS.secondary:DS.surface)
         }.buttonStyle(PressStyle()).accessibilityIdentifier("course-"+c.id)
         .contextMenu {
             Button("Więcej takich materiałów"){school.journal.votes[c.id]=1;school.journal.interests.insert(c.track)}
@@ -189,28 +182,28 @@ struct Discover:View {
                 LazyVStack(alignment:.leading,spacing:16){
                     if list.isEmpty {ContentUnavailableView("Brak dostępnych kursów",systemImage:"books.vertical")}
                     if let current {
-                        Text("Kontynuuj naukę").font(.title2.bold())
+                        Text("Kontynuuj naukę").font(DS.section)
                         CourseTile(c:current,resume:true)
                     }
                     if let selected {TrackLink(t:selected)}
                     if !picks.isEmpty {
-                        Text("Polecane dla Ciebie").font(.title2.bold())
+                        Text("Polecane dla Ciebie").font(DS.section)
                         ForEach(picks){c in CourseTile(c:c,feature:current==nil && selected==nil && picks.first==c)}
                     }
                     if selected==nil && !tracks.isEmpty {
-                        Text("Ścieżki rozwoju").font(.title2.bold())
+                        Text("Ścieżki rozwoju").font(DS.section)
                         ScrollView(.horizontal,showsIndicators:false){
                             LazyHStack{ForEach(tracks){t in TrackLink(t:t).containerRelativeFrame(.horizontal){w,_ in w*0.9}}}.scrollTargetLayout()
                         }.scrollTargetBehavior(.viewAligned)
                     }
                     if !more.isEmpty {
-                        Text("Odkrywaj więcej").font(.title2.bold())
+                        Text("Odkrywaj więcej").font(DS.section)
                         ForEach(more){c in CourseTile(c:c)}
                     }
                     NavigationLink("Biblioteka artykułów"){Shelf()}
-                }.padding(.horizontal,17).padding(.vertical,12)
-            }.id(group).transition(.opacity).refreshable{seed+=1;ranked=school.journal.rank(school.catalog,seed:seed)}
-        }.background(Color.black.ignoresSafeArea()).toolbar(.hidden,for:.navigationBar)
+                }.padding(.horizontal,DS.inset).padding(.vertical,12)
+            }.plannerScrollEdge().id(group).transition(.opacity).refreshable{seed+=1;ranked=school.journal.rank(school.catalog,seed:seed)}
+        }.background(DS.background.ignoresSafeArea()).toolbarBackground(.visible,for:.tabBar).toolbar(.hidden,for:.navigationBar)
         .onAppear{if ranked.isEmpty {ranked=school.journal.rank(school.catalog,seed:seed)}}
         .animation(reduced ? nil:.easeOut(duration:0.18),value:group)
         .sensoryFeedback(.selection,trigger:group)
@@ -236,31 +229,7 @@ struct CourseLibrary:View {
     }
 }
 
-struct StudyToday:View {
-    @EnvironmentObject var school:Academy
-    @Binding var article:Resource?
-    var body:some View {
-        let catalog=school.catalog
-        let insights=Atlas.live.cards.filter{catalog.insights.contains($0.id)}
-        VStack(alignment:.leading,spacing:14){
-            ForEach(catalog.courses.filter{school.journal.records[$0.id]?.assigned==true && school.journal.records[$0.id]?.practiced==false}){c in
-                if let lesson:Lesson=Catalog.load(c.id) {PracticePanel(c:c,task:lesson.task)}
-            }
-            if let current=school.journal.latest(catalog.courses){
-                Text("Kontynuuj naukę").font(.title2.bold())
-                CourseTile(c:current,resume:true)
-            }
-            if !insights.isEmpty {
-                let index=Calendar.current.ordinality(of:.day,in:.year,for:Date()) ?? 1
-                let card=insights[(index-1)%insights.count]
-                Text("Krótka lekcja").font(.title2.bold())
-                EditorialBlock(c:card){article=card}
-                NavigationLink("Wszystkie krótkie lekcje"){ShortReads(cards:insights)}
-            }
-        }
-    }
-}
-private struct ShortReads:View{
+struct ShortReads:View{
     let cards:[Resource]
     @State var selected:Resource?
     var body:some View{

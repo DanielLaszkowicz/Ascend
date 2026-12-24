@@ -34,13 +34,20 @@ Mapa grupuje tematy według zależności w danym obszarze. Złoty znacznik oznac
 
 Testy logiki sprawdzają kompletność wszystkich 78 tematów, kolejność wymagań, śledzenie celu i powrót do planu dnia. Podgląd SwiftUI dla macOS ma szerokość 440 punktów i przykładowy postęp. Właściwy układ na iOS wymaga osobnego sprawdzenia.
 
-## Biblioteka
-Na ekranie Dzisiaj przesuń karty w bok i otwórz artykuł. Zakładki są przechowywane lokalnie w aplikacji, osobno od postępu misji. W zakładce Biblioteka wybierz Zapisane lub wyszukaj tytuł. Ekran czytania zamkniesz gestem w dół. Udostępnianie wyniku znajdziesz obok poziomu.
+## Dzisiaj i nauka w 2.1
+
+Wszystkie nowe ekrany powinny korzystać z [systemu wizualnego](docs/DESIGN_SYSTEM.md). [Architektura Dzisiaj](docs/TODAY_ARCHITECTURE.md), [planer](docs/DAILY_PLANNER.md), [rutyny](docs/ROUTINES.md), [personalizacja](docs/PERSONALIZATION_ENGINE.md) i [integracja nauki](docs/LEARNING_INTEGRATION.md) opisują działanie wydania.
+
+W Dzisiaj wybierz dzień i użyj plusa przy planie. Stuknij kółko, aby oznaczyć wykonanie lub je cofnąć. Stuknij tytuł, aby edytować. W menu Dostosuj znajdziesz tryb dnia, priorytet, harmonogram, zaległości i podsumowanie. Widżety nadal pokazują program Ascend. Własne zadania i refleksje pozostają w aplikacji.
+
+Odkrywaj udostępnia ścieżki, kursy i bibliotekę wcześniejszych artykułów. Pod lupą znajdziesz wyszukiwanie, a pod ikoną zakładki zapisane materiały. Na końcu kursu możesz zaplanować ćwiczenie. Udostępnianie wyniku oraz ustawienia imienia są w Profilu.
+
+Testy logiki uruchom z katalogu iOS poleceniami `bash Tests/check-planner.sh`, `bash Tests/check-learning.sh` oraz `bash Tests/check-art.sh`. W wersji Debug na symulatorze zmienna środowiskowa ASCEND_DAY_PREVIEW wybiera odizolowany scenariusz. Obsługiwane wartości to Morning, Afternoon, Evening, Light, Focus, Empty, Completed, Many, Long, InProgress, FocusDone, TaskEditor, RoutineEditor, Review, Calendar i Time. Rozmiar tekstu wybierz w ustawieniach dostępności symulatora.
 
 ## Zdrowie
 Sekcja zawiera lokalny katalog z 22.12.2026. Ceny pochodzą z ofert DOZ i cennika Synevo Łódź. Nie aktualizują się automatycznie. Wyszukiwarka obejmuje wszystkie kategorie. Przycisk „Zapisz na wizytę” dodaje kartę do Pytań na tym urządzeniu. Pytania nie trafiają do udostępnianego wyniku ani widżetów.
 
 ## Grudniowa zmiana wyglądu
-W Dzisiaj stuknij baner, by otworzyć mapę. Odkrywaj zawiera przewijane karty, kategorie oraz dostęp do pełnej biblioteki pod lupą i zakładką. W Ascend wybierz temat z planu dnia i otwórz go dolnym przyciskiem. Ikona warstw otwiera pełne drzewo. Połączenia na ekranie skrótu grupują dzisiejsze tematy. Właściwe wymagania sprawdzisz w pełnym drzewie.
+Odkrywaj zawiera przewijane karty, kategorie oraz dostęp do pełnej biblioteki pod lupą i zakładką. W Ascend wybierz temat z planu dnia i otwórz go dolnym przyciskiem. Ikona warstw otwiera pełne drzewo. Połączenia na ekranie skrótu grupują dzisiejsze tematy. Właściwe wymagania sprawdzisz w pełnym drzewie.
 
 Odkrywaj zawiera 89 artykułów offline. Przewijaj pionowo i stuknij blok, aby przeczytać tekst. Źródła znajdziesz po rozwinięciu sekcji pod tekstem.

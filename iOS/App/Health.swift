@@ -85,7 +85,7 @@ struct HealthDetail:View {
             ScrollView {
                 VStack(alignment:.leading,spacing:18){
                     Label(item.tag,systemImage:item.icon).foregroundStyle(item.color).font(.subheadline.bold())
-                    Text(item.title).font(.system(.largeTitle,design:.serif,weight:.bold))
+                    Text(item.title).font(.system(.largeTitle,weight:.bold))
                     VStack(alignment:.leading,spacing:8) {
                         Text(item.product).font(.headline)
                         Text(item.price).font(.title2.bold()).foregroundStyle(item.color)
