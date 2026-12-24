@@ -108,12 +108,13 @@ private let heading=Font.system(.largeTitle,design:.rounded,weight:.heavy)
 struct PageHeader<Actions:View>:View {
     let title:String
     var subtitle:String?=nil
+    var magazine=false
     @ViewBuilder var actions:()->Actions
     var body:some View {
         HStack(spacing:8) {
             VStack(alignment:.leading,spacing:4){
                 if let subtitle {Text(subtitle).font(.subheadline).foregroundStyle(.secondary)}
-                Text(title).font(heading).lineLimit(2).minimumScaleFactor(0.8).accessibilityAddTraits(.isHeader)
+                Text(title).font(magazine ? .system(.largeTitle,weight:.bold):heading).lineLimit(2).minimumScaleFactor(0.8).accessibilityAddTraits(.isHeader)
             }
             Spacer(minLength:0)
             actions().font(.title2).foregroundStyle(.white)
@@ -131,7 +132,7 @@ struct CategoryBar:View {
                         Text(names[i]).font(.headline).foregroundStyle(group==i ? .white : Color.secondary)
                             .frame(minHeight:44).contentShape(Rectangle())
                             .overlay(alignment:.bottom){Capsule().fill(group==i ? Color.orange : .clear).frame(height:3)}
-                    }.accessibilityAddTraits(group==i ? .isSelected : [])
+                    }.id(i).accessibilityAddTraits(group==i ? .isSelected : [])
                 }
             }.padding(.horizontal,20)
         }.fixedSize(horizontal:false,vertical:true)
@@ -237,50 +238,43 @@ struct EditorialBlock:View {
     var preview:String?=nil
     let read:()->Void
     @Environment(\.dynamicTypeSize) private var type
-    @ScaledMetric(relativeTo:.title2) private var titleSize:CGFloat=27
+    @Environment(\.displayScale) private var scale
+    @ScaledMetric(relativeTo:.headline) private var titleSize:CGFloat=20
     private var category:String {
         ["face":"Wygląd","hard":"Wygląd","style":"Styl","sales":"Kariera","dating":"Relacje","social":"Relacje","body":"Forma"][c.area ?? ""] ?? c.section
     }
+    private var tint:Color {
+        ["Wygląd":Color(red:0.76,green:0.68,blue:0.84),"Styl":Color(red:0.52,green:0.77,blue:0.69),"Kariera":Color(red:0.88,green:0.71,blue:0.44),"Forma":Color(red:0.58,green:0.75,blue:0.88),"Relacje":Color(red:0.89,green:0.63,blue:0.53)][category] ?? .secondary
+    }
     var body:some View {
         let store=EditorialStore.shared
-        let image=(preview ?? store.assignments[c.id]).flatMap{store.image($0)}
-        let shape=RoundedRectangle(cornerRadius:19,style:.continuous)
-        let wide=image==nil || type.isAccessibilitySize
+        let image=(preview ?? store.assignments[c.id]).flatMap{store.image($0,scale:scale)}
+        let shape=RoundedRectangle(cornerRadius:18,style:.continuous)
+        let feature=image != nil && c.layout=="featured"
+        let vertical=type >= .xxLarge
+        let size:CGFloat=feature ? 146:112
+        let row=vertical ? AnyLayout(VStackLayout(alignment:.leading,spacing:12)):AnyLayout(HStackLayout(alignment:.center,spacing:12))
         Button(action:read){
-            VStack(alignment:.leading,spacing:0) {
-                HStack(spacing:5) {
-                    Text(category.uppercased()).tracking(1.7).font(.footnote.bold())
-                    Text("·  \(c.minutes) min").font(.subheadline)
-                }.padding(.trailing,36)
-                VStack(alignment:.leading,spacing:8){
+            row {
+                VStack(alignment:.leading,spacing:7){
+                    Text(category.uppercased()+"  ·  "+String(c.minutes)+" min")
+                        .font(.caption.weight(.medium)).tracking(1).foregroundStyle(tint)
+                        .padding(.trailing,image==nil || vertical ? 32:0)
                     Text(c.blockTitle ?? c.label)
-                        .font(.system(size:titleSize,weight:.heavy)).tracking(-0.55)
-                        .lineSpacing(0).fixedSize(horizontal:false,vertical:true)
-                    Text(c.teaser ?? c.summary ?? "").font(.subheadline).foregroundStyle(.white.opacity(0.86))
-                        .fixedSize(horizontal:false,vertical:true)
-                }.padding(.top,13)
-                if type.isAccessibilitySize,let image{EditorialIllustration(image:image,size:140)}
-            }
-            .padding(.leading,19).padding(.trailing,wide ? 20:0)
-            .frame(maxWidth:.infinity,alignment:.leading)
-            .containerRelativeFrame(.horizontal,alignment:.leading){width,_ in max(0,width-28) * (wide ? 1 : 0.54)}
-            .padding(.vertical,19)
-            .frame(maxWidth:.infinity,minHeight:wide ? 155:207,alignment:.topLeading)
-            .background {
-                GeometryReader{g in
-                    let w=g.size.width
-                    if let image,!wide {
-                        EditorialIllustration(image:image,size:w*0.78)
-                            .position(x:w*0.715,y:g.size.height*0.51)
-                        LinearGradient(stops:[.init(color:.black,location:0),.init(color:.black.opacity(0.93),location:0.32),.init(color:.black.opacity(0.68),location:0.475),.init(color:.clear,location:0.63)],startPoint:.leading,endPoint:.trailing)
-                        RadialGradient(colors:[.black.opacity(0.7),.clear],center:.topTrailing,startRadius:4,endRadius:74)
-                    }
+                        .font(.system(size:titleSize*(feature ? 1.2:1),weight:.semibold)).tracking(-0.35)
+                    Text(c.teaser ?? c.summary ?? "").font(.subheadline).lineSpacing(2).foregroundStyle(Color(white:0.74))
+                }.fixedSize(horizontal:false,vertical:true).frame(maxWidth:.infinity,alignment:.leading).layoutPriority(1)
+                if let image {
+                    EditorialIllustration(image:image,size:size)
+                        .frame(width:size,height:size)
                 }
-            }.background(.black).clipShape(shape).contentShape(shape)
+            }.padding(.horizontal,16).padding(.vertical,17)
+            .frame(maxWidth:.infinity,minHeight:image==nil ? 0:(feature ? 200:152),alignment:.leading)
+            .background(Color(red:16/255,green:16/255,blue:18/255),in:shape).contentShape(shape)
         }.buttonStyle(.plain).multilineTextAlignment(.leading).foregroundStyle(.white)
+        .overlay{shape.strokeBorder(.white.opacity(0.06),lineWidth:0.7).allowsHitTesting(false)}
         .accessibilityIdentifier("article-"+c.id)
-        .overlay(alignment:.topTrailing){SaveCard(card:c).font(.title3).tint(.white).padding(3)}
-        .overlay{shape.strokeBorder(.white.opacity(0.32),lineWidth:0.8).allowsHitTesting(false)}
+        .overlay(alignment:.topTrailing){SaveCard(card:c).font(.body).tint(.white.opacity(0.76))}
     }
 }
 struct Discover:View {
@@ -303,22 +297,33 @@ struct Discover:View {
     var body:some View {
         let cards=feed.filter{group==0 || buckets[group].contains($0.area ?? "")}
         VStack(spacing:10) {
-            PageHeader(title:"Odkrywaj"){
+            PageHeader(title:"Odkrywaj",magazine:true){
                 Button{library=0}label:{Image(systemName:"magnifyingglass").headerIcon()}.accessibilityLabel("Szukaj")
                 Button{library=1}label:{Image(systemName:"bookmark").headerIcon()}.accessibilityLabel("Zakładki")
             }
-            CategoryBar(names:names,group:$group)
-            if cards.isEmpty {ContentUnavailableView("Brak kart",systemImage:"rectangle.stack")}
+            ScrollViewReader { proxy in
+                CategoryBar(names:names,group:$group)
+                    .onChange(of:group){_,next in
+                        proxy.scrollTo(next,anchor:.center)
+                    }
+            }
+            if cards.isEmpty {ContentUnavailableView("Brak artykułów",systemImage:"rectangle.stack")}
             else {
                 ScrollView {
                     LazyVStack(spacing:11){
                         ForEach(cards){card in
                             EditorialBlock(c:card){selection=card}
                         }
-                    }.padding(.horizontal,14).padding(.bottom,32)
-                }.id(group)
+                    }.padding(.horizontal,17).padding(.top,3).padding(.bottom,44)
+                }.id(group).scrollIndicators(.hidden)
+                .mask(alignment:.bottom){
+                    VStack(spacing:0){
+                        Color.white
+                        LinearGradient(colors:[.white,.clear],startPoint:.top,endPoint:.bottom).frame(height:18)
+                    }
+                }
             }
-        }.toolbar(.hidden,for:.navigationBar)
+        }.background(Color.black.ignoresSafeArea()).toolbarBackground(.visible,for:.tabBar).toolbar(.hidden,for:.navigationBar)
         .sheet(item:$selection){Reader(card:$0)}
         .sheet(isPresented:Binding(get:{library != nil},set:{if !$0{library=nil}})){
             NavigationStack{Shelf(filter:library==1 ? 1:0).toolbar{ToolbarItem(placement:.cancellationAction){Button("Zamknij"){library=nil}}}}
@@ -458,17 +463,14 @@ struct Shelf:View {
             CategoryBar(names:["Wszystkie","Zapisane · \(ids.count)"],group:$filter)
             SearchLine(text:$query,hint:"Szukaj w bibliotece")
             if cards.isEmpty {
-                ContentUnavailableView("Brak kart",systemImage:"bookmark",description:Text(query.isEmpty ? "Stuknij zakładkę przy tekście, do którego chcesz wrócić." : "Spróbuj innego hasła."))
+                ContentUnavailableView("Brak artykułów",systemImage:"bookmark",description:Text(query.isEmpty ? "Stuknij zakładkę przy tekście, do którego chcesz wrócić." : "Spróbuj innego hasła."))
             } else {
                 ScrollView {
                     LazyVStack(spacing:12) {
                         ForEach(cards){c in
-                            HStack(spacing:6){
-                                Button{selection=c}label:{ReadingRow(card:c)}.buttonStyle(.plain)
-                                SaveCard(card:c)
-                            }.ascendPanel()
+                            EditorialBlock(c:c){selection=c}
                         }
-                    }.padding(.horizontal,20).padding(.bottom,32)
+                    }.padding(.horizontal,17).padding(.bottom,32)
                 }.id(filter).scrollDismissesKeyboard(.immediately)
             }
         }.background(.black).navigationTitle("Biblioteka").navigationBarTitleDisplayMode(.inline)

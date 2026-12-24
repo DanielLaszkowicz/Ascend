@@ -2,13 +2,15 @@ import Foundation
 struct Drawing:Codable,Identifiable {
     let id,category,file:String
     let cell:Int?
+    let retina2:String?
     let tags:[String]
     let synonyms:[String]?
     let general:Bool?
     var valid:Bool {
         !category.isEmpty && id.hasPrefix(category+"-") && id.count>category.count+1 &&
         !tags.isEmpty && tags.allSatisfy{!words($0).isEmpty} &&
-        !file.hasPrefix("/") && !file.contains("..") && !file.contains("\\") &&
+        [file,retina2].compactMap{$0}.allSatisfy{!$0.hasPrefix("/") && !$0.contains("..") && !$0.contains("\\")} &&
+        (retina2?.hasSuffix("@2x.png") ?? true) &&
         (cell.map{(0..<64).contains($0) && file.hasSuffix(".jpg")} ?? file.hasSuffix(".png"))
     }
 }
@@ -28,18 +30,24 @@ struct IllustrationResolver {
     func choices(category:String)->[Drawing]{items.filter{$0.category==category}}
     func assign(_ cards:[Resource],saved:[String:String]=[:])->[String:String]{
         var output=[String:String](),history=[String](),uses=[String:Int]()
-        let areas=["face":"wyglad","style":"styl","sales":"kariera","body":"forma"]
+        let areas=["face":"wyglad","style":"styl","sales":"kariera","body":"forma","hard":"wyglad","social":"relacje","dating":"relacje"]
         for card in cards {
             let category=card.category ?? areas[card.area ?? ""] ?? card.area
+            if card.layout=="text" {continue}
+            func matches(_ id:String)->Bool {
+                guard let item=byID[id] else{return false}
+                return category==nil || category==item.category
+            }
             let primary=words(([card.label,card.subcategory ?? ""]+(card.tags ?? [])).joined(separator:" "))
             let secondary=words(card.summary ?? "")
             let body=words(card.body ?? "")
             var best=0,candidates=[String]()
-            if let id=card.illustrationId,byID[id] != nil {candidates=[id]}
-            else if let id=saved[card.id],byID[id] != nil {candidates=[id]}
+            if let id=card.illustrationId,matches(id) {candidates=[id]}
+            else if let id=saved[card.id],matches(id) {candidates=[id]}
             else if card.area != "hard" || card.category != nil {
                 for (item,direct,related) in terms {
                     let same=category==item.category
+                    guard same || category==nil else{continue}
                     let a=direct.intersection(primary).count
                     let b=related.intersection(primary).count
                     let c=direct.intersection(secondary).count

@@ -20,7 +20,7 @@ struct Resource: Decodable, Identifiable {
     let id: String
     let area:String?
     let title, name, brand, body, summary, why, test, action, caution, url: String?
-    let blockTitle, teaser:String?
+    let blockTitle, teaser, layout:String?
     let illustrationId, category, subcategory: String?
     let tags: [String]?
     let sources: [String]?

@@ -8,32 +8,41 @@ import ImageIO
     let items=try decoder.decode([Drawing].self,from:Data(contentsOf:dir.appendingPathComponent("manifest.json")))
     let r=IllustrationResolver(items)
     precondition(r.items.count==items.count,"Duplicate id or invalid metadata")
-    let files=Set(items.map{$0.file})
+    let files=Set(items.flatMap{[$0.file,$0.retina2 ?? ""]})
     let disk=Set((FileManager.default.subpaths(atPath:dir.path) ?? []).filter{["png","jpg","jpeg"].contains(URL(fileURLWithPath:$0).pathExtension.lowercased())})
-    precondition(files==disk,"Missing or orphaned files: \(files.symmetricDifference(disk))")
+    precondition(files.count==items.count*2 && files==disk,"Missing or orphaned files: \(files.symmetricDifference(disk))")
     for f in files {
         let path=dir.appendingPathComponent(f)
         guard let src=CGImageSourceCreateWithURL(path as CFURL,nil),let img=CGImageSourceCreateImageAtIndex(src,0,nil) else {fatalError(f)}
-        let group=items.filter{$0.file==f}
-        if f.hasSuffix(".jpg"){
-            precondition(img.width==1664 && img.height==1664 && group.count==64 && Set(group.compactMap{$0.cell})==Set(0..<64))
-            for n in 0..<64 {
-                let tile=img.cropping(to:CGRect(x:n%8*208,y:n/8*208,width:208,height:208))!
-                let buf=CGContext(data:nil,width:64,height:64,bitsPerComponent:8,bytesPerRow:64,space:CGColorSpaceCreateDeviceGray(),bitmapInfo:0)!
-                buf.draw(tile,in:CGRect(x:0,y:0,width:64,height:64))
-                let pixels=UnsafeBufferPointer(start:buf.data!.assumingMemoryBound(to:UInt8.self),count:4096)
-                precondition(pixels.filter{$0>60}.count>100,"Empty tile \(n)")
-            }
-        }else{
-            precondition(group.count==1 && img.width==320 && img.height==320 && [.first,.last,.premultipliedFirst,.premultipliedLast].contains(img.alphaInfo),"Invalid PNG \(f)")
-        }
+        let expected=f.hasSuffix("@2x.png") ? 320:480
+        precondition(img.width==expected && img.height==expected && [.first,.last,.premultipliedFirst,.premultipliedLast].contains(img.alphaInfo),"Invalid PNG \(f)")
+        let ctx=CGContext(data:nil,width:64,height:64,bitsPerComponent:8,bytesPerRow:256,space:CGColorSpaceCreateDeviceRGB(),bitmapInfo:CGImageAlphaInfo.premultipliedLast.rawValue)!
+        ctx.draw(img,in:CGRect(x:0,y:0,width:64,height:64))
+        let px=ctx.data!.assumingMemoryBound(to:UInt8.self)
+        let visible=(0..<4096).filter{px[$0*4+3]>64}
+        precondition(visible.count>120 && visible.count<3600,"Bad transparency \(f)")
+        if visible.contains(where:{min($0%64,63-$0%64,$0/64,63-$0/64)<2}){print("Inspect edges",f)}
     }
     let cards=try decoder.decode(Atlas.self,from:Data(contentsOf:URL(fileURLWithPath:"Shared/base.json"))).cards
     let start=Date()
     let plan=r.assign(cards)
     print("seconds",Date().timeIntervalSince(start),"items",items.count,"cards",cards.count,"assigned",plan.count)
     precondition(cards.count>=30 && r.assign(cards.reversed(),saved:plan)==plan)
-    for (i,c) in cards.enumerated(){print(i,plan[c.id] ?? "-")}
+    for c in cards {
+        precondition((plan[c.id]==nil)==(c.layout=="text"),c.id)
+        if let id=plan[c.id],let zone=c.area,["dating","social"].contains(zone){precondition(id.hasPrefix("relacje-"))}
+    }
+    precondition(zip(cards,cards.dropFirst()).allSatisfy{!($0.layout=="featured" && $1.layout=="featured")})
+    for group in [["face","hard"],["style"],["sales"],["social","dating"],["body"]] {
+        let filtered=cards.filter{group.contains($0.area ?? "")}
+        precondition(zip(filtered,filtered.dropFirst()).allSatisfy{!($0.layout=="featured" && $1.layout=="featured")})
+    }
+    let oldSelection=Dictionary(uniqueKeysWithValues:cards.map{($0.id,"kariera-dialog")})
+    for card in cards where ["dating","social"].contains(card.area ?? "") {
+        let resolved=r.assign([card],saved:oldSelection)
+        precondition(resolved[card.id] != "kariera-dialog")
+    }
+    print(Dictionary(grouping:cards,by:{$0.layout ?? "unknown"}).mapValues{$0.count})
     print("Unused",Set(r.byID.keys).subtracting(plan.values).sorted())
     func card(_ name:String,_ forced:String?=nil)throws->Resource{
         var raw=["id":"test","title":name]

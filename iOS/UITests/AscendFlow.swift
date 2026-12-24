@@ -87,13 +87,34 @@ final class AscendFlow: XCTestCase {
         XCTAssertTrue(waves.waitForExistence(timeout:8))
         shot("Bloki")
         waves.tap()
-        XCTAssertTrue(app.buttons["Zamknij"].firstMatch.waitForExistence(timeout:5))
-        app.buttons["Zamknij"].firstMatch.tap()
-        app.swipeUp()
+        let close=app.buttons["Zamknij"].firstMatch
+        XCTAssertTrue(close.waitForExistence(timeout:8))
+        let save=app.buttons["Zapisz"].firstMatch
+        let changed=save.exists
+        if changed{save.tap()}
+        close.tap()
+        app.buttons["Zakładki"].firstMatch.tap()
+        let article=app.buttons["article-waves"].firstMatch
+        XCTAssertTrue(article.waitForExistence(timeout:6))
+        shot("Zapisane")
+        if changed {
+            article.tap()
+            app.buttons["Usuń z zapisanych"].firstMatch.tap()
+            close.tap()
+        }
+        close.tap()
+        for _ in 0..<4 {app.swipeUp(velocity:.fast)}
         shot("Przewijanie")
-        app.buttons["Styl"].firstMatch.tap()
-        XCTAssertTrue(app.buttons["article-coat"].waitForExistence(timeout:5))
-        shot("Styl")
+        for name in ["Wygląd","Styl","Kariera","Relacje","Forma"] {
+            let category=app.buttons[name].firstMatch
+            if !category.isHittable {app.buttons["Kariera"].firstMatch.swipeLeft()}
+            category.tap()
+            XCTAssertTrue(category.isSelected)
+            sleep(1)
+            shot(name)
+        }
+        for _ in 0..<5 {app.swipeUp(velocity:.fast)}
+        shot("Koniec")
         app.terminate()
         app.launchArguments=["-IllustrationGallery"]
         app.launch()

@@ -1,44 +1,52 @@
-# Ascend • Ilustracje 2A
+# Ascend / Odkrywaj 3.0
 
-## Źródło i format
+## Kompozycja
 
-Biblioteka jest w App/Editorial2A. Xcode kopiuje folder do pakietu aplikacji. Za zgodą właściciela źródłem jest Ascend-2A-podglad.jpg, 1664 × 1664 px, 8 kolumn i 8 wierszy. Plik nie ma kanału alfa. Każdy rysunek zajmuje pełne pole 208 × 208. Zachowano oryginał. Identyfikatory i tagi opracowano lokalnie. Brak oryginalnego manifestu z ZIP-a uniemożliwia porównanie jego nazw.
+Odkrywaj korzysta z jednej pionowej listy LazyVStack. Kategoria i nagłówek pozostają nad listą. Pod dolną krawędzią listy jest 18 pt wygaszenia, a pod ostatnim artykułem 44 pt odstępu. TabView pozostaje natywny. Magazynowy wariant PageHeader stosuje systemowy krój 34 pt Bold. Pozostałe zakładki zachowują własne nagłówki.
 
-manifest.json zawiera tablicę obiektów. Przykład pola arkusza i przyszłego osobnego pliku:
+EditorialBlock wykorzystuje dwie niezależne kolumny. Tekst ma pierwszeństwo i odstęp 12 pt od ilustracji. Tytuły używają SF Pro Semibold 20 lub 24 pt z Dynamic Type. Opis to subheadline, metadane to caption. Od rozmiaru xxLarge AnyLayout przenosi rysunek pod opis. Przycisk zakładki jest oddzielnym celem dotykowym 44 × 44 pt. Ilustracja jest dekoracyjna. Wysokości są minimami i rosną wraz z tekstem.
 
-```json
-[
-  {"id":"wyglad-aparat","category":"wyglad","file":"Ascend-2A-podglad.jpg","cell":0,"tags":["aparat","zdjęcie"]},
-  {"id":"styl-kapelusz","category":"styl","file":"kapelusz.png","tags":["kapelusz"],"synonyms":["fedora"]}
-]
-```
+| Pole layout | Zastosowanie | Min. wysokość | Grafika |
+| --- | --- | --- | --- |
+| standard | Jedna konkretna umiejętność lub wyjaśnienie | 152 pt | 112 pt |
+| featured | Warsztat, dłuższy przykład lub materiał przekrojowy | 200 pt | 146 pt |
+| text | Reguła, refleksja lub brak trafnego rysunku | Według treści | Brak |
 
-Numeracja cell biegnie od 0 do 63 wierszami od lewego górnego rogu. Drugi przykład przedstawia format rozszerzenia. Nie kopiuj tego fragmentu w miejsce całej biblioteki.
+Karty mają tło #101012, promień 18 pt, obrys biały 0,7 pt o kryciu 6%, margines listy 17 pt, przerwę 11 pt i wewnętrzny odstęp 16–17 pt. Brak efektów na samych ilustracjach. Nie stosuj kadrowania wypełniającego ani przesuwania rysunków pod tekst.
 
-## Przepływ danych
+## Redakcja
 
-Shared/Plan.swift dekoduje Resource ze starszymi oraz opcjonalnymi nowymi polami. App/Resolver.swift analizuje całą bazę w stałej kolejności. App/Editorial.swift wczytuje manifest raz przy pierwszym użyciu. Identyfikatory przypisań są lokalnie zapisane w UserDefaults pod kluczem ascend.editorial.2a. Stabilność zależy od niezmienności id wpisu i rysunku. Zmiana poprawnego, jawnego illustrationId ma pierwszeństwo przed pamięcią. Przy usunięciu pliku ponowne uruchomienie umożliwia nowe dopasowanie.
+W Shared/base.json zachowuj stabilne id, title, summary i body. Pisz osobne blockTitle i teaser. Nazwij konkretną sytuację, czynność lub wybór. W opisie podaj jedno pytanie, porównanie albo ćwiczenie, które artykuł rozwiązuje. Nie powtarzaj nagłówka. Nie dodawaj liczb i obietnic bez pokrycia. Zapisz layout przy artykule. Po zmianie kolejności sprawdź sąsiedztwo wyróżnień zarówno w całej liście, jak i w każdym filtrze.
 
-Najpierw sprawdzany jest jawny identyfikator, potem poprzedni wybór. Przy nowym doborze liczą się bezpośrednie tagi pasujące do tytułu, podkategorii i tagów wpisu, potem synonimy, zgodność streszczenia z treścią oraz słowa w treści. Kategoria rozstrzyga zbliżone trafienia. Opcjonalne general=true oznacza świadomie wybrany symbol całej kategorii. Obecna biblioteka nie narzuca takiego symbolu. Starsze wpisy hard wymagają jawnego wskazania albo uzupełnienia category, aby ograniczyć mylące skojarzenia. W pozostałych przypadkach zostaje wariant tekstowy. To lokalne reguły słownikowe, bez zapytań sieciowych.
-
-Przy remisie resolver unika ostatnich ośmiu grafik, szczególnie ostatniej, następnie porównuje częstość i id. Późniejsze filtrowanie talii nie zmienia przypisań.
-
-EditorialBlock w Odkrywaj używa EditorialIllustration. Arkusz JPG jest dekodowany przy pierwszym użyciu, pojedyncze pola są wydzielane bez obcinania marginesów. Core Image skaluje je metodą Lanczosa do 320 px na potrzeby Retina. Interpolacja nie przywraca detali źródła. NSCache przechowuje tylko wykorzystane obrazy z limitem kosztu 12 MiB. Rysunki są dekoracyjne. Pionowy LazyVStack pokazuje bloki z krótkim blockTitle i teaser. Ilustracja zajmuje prawą stronę tła i jest kadrowana w obrębie bloku. Przy rozmiarach dostępności przechodzi pod tekst. Zakładka działa niezależnie od otwierania artykułu.
-
-## Dodawanie zasobów
-
-1. Umieść kwadratowy PNG RGBA 320 × 320 w App/Editorial2A. Zachowaj marginesy, proporcje, grafitową fakturę i dyskretny akcent. Bez obwódek, napisów i dodatkowych kształtów tła.
-2. Dodaj do manifestu unikalne id z prefiksem kategorii, category, względną ścieżkę file oraz niepustą listę polskich tags. Dla PNG pomiń cell. Dodaj opcjonalne synonyms. Nie zmieniaj istniejących id. Przy pełnej wymianie arkusza na PNG zachowaj id i usuń arkusz po wymianie wszystkich pól.
-3. Z katalogu iOS wykonaj `bash Tests/check-art.sh`. Walidacja sprawdza metadane, kompletność arkusza, treść pól, wymiary, alfa PNG, duplikaty, brakujące i osierocone pliki. Unused oznacza poprawne ilustracje bez przypisania w aktualnej bazie, co nie blokuje kompilacji.
-4. Uruchom test AscendFlow/testEditorial w symulatorze. W Xcode w Edit Scheme → Run → Arguments dodaj `-IllustrationGallery` w konfiguracji Debug. Stuknij rysunek, aby porównać 80, 104 i 128 pt oraz zobaczyć fiszkę. Wyłącz argument po kontroli. Opcjonalne `-DiscoverPreview` otwiera Odkrywaj. Zmienna środowiskowa ASCEND_PREVIEW wybiera indeks początkowej karty w Debug.
-
-## Przyszły generator
-
-W tym projekcie nie ma serwera AI. Serializuj wynik resolver.choices(category:"kariera") do kontekstu generatora. Zwróć dane w formacie:
+W tej wersji nie ma generatora AI. Przyszły generator powinien dostać wynik choices(category:) i powyższe reguły redakcyjne. Może zwrócić null lub illustrationId z tej listy. Przykład fragmentu danych:
 
 ```json
-{"id":"article-001","category":"kariera","title":"Jak prowadzić rozmowę sprzedażową?","illustrationId":"kariera-headset","tags":["sprzedaż"]}
+{"id":"opening","area":"sales","layout":"featured","blockTitle":"Pierwsze 15 sekund rozmowy","teaser":"Od którego szczegółu zacząć telefon do klienta?","illustrationId":"kariera-telefon"}
 ```
 
-Generator może zwrócić null. Przekazuj wyłącznie id z bieżącej listy lub null. Resolver sprawdza istnienie id także po stronie aplikacji, przy braku lub błędzie używa lokalnego doboru. W starszych kartach pole area nadal działa. Utrzymuj stabilne identyfikatory artykułów przy aktualizacjach bazy.
+## Dobór grafiki
 
+App/Resolver.swift odrzuca zduplikowane id, niedozwolone ścieżki i obce kategorie. Stare area mapują się na kategorie ilustracji. Zarówno dating, jak i social korzystają z relacje. Prawidłowy jawny wybór ma pierwszeństwo przed zapisem w UserDefaults. Pozostałe artykuły są dopasowane według tematu, tagów, synonimów i kontekstu. Przy remisie liczą się ostatnie 8 grafik, liczba użyć i id. Wariant text pomija ilustrację. Starsze wpisy bez layout mają standardową kompozycję albo tekst, jeśli nie ma dopasowania. Zapisane artykuły nadal odwołują się do id artykułu.
+
+## Biblioteka
+
+Nowe oryginały znajdują się w oddzielnym pakiecie źródłowym Masters. Pierwsze 64 zachowują dotychczasowe id. Dodatkowe 10 obejmuje 6 motywów Relacji, 3 motywy konsultacyjne i perfumy. Referencją był zatwierdzony arkusz JPG 2A. Każdy nowy obraz wygenerowano osobno. Master ma przezroczystość, format kwadratowy i co najmniej 1024 px. W produkcji są tylko dwa pliki na motyw, 320 × 320 dla @2x i 480 × 480 dla @3x. ImageIO dekoduje odpowiedni wariant na żądanie. NSCache ma limit kosztu 12 MiB. Rysunki są dostępne offline.
+
+Kolory akwareli to zgaszona lawenda #9782AA, jadeit #548F80, ochra #C4954B, stalowy niebieski #668BA8 i terakota #B77D6B. Metadane używają jaśniejszych odcieni dla kontrastu na ciemnym tle.
+
+## Dodawanie rysunku
+
+1. Obok katalogu iOS umieść katalog v3 z pakietu źródłowego. Zapisz przezroczysty master jako v3/Masters/<id>.png. Zachowaj sylwetkę i 12–16% marginesu. Nie powiększaj małych wycinków jako zamiennika źródła.
+2. W App/Editorial2A/manifest.json dodaj unikalny id z prefiksem kategorii, category, tags i opcjonalnie synonyms. Ustaw file na Production/<id>@3x.png, a retina2 na Production/<id>@2x.png.
+3. Z katalogu nadrzędnego uruchom poniższe polecenia. Opcja --force ponownie przetwarza także już istniejące pliki. Skrypt zachowuje proporcje, w razie potrzeby powiększa przezroczysty margines i zapisuje warianty w sRGB.
+4. Sprawdź raport Unused. Nieużywane motywy są rezerwą redakcyjną. Osierocone pliki i powtórzone identyfikatory są błędem.
+5. Otwórz galerię w konfiguracji Debug przez argument -IllustrationGallery. Filtruj według kategorii, wyszukuj tagi i stuknij rysunek, by obejrzeć go przy 80, 104 i 128 pt oraz w rzeczywistym bloku. Wersja Release nie zawiera galerii. Argument -DiscoverPreview otwiera listę w trybie Debug.
+
+```sh
+swiftc v3/prepare.swift -o v3/prepare
+v3/prepare --force
+bash iOS/Tests/check-art.sh
+python3 v3/gallery.py
+```
+
+Przed wydaniem sprawdź AscendFlow/testEditorial, krańce listy, filtry, zapisane artykuły, rozmiary dostępności oraz iPhone SE i Pro Max. Przechowuj Masters poza zasobami targetu. Folder App/Editorial2A jest kopiowany do aplikacji jako folder Xcode. Nie trzeba dodawać osobnych referencji dla każdego pliku.

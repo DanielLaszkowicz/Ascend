@@ -7,9 +7,6 @@ final class EditorialStore {
     let resolver:IllustrationResolver
     let assignments:[String:String]
     private let cache=NSCache<NSString,UIImage>()
-    private lazy var context=CIContext(options:[.cacheIntermediates:false])
-    private var sheet:CGImage?
-    private var sheetName=""
     init(){
         root=Bundle.main.bundleURL.appendingPathComponent("Editorial2A")
         let folder=root
@@ -22,29 +19,16 @@ final class EditorialStore {
         if assignments != old {UserDefaults.standard.set(assignments,forKey:key)}
         cache.totalCostLimit=12*1024*1024
     }
-    func image(_ id:String)->UIImage?{
-        if let hit=cache.object(forKey:id as NSString){return hit}
+    func image(_ id:String,scale:CGFloat=3)->UIImage?{
         guard let item=resolver.byID[id] else{return nil}
-        let url=root.appendingPathComponent(item.file)
-        let bitmap:CGImage?
-        if let cell=item.cell {
-            if sheetName != item.file {
-                sheet=UIImage(contentsOfFile:url.path)?.cgImage
-                sheetName=item.file
-            }
-            guard let sheet,sheet.width==1664,sheet.height==1664 else{return nil}
-            bitmap=sheet.cropping(to:CGRect(x:cell%8*208,y:cell/8*208,width:208,height:208))
-        }else{bitmap=UIImage(contentsOfFile:url.path)?.cgImage}
-        guard let bitmap else{return nil}
-        let scaled:CGImage
-        if bitmap.width==208 {
-            let input=CIImage(cgImage:bitmap).clampedToExtent()
-            let output=input.applyingFilter("CILanczosScaleTransform",parameters:[kCIInputScaleKey:320.0/208.0,kCIInputAspectRatioKey:1.0])
-            scaled=context.createCGImage(output,from:CGRect(x:0,y:0,width:320,height:320)) ?? bitmap
-        } else {scaled=bitmap}
-        let result=UIImage(cgImage:scaled)
-        cache.setObject(result,forKey:id as NSString,cost:scaled.bytesPerRow*scaled.height)
-        return result
+        let small=scale<=2 && item.retina2 != nil
+        let file=small ? (item.retina2 ?? item.file) : item.file
+        if let hit=cache.object(forKey:file as NSString){return hit}
+        guard let src=CGImageSourceCreateWithURL(root.appendingPathComponent(file) as CFURL,nil),
+              let cg=CGImageSourceCreateImageAtIndex(src,0,[kCGImageSourceShouldCacheImmediately:true] as CFDictionary) else{return nil}
+        let image=UIImage(cgImage:cg,scale:small ? 2:3,orientation:.up)
+        cache.setObject(image,forKey:file as NSString,cost:cg.bytesPerRow*cg.height)
+        return image
     }
 }
 struct EditorialIllustration:View{
