@@ -1,0 +1,404 @@
+{
+ "chapters": [
+  {
+   "id": "sales7-1",
+   "title": "Zatrzymaj odruch rabatowania",
+   "blocks": [
+    {
+     "id": "sales7-46cc8e699fed",
+     "kind": "tekst",
+     "text": "„U konkurencji mam podobny abonament o 20 zł taniej”. Masz otwartą ofertę za 79 zł miesięcznie. Wiesz, że możesz sprawdzić dostępność promocji na pierwszy kwartał. Kursor już wędruje do odpowiedniej zakładki. Zanim klikniesz, zastanów się, jaką informację właściwie dostałeś."
+    },
+    {
+     "id": "sales7-1852b007053d",
+     "kind": "tekst",
+     "text": "Rozmówca podał różnicę w cenie i własną ocenę podobieństwa ofert. Nie powiedział jeszcze, czy płaci dziś 59 zł, dostał nową propozycję za tę kwotę, czy widział ją na banerze. Nie wiesz też, czy chce wydać najwyżej 59 zł, czy po prostu nie widzi powodu do dopłaty. To kilka różnych punktów wyjścia."
+    },
+    {
+     "id": "sales7-8bcbfff2abf0",
+     "kind": "tekst",
+     "text": "Spróbuj rozpocząć od prostego pytania. „Chcę dobrze zrozumieć tę różnicę. Z jaką ofertą porównuje pan nasze 79 zł?” Potem poczekaj. W tej lekcji przejdziesz przez kilka możliwych odpowiedzi na to samo pytanie. Każda prowadzi do innej decyzji o dalszej rozmowie."
+    },
+    {
+     "id": "sales7-df874b575d55",
+     "kind": "tekst",
+     "text": "Przykłady i kwoty są fikcyjne. Na własnym stanowisku opieraj się na warunkach, które potrafisz sprawdzić i które wolno ci zaproponować. Opisane interpretacje wypowiedzi klienta są hipotezami do sprawdzenia. Ton głosu, długość pauzy czy pojedyncze słowo nie pozwalają wiarygodnie przypisać komuś intencji negocjacyjnej."
+    },
+    {
+     "id": "sales7-ab1c0707ba76",
+     "kind": "Błąd",
+     "text": "„Proszę mi wierzyć, u nich na pewno są ukryte opłaty”. Sprzedawca stawia zarzut, chociaż nie widział dokumentu. Teraz klient może zacząć bronić własnego wyboru zamiast opowiadać, co dokładnie porównuje."
+    },
+    {
+     "id": "sales7-45f1faec9e8f",
+     "kind": "tekst",
+     "text": "Równie ryzykowna jest automatyczna deklaracja „zaraz coś z tym zrobię”. Dajesz sygnał, że niższa opłata jest w twoim zasięgu. Jeśli system pokaże brak promocji, trzeba będzie odwołać własną zapowiedź. Bezpieczniej nazwać czynność, którą faktycznie wykonasz. „Sprawdzę, jakie warianty mamy dla jednej karty”."
+    }
+   ]
+  },
+  {
+   "id": "sales7-2",
+   "title": "Kiedy granicą jest budżet",
+   "blocks": [
+    {
+     "id": "sales7-111579e9b1ea",
+     "kind": "tekst",
+     "text": "Pierwszy rozmówca mówi, że ustalił sobie miesięczny limit 60 zł. Ma już telefon i szuka samej usługi. Zależy mu na przewidywalnym rachunku. Tu pytanie o koszt obecnego pakietu może mieć mniejsze znaczenie niż ustalenie, czy podany limit obejmuje wszystkie obowiązkowe opłaty."
+    },
+    {
+     "id": "sales7-723f108ac944",
+     "kind": "Dialog",
+     "text": "„Czy te 60 zł ma obejmować również dodatkową kartę do zegarka?” „Tak. Jak się nie zmieści, wolę odpuścić zegarek”. „Sprawdzę więc najpierw wariant z obiema kartami w tej granicy. Jeśli go nie znajdę, pokażę koszt jednej”."
+    },
+    {
+     "id": "sales7-36054e7d41cd",
+     "kind": "tekst",
+     "text": "Klient sam podał warunek i wskazał element, z którego może zrezygnować. Masz podstawę do zmiany zakresu. Jeżeli w dostępnej ofercie jedna karta kosztuje 55 zł, a druga 10 zł, pełny wariant wynosi 65 zł. Pokaż oba składniki i konsekwencję odłożenia drugiej karty. Upewnij się, że klient rozumie, jak będzie wtedy działał zegarek w używanej przez niego konfiguracji."
+    },
+    {
+     "id": "sales7-9338fd3f1c56",
+     "kind": "tekst",
+     "text": "Gdy podstawowa usługa kosztuje co najmniej 65 zł, powiedz to wprost. Zamiast próbować przesunąć limit metodą „to tylko pięć złotych”, zapytaj, czy klient chce usłyszeć o innych możliwościach. Może woli zakończyć porównanie. Zaakceptuj ten wynik bez dopisywania powodu w rodzaju „jeszcze nie docenił jakości”."
+    },
+    {
+     "id": "sales7-01fe5762a2c5",
+     "kind": "tekst",
+     "text": "Uważaj na promocje krótsze niż okres zobowiązania. Przez trzy miesiące oferta kosztuje 49 zł, potem 69 zł przez kolejne dziewięć miesięcy. Średni koszt za rok wynosi 64 zł miesięcznie. Nawet przy niższej średniej w dziewięciu miesiącach rachunek przekroczyłby wskazaną granicę. Jeżeli klient określił limit dla każdego miesiąca, porównuj każdą stawkę oddzielnie."
+    },
+    {
+     "id": "sales7-7a2563bd9ff0",
+     "kind": "tekst",
+     "text": "Pytanie o budżet czasem zostaje bez odpowiedzi. „Nie chcę podawać, ile mogę wydać. Proszę powiedzieć, co pan proponuje”. Uszanuj to. Podaj dwa rzeczywiście różniące się warianty i ich pełne kwoty. Zapytaj, czy któryś mieści się w zakresie, który rozmówca chce rozważyć. Do dalszej rozmowy wystarczy taka informacja."
+    }
+   ]
+  },
+  {
+   "id": "sales7-3",
+   "title": "Kiedy oferty wyglądają podobnie",
+   "blocks": [
+    {
+     "id": "sales7-a5a4ad046e3d",
+     "kind": "tekst",
+     "text": "Druga osoba ma przed sobą wiadomość od operatora. Widzi 59 zł w nagłówku i rok umowy. Twoja propozycja również dotyczy dwunastu miesięcy. Zanim policzysz różnicę, poproś o odczytanie fragmentu opisującego okres obowiązywania stawki. Nie potrzebujesz numeru klienta, danych logowania ani całego dokumentu z informacjami osobowymi."
+    },
+    {
+     "id": "sales7-3396a1dcd9b3",
+     "kind": "tekst",
+     "text": "W tym przykładzie druga oferta kosztuje 59 zł przez pierwsze trzy miesiące, potem 79 zł przez dziewięć miesięcy. Dochodzi 30 zł aktywacji. Twoja wynosi 79 zł miesięcznie przez cały rok, bez opłaty początkowej. Załóżmy, że obie ceny obejmują ten sam zakres, wszystkie obowiązkowe opłaty zostały wymienione, a klient spełnia warunki obu propozycji."
+    },
+    {
+     "id": "sales7-397c8c6ad713",
+     "kind": "Obliczenie",
+     "text": "Trzy razy 59 zł daje 177 zł. Dziewięć razy 79 zł daje 711 zł. Po dodaniu 30 zł aktywacji otrzymujesz 918 zł za rok. Dwanaście razy 79 zł daje 948 zł. W tym zestawieniu tamta oferta pozostaje tańsza o 30 zł za cały okres."
+    },
+    {
+     "id": "sales7-62c30112c34a",
+     "kind": "tekst",
+     "text": "Powiedz, co wykazały liczby, także wtedy, gdy wypadają na korzyść drugiej firmy. „Przy takich warunkach oszczędza pan tam 30 zł w skali roku. Największa różnica jest w pierwszych trzech opłatach. Czy właśnie na początku zależy panu na niższych kosztach?” Dzięki temu klient może wskazać, że suma za rok i rozkład płatności mają dla niego różne znaczenie."
+    },
+    {
+     "id": "sales7-1989ece23f2f",
+     "kind": "tekst",
+     "text": "Jeżeli okresy zobowiązania się różnią, ostrożnie wybierz wspólny horyzont. Przy umowie na dwa lata porównanie wyłącznie pierwszych dwunastu miesięcy pomija kolejny rok obowiązkowych opłat. Pokaż całość zobowiązania każdej opcji oraz osobno koszty w czasie, który można uczciwie zestawić. Jeżeli cena po pierwszym roku pozostaje nieznana, zaznacz to w zestawieniu."
+    },
+    {
+     "id": "sales7-ea0acdb97840",
+     "kind": "tekst",
+     "text": "Sprawdź też warunki rabatów. Część propozycji może zakładać posiadanie innej usługi. Jeśli klient już ją ma i planuje zachować, ustalcie, co zmieni dodanie numeru. Gdy musiałby dopiero kupić dodatkowy produkt, uwzględnij jego koszt. Nie przypisuj całej opłaty za istniejącą usługę nowemu numerowi, jeżeli pozostanie dokładnie taka sama niezależnie od decyzji."
+    }
+   ]
+  },
+  {
+   "id": "sales7-4",
+   "title": "Kiedy dopłata nie ma zastosowania",
+   "blocks": [
+    {
+     "id": "sales7-6e5578461da3",
+     "kind": "tekst",
+     "text": "Trzeci klient rozumie różnicę. „Wiem, że u was jest większy pakiet i dodatkowa karta. Mam Wi-Fi w pracy i w domu. Po co mi to?” Właśnie dostałeś pytanie o zasadność zakupu. Przejrzyj z rozmówcą ostatnie miesiące korzystania z telefonu, o ile chce podać takie informacje."
+    },
+    {
+     "id": "sales7-bc657da654c5",
+     "kind": "tekst",
+     "text": "„Zwykle wychodzi mi osiem gigabajtów, a w wakacje raz przekroczyłem dwadzieścia”. Jeśli tańszy pakiet obejmuje trzydzieści, sam argument o większej liczbie danych ma niewielką siłę w opisanej sytuacji. Zapytaj o przewidywalne zmiany. „Czy w najbliższym roku spodziewa się pan korzystać z telefonu inaczej?” Wyjazd służbowy albo praca w miejscu bez sieci może zmienić wymagania. Brak planowanej zmiany też jest pełną odpowiedzią."
+    },
+    {
+     "id": "sales7-3c95ac072a96",
+     "kind": "tekst",
+     "text": "Zapytaj, co dzieje się po przekroczeniu limitu w obu wariantach. Jeżeli klient obawia się przerwy w dostępie, sposób obsługi przekroczenia może być ważniejszy od samej liczby gigabajtów. Sprawdź rzeczywiste zasady usługi. Nie przedstawiaj hipotetycznego wyjazdu jako pewnego powodu do wykupienia większego pakietu na cały rok."
+    },
+    {
+     "id": "sales7-6d4a30beb760",
+     "kind": "Przykład",
+     "text": "Dopłata 20 zł co miesiąc daje 240 zł rocznie. Jeżeli dodatkowa paczka danych na jeden wyjazd kosztuje 25 zł i zapewnia wymagany zakres, klient może racjonalnie wybrać mniejszy pakiet i pojedynczy dodatek. Trzeba jeszcze sprawdzić termin ważności i sposób włączenia paczki."
+    },
+    {
+     "id": "sales7-47fbfaf7720c",
+     "kind": "tekst",
+     "text": "A co, jeśli potrzebna funkcja występuje tylko w droższym planie? Zaproponuj próbę działania albo pokaż jej dokładny opis. „Mówiła pani o odbieraniu połączeń poza biurem na drugim urządzeniu. Sprawdźmy zgodność zegarka i numeru”. Jeżeli urządzenie okaże się nieobsługiwane, wycofaj argument o korzyści. Dodatkowa funkcja na liście wciąż istnieje, ale nie rozwiąże tego konkretnego zadania."
+    },
+    {
+     "id": "sales7-ac623250bccd",
+     "kind": "tekst",
+     "text": "W tym miejscu łatwo wpaść w pułapkę dokładania kolejnych zalet. Po każdym argumencie zadaj sobie pytanie, z której wypowiedzi klienta wynika jego użyteczność. Gdy nie potrafisz wskazać takiego zdania, pozwól rozmówcy ocenić dotychczasowe porównanie. Możliwe, że już ma komplet informacji."
+    }
+   ]
+  },
+  {
+   "id": "sales7-5",
+   "title": "Gdy chodzi o ryzyko zmiany",
+   "blocks": [
+    {
+     "id": "sales7-cb33f9b46e95",
+     "kind": "tekst",
+     "text": "Czwarta rozmówczyni po porównaniu opłat mówi, że różnica jest do przeżycia. „Tylko ostatnio przy przenosinach przez pół dnia klienci nie mogli się dodzwonić”. Rozmowa zaczęła się od dwudziestu złotych, a teraz dotyczy dostępności firmy. Kolejna obniżka może nie zmienić oceny tego ryzyka."
+    },
+    {
+     "id": "sales7-57117a2cb217",
+     "kind": "tekst",
+     "text": "Najpierw odtwórz znaczenie sytuacji. „Wtedy przez kilka godzin nie dało się przyjmować nowych rezerwacji. Chce pani ustalić, jak przejść przez zmianę bez podobnej przerwy. Zgadza się?” Gdy klientka potwierdzi, zapytaj o godziny największego ruchu, dostępne kanały zastępcze i osobę, która może sprawdzić działanie numeru po zmianie."
+    },
+    {
+     "id": "sales7-24cdf9bf7eae",
+     "kind": "tekst",
+     "text": "Następnie oddziel to, co operator deklaruje w warunkach, od tego, co sam chciałbyś obiecać. Jeżeli nie potrafisz potwierdzić dokładnego momentu przełączenia, powiedz to. Zaproponuj sprawdzenie procedury, terminów i możliwości kontaktu w razie problemu. Ustal, czy klientka chce otrzymać te informacje przed dalszą rozmową o cenie."
+    },
+    {
+     "id": "sales7-2b94807252d9",
+     "kind": "Dialog",
+     "text": "„Czy zagwarantuje pan, że nikt nie straci połączenia?” „Nie mogę tego zagwarantować. Mogę sprawdzić zasady przeniesienia i dostępne rozwiązania na czas przełączenia. Czy chce pani na tej podstawie ocenić, czy zmiana wchodzi w grę?”"
+    },
+    {
+     "id": "sales7-1456fcb86b61",
+     "kind": "tekst",
+     "text": "Nie próbuj samodzielnie wyceniać utraconych rezerwacji. Właścicielka może przyjmować część zapisów przez stronę albo oddzwaniać na podstawie historii połączeń. Jeżeli uzna ryzyko za niedopuszczalne, ustalcie, czy jest okres, w którym sytuacja się zmieni, na przykład przerwa urlopowa. Gdy zmiana pozostaje niemożliwa w każdym terminie, zakończ temat."
+    }
+   ]
+  },
+  {
+   "id": "sales7-6",
+   "title": "Przygotuj granice negocjacji",
+   "blocks": [
+    {
+     "id": "sales7-d345d56454b1",
+     "kind": "tekst",
+     "text": "Piąty rozmówca potwierdza, że zakres mu odpowiada. „Podoba mi się, ale jeśli zejdziecie do 69 zł, możemy dzisiaj rozmawiać o zamówieniu”. Zanim odpowiesz, sprawdź, co rzeczywiście wolno ci zmieniać. W niektórych firmach ceny są stałe. Możesz wtedy porównywać dostępne taryfy, choć nie masz możliwości negocjowania indywidualnej stawki."
+    },
+    {
+     "id": "sales7-fbc44268c11f",
+     "kind": "tekst",
+     "text": "Program on Negotiation opisuje pojęcie BATNA jako najlepszą dostępną alternatywę na wypadek braku porozumienia. Zastosuj je do własnego przygotowania. Co rzeczywiście zrobisz, jeśli klient nie wybierze propozycji? Możesz zamknąć sprawę, sprawdzić inny dostępny zakres albo umówić powrót w terminie, którego chce klient. Odróżnij realny plan od nadziei, że ktoś w firmie wyjątkowo przyzna ci rabat."
+    },
+    {
+     "id": "sales7-aa54e58376c0",
+     "kind": "tekst",
+     "text": "Druga strona również ma alternatywę. Może odnowić obecną umowę, wybrać konkurenta lub poczekać z zakupem. Jeżeli chcesz ją zrozumieć, zapytaj, co rozmówca rozważa w razie braku odpowiedniego wariantu. Nie przypisuj mu najsłabszej opcji tylko dlatego, że wtedy łatwiej byłoby uzasadnić twoją cenę."
+    },
+    {
+     "id": "sales7-b60a6b9359c7",
+     "kind": "tekst",
+     "text": "Przed rozmową wypisz trzy kolumny. Do pierwszej trafią elementy stałe, do drugiej dostępne warianty, do trzeciej sprawy wymagające potwierdzenia. Przy każdej zmianie zanotuj skutek dla klienta. Plan za 69 zł może mieć krótszy okres wsparcia albo obejmować jedną kartę zamiast dwóch. Jeżeli zakres maleje, nazwij dokładnie tę różnicę."
+    },
+    {
+     "id": "sales7-41a7a292f09f",
+     "kind": "Błąd",
+     "text": "„Załatwię panu lepszą cenę, ale tylko teraz”. Bez rzeczywistego ograniczenia czasowego i potwierdzonych uprawnień jest to próba wywarcia presji. Jeżeli konkretna promocja ma termin, podaj go wraz z warunkami skorzystania i pozwól klientowi zdecydować."
+    },
+    {
+     "id": "sales7-ddd944dd101d",
+     "kind": "tekst",
+     "text": "Gdy musisz skonsultować wyjątek, określ, jaką propozycję przekazujesz do oceny i kiedy wrócisz z informacją. „Zapytam o możliwość obniżenia opłaty początkowej przy zachowaniu tego zakresu. Odpowiedź mogę przekazać jutro do piętnastej”. Wybierz termin, którego potrafisz dotrzymać. Zastrzeż, że chodzi o sprawdzenie możliwości."
+    }
+   ]
+  },
+  {
+   "id": "sales7-7",
+   "title": "Negocjacje z właścicielem firmy",
+   "blocks": [
+    {
+     "id": "sales7-39ec039946ab",
+     "kind": "tekst",
+     "text": "Przenieś teraz tę metodę do sprzedaży programu do zarządzania grafikiem. Właściciel firmy sprzątającej potrzebuje dostępu dla sześciu brygadzistów. Twój program kosztuje 40 zł miesięcznie za osobę. Konkurencja proponuje 35 zł. Różnica przy sześciu kontach wynosi 30 zł miesięcznie i 360 zł w ciągu dwunastu miesięcy przy niezmiennej liczbie kont."
+    },
+    {
+     "id": "sales7-c543e72e3cc1",
+     "kind": "tekst",
+     "text": "Klient twierdzi, że zapłaci najwyżej 210 zł miesięcznie. Pytasz, co musi mieć każdy użytkownik. Okazuje się, że cztery osoby regularnie zmieniają grafik, a dwie tylko sprawdzają rozkład pracy i zgłaszają błędy. W twojej przykładowej ofercie konto z samym podglądem kosztuje 20 zł. Cztery pełne i dwa ograniczone dałyby 200 zł miesięcznie."
+    },
+    {
+     "id": "sales7-a1cd63c5144d",
+     "kind": "tekst",
+     "text": "Na papierze mieścicie się w limicie. Zanim przedstawisz to jako rozwiązanie, ustal znaczenie słów „zgłaszają błędy”. Czy potrzebują komentarza w programie, czy wystarczy dotychczasowy kontakt z koordynatorem? Czy w czasie urlopów zastępują kolegów i wtedy samodzielnie edytują grafik? Ustal też, w jakim terminie oraz za jaką opłatą można zmienić uprawnienia."
+    },
+    {
+     "id": "sales7-2e7df776d5d9",
+     "kind": "Wariant A",
+     "text": "Zgłoszenia odbywają się na spotkaniu, obie osoby mają stały zakres obowiązków i nie przejmują edycji. Zaproponuj próbę na koncie z podglądem. Jeśli wszystkie potrzebne dane są widoczne, porównaj cenę 200 zł z rzeczywistymi warunkami drugiego dostawcy."
+    },
+    {
+     "id": "sales7-d87d49f4016e",
+     "kind": "Wariant B",
+     "text": "Obie osoby zastępują brygadzistów w okresie urlopowym. Wtedy potrzebują edycji. Przy sześciu pełnych kontach koszt wzrośnie do 240 zł za taki miesiąc. Jeśli limit jest sztywny w każdym miesiącu, rozwiązanie nie spełnia warunku przez cały rok."
+    },
+    {
+     "id": "sales7-362f201ffbb8",
+     "kind": "Wariant C",
+     "text": "Program ujawnia na koncie z podglądem dane wszystkich zespołów, choć każda osoba powinna widzieć wyłącznie swój grafik. Zatrzymaj propozycję i sprawdź z dostawcą dostępne ograniczenia widoczności. Dopasowanie ceny traci znaczenie, dopóki wybrany wariant nie odpowiada wymaganiom organizacji."
+    },
+    {
+     "id": "sales7-1cfdfcc2d7e7",
+     "kind": "tekst",
+     "text": "Omów z właścicielem wyłącznie warianty zgodne z ustalonym sposobem pracy. Porównanie sześciu pełnych kont konkurenta z czterema pełnymi i dwoma ograniczonymi u ciebie wymaga jasnego opisania zakresu. Powiedz też, czy istnieje wymóg zakupu minimalnej liczby licencji, rozliczenie roczne albo dodatkowa opłata za wdrożenie. Jedna z tych informacji może zmienić wynik całego porównania."
+    }
+   ]
+  },
+  {
+   "id": "sales7-8",
+   "title": "Zamknij wątek z jasnym wynikiem",
+   "blocks": [
+    {
+     "id": "sales7-a5335c56179b",
+     "kind": "tekst",
+     "text": "Po przedstawieniu wariantów wróć do pierwszej wypowiedzi klienta. „Na początku mówił pan o różnicy 30 zł miesięcznie. Przy dwóch kontach z podglądem mieścimy się w limicie, ale w lipcu potrzebuje pan pełnej edycji dla wszystkich. Jak chciałby pan uwzględnić ten miesiąc przy wyborze?” Dzięki temu sprawdzasz, czy pierwsza trudność nadal pozostaje aktualna."
+    },
+    {
+     "id": "sales7-de6214739792",
+     "kind": "tekst",
+     "text": "Jeśli klient chce się zastanowić, zapytaj, czy w decyzji pomogłoby zestawienie ustaleń. Podaj kwoty, okres, różnice w uprawnieniach i otwarte pytania. Możesz zaproponować termin ponownego kontaktu, jeżeli rozmówca go chce. Jeżeli prosi o pozostawienie decyzji po swojej stronie, nie twórz zobowiązania do kolejnego telefonu."
+    },
+    {
+     "id": "sales7-b089a4eb32b8",
+     "kind": "tekst",
+     "text": "Jeśli klient proponuje rozwiązanie pośrednie, przelicz je od początku. Właściciel może zapytać o pięć kont pełnych i jedno z podglądem. Pięć razy 40 zł oraz 20 zł za podgląd daje 220 zł. Wskaż, o ile ten wariant przekracza ustalone 210 zł. Zapytaj, czy zmieniło się założenie o limicie, czy po prostu chcieliście sprawdzić jeszcze jedną konfigurację. Samo rozważenie droższego wariantu nie oznacza, że firma zwiększyła budżet."
+    },
+    {
+     "id": "sales7-0fa345ac3a20",
+     "kind": "tekst",
+     "text": "Przy kilku przeliczeniach ponumeruj warianty i wróć na końcu do wybranego. Podczas rozmowy łatwo zapamiętać niską cenę pierwszej wersji razem z szerszym zakresem ostatniej. Prześlij wycenę, w której każda kwota występuje w jednym wierszu z konkretną liczbą kont oraz poziomem uprawnień. Zachowaj też informację, na jaki okres została przygotowana i do kiedy obowiązuje."
+    },
+    {
+     "id": "sales7-b14d5d703b75",
+     "kind": "tekst",
+     "text": "Gdy rozmówca odmawia, uszanuj decyzję. W notatce zapisz potwierdzony powód, o ile został podany. „W miesiącach urlopowych sześć pełnych kont przekracza limit” daje zespołowi bardziej przydatną informację niż ogólne „cena”. Gdy przyczyny nie znasz, zaznacz to. Nie klasyfikuj każdej odmowy po przedstawieniu oferty jako przegranej cenowej."
+    },
+    {
+     "id": "sales7-3c9a20afb4fc",
+     "kind": "tekst",
+     "text": "Na koniec przeanalizuj własną reakcję. Jakie było pierwsze pytanie po usłyszeniu obiekcji? Czy zmieniłeś ofertę, zanim ustaliłeś punkt odniesienia? Czy klient usłyszał o ograniczeniach nowego wariantu przed podaniem decyzji? Odpowiedzi podpowiedzą, który moment warto powtórzyć w ćwiczeniu z drugą osobą."
+    },
+    {
+     "id": "sales7-5dea7e070746",
+     "kind": "tekst",
+     "text": "Kolejna lekcja dotyczy chwili, w której obiekcja została wyjaśniona, a klient zaczyna pytać o termin lub szczegóły uruchomienia. Nauczysz się wtedy odróżniać zainteresowanie realizacją od wyraźnej decyzji o zakupie."
+    }
+   ]
+  }
+ ],
+ "summary": [
+  "Ustal, co klient porównuje i czy limit dotyczy każdego miesiąca.",
+  "Podaj koszt całego zobowiązania oraz różnice w zakresie.",
+  "Przed negocjacją poznaj własne uprawnienia i realne alternatywy.",
+  "Zapisz konkretną przyczynę odmowy tylko wtedy, gdy klient ją podał."
+ ],
+ "quiz": [
+  {
+   "prompt": "„U konkurencji mam podobny abonament o 20 zł taniej”. Które pytanie najlepiej ustala punkt odniesienia?",
+   "options": [
+    "Z jaką ofertą porównuje pan nasze 79 zł?",
+    "Czy mogę pokazać większy pakiet danych?",
+    "Czy przy 10 zł rabatu wybierze pan nas?"
+   ],
+   "correct": [
+    0
+   ],
+   "explanation": "Najpierw ustal, co zostało porównane. Pozostałe odpowiedzi zakładają, że znasz już istotę obiekcji.",
+   "chapter": 1
+  },
+  {
+   "prompt": "Limit to 60 zł w każdym miesiącu. Który wariant mieści się w nim przy podanych pełnych kosztach?",
+   "options": [
+    "Stałe 59 zł przez dwanaście miesięcy",
+    "Pierwszy miesiąc 70 zł, potem po 50 zł",
+    "Trzy miesiące po 39 zł, potem po 65 zł"
+   ],
+   "correct": [
+    0
+   ],
+   "explanation": "Każdy miesiąc musi spełniać warunek. Średnia nie zastępuje limitu okresowego.",
+   "chapter": 2
+  },
+  {
+   "prompt": "Trzy opłaty po 59 zł, dziewięć po 79 zł i 30 zł aktywacji. Jaki jest koszt roczny?",
+   "options": [
+    "918 zł",
+    "948 zł",
+    "888 zł"
+   ],
+   "correct": [
+    0
+   ],
+   "explanation": "177 zł i 711 zł daje 888 zł przed doliczeniem aktywacji. 948 zł to cena drugiej oferty.",
+   "chapter": 3
+  },
+  {
+   "prompt": "Właścicielka obawia się przerwy w odbiorze połączeń. Co zrobisz w pierwszej kolejności?",
+   "options": [
+    "Zaproponuję rabat za pierwszy miesiąc",
+    "Zapewnię ją o ciągłości obsługi w dniu zmiany",
+    "Ustalę godziny krytyczne i sprawdzę procedurę"
+   ],
+   "correct": [
+    2
+   ],
+   "explanation": "Problem dotyczy działania firmy. Rabat nie wyjaśnia ryzyka, a obietnica wymaga podstaw.",
+   "chapter": 5
+  },
+  {
+   "prompt": "Kiedy wariant za 200 zł przestaje spełniać limit 210 zł?",
+   "options": [
+    "W miesiącu, w którym sześć osób musi edytować",
+    "Gdy dwie osoby stale korzystają tylko z podglądu",
+    "Kiedy grafik układają zawsze cztery osoby"
+   ],
+   "correct": [
+    0
+   ],
+   "explanation": "Sześć pełnych kont kosztuje 240 zł. Taki miesiąc trzeba uwzględnić przed rekomendacją.",
+   "chapter": 7
+  }
+ ],
+ "task": {
+  "title": "Trzy wersje obiekcji",
+  "instructions": "Nagraj trzy odpowiedzi na „u konkurencji mam 20 zł taniej”. Za każdym razem zacznij jednym pytaniem. Odegraj kolejno sztywny limit, niezrozumiałą dopłatę i obawę przed przerwą w usłudze. Zaproponuj inny krok dla każdej wersji.",
+  "minutes": 9,
+  "criteria": "W pierwszej wersji sprawdź wszystkie miesiące. W drugiej powiąż funkcję z zadaniem. W trzeciej ustal, co trzeba zweryfikować przed zmianą."
+ },
+ "sources": [
+  {
+   "id": "dab209a2ad5e",
+   "author": "Program on Negotiation, Harvard Law School",
+   "title": "BATNA",
+   "year": "b.d.",
+   "url": "https://www.pon.harvard.edu/category/batna/",
+   "kind": "materiał uzupełniający",
+   "checked": "2026-12-24",
+   "chapters": [
+    "sales7-6",
+    "sales7-7"
+   ]
+  },
+  {
+   "id": "68623e266531",
+   "author": "OpenStax",
+   "title": "Principles of Marketing, 15.3 Steps in the Personal Selling Process",
+   "year": "2023",
+   "url": "https://openstax.org/books/principles-marketing/pages/15-3-steps-in-the-personal-selling-process",
+   "kind": "podręcznik",
+   "checked": "2026-12-24",
+   "chapters": [
+    "sales7-1",
+    "sales7-8"
+   ]
+  }
+ ]
+}

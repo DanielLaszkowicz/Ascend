@@ -1,0 +1,191 @@
+{
+ "chapters": [
+  {
+   "id": "sales6-1",
+   "title": "Zaczynasz od końca demonstracji",
+   "blocks": [
+    {
+     "id": "sales6-f1dabbd5fd69",
+     "kind": "tekst",
+     "text": "Przyjeżdżasz do małego studia projektowego z dwoma laptopami. Szefowa ma za chwilę spotkanie. „Niech mi pan pokaże, czy na tym da się normalnie pracować u klienta”. Możesz po kolei wymienić procesor, pamięć, ekran i dostępne porty. Po trzech minutach wciąż pozostanie pytanie, co znaczy dla niej normalna praca u klienta."
+    },
+    {
+     "id": "sales6-b90832843027",
+     "kind": "tekst",
+     "text": "Poproś o opis ostatniej wizyty. Projektantka otworzyła dużą prezentację, podłączyła komputer do ekranu w sali i równolegle wprowadzała poprawki w arkuszu. Najwięcej czasu zajęło jej znalezienie pasującego przewodu. Zmienia to plan pokazu. Zacznij od podłączenia do ekranu i przejścia między dwoma programami. Dopiero potem uzasadnij, które cechy komputera umożliwiły wykonanie zadania."
+    },
+    {
+     "id": "sales6-f3f5b209dd32",
+     "kind": "tekst",
+     "text": "W literaturze o sprzedaży osobistej demonstracja stanowi część prezentacji rozwiązania. Poniżej przećwiczysz autorski sposób przygotowania takiej prezentacji. Przed spotkaniem dokończ zdanie „Po pokazie klient będzie mógł sam ocenić, czy…”. Jeżeli wpiszesz „sprzęt jest dobry”, trudno będzie ustalić wynik. „Czy potrafi w minutę podłączyć się do znanego ekranu i uruchomić prezentację” daje obu stronom konkretną próbę."
+    }
+   ]
+  },
+  {
+   "id": "sales6-2",
+   "title": "Z cechy zbuduj sprawdzalną korzyść",
+   "blocks": [
+    {
+     "id": "sales6-0209f3485556",
+     "kind": "tekst",
+     "text": "Rozpisz propozycję od strony użytkownika. Co próbuje zrobić? Co mu w tym przeszkadza? Który element produktu zmienia przebieg czynności? Jak zobaczy tę zmianę? Cztery odpowiedzi pozwalają odsiać cechy techniczne, o których mógłbyś mówić długo, chociaż w tej sytuacji niczego nie rozstrzygają."
+    },
+    {
+     "id": "sales6-bd6b3f2aec1a",
+     "kind": "Przykład",
+     "text": "„W sali, którą pani opisała, jest przewód HDMI. Ten model ma zgodne wyjście, więc dziś podłączymy go bez przejściówki. W drugim modelu do tego przewodu potrzebujemy adaptera. Proszę spróbować najpierw samodzielnie”."
+    },
+    {
+     "id": "sales6-6475c3b90a39",
+     "kind": "tekst",
+     "text": "Zwróć uwagę na granice takiej wypowiedzi. Obejmuje ona konkretny ekran, przewód i urządzenie. Nie masz podstaw do obiecywania, że od dziś w każdej sali wszystko zadziała. Zapytaj, jakie inne złącza pojawiają się w miejscach, które odwiedza projektantka. Gdy nie wie, zaproponuj sprawdzenie wyposażenia przed najbliższym wyjazdem."
+    },
+    {
+     "id": "sales6-fc24ac0ba595",
+     "kind": "tekst",
+     "text": "Drugi przykład dotyczy prezentacji abonamentu przez telefon. Klient chce widzieć zużycie danych na numerach zespołu. Zamiast czytać listę funkcji panelu, przejdź z nim przez bezpieczne demo na przykładowym koncie. „Wybieramy numer testowy i miesiąc. Tutaj widać datę ostatniej aktualizacji”. Jeżeli dane docierają z opóźnieniem, powiedz to właśnie teraz. W tej chwili rozmówca ocenia, czy informacja jest wystarczająco świeża do jego zastosowania."
+    }
+   ]
+  },
+  {
+   "id": "sales6-3",
+   "title": "Uczciwe porównanie wymaga tych samych warunków",
+   "blocks": [
+    {
+     "id": "sales6-c823b4223ab8",
+     "kind": "tekst",
+     "text": "Na pierwszym laptopie otwierasz plik zapisany lokalnie. Na drugim pobierasz go z sieci. Klient widzi różnicę dwudziestu sekund. Co porównałeś? W tej sytuacji nie sposób oddzielić wpływu sieci od czasu otwierania pliku na komputerze. Ujednolić trzeba kolejność czynności, położenie pliku, sposób zasilania oraz ustawienia, które istotnie wpływają na wynik."
+    },
+    {
+     "id": "sales6-f31f2ec4b26e",
+     "kind": "tekst",
+     "text": "Użyj tego samego demonstracyjnego dokumentu w obu urządzeniach. Poproś projektantkę o ocenę, czy odpowiada rozmiarem i rodzajem treści temu, z czym zwykle pracuje. Zestaw slajdów zawierających wyłącznie tekst niewiele powie o obsłudze prezentacji z dużymi wizualizacjami wnętrz. Jeżeli nie masz odpowiedniego pliku, nazwij ograniczenie i umów próbę z materiałem przygotowanym do bezpiecznego pokazu."
+    },
+    {
+     "id": "sales6-deabfc73075a",
+     "kind": "Błąd",
+     "text": "Po jednym udanym uruchomieniu sprzedawca stwierdza, że komputer nigdy się nie zawiesi. Próba dostarcza informacji o konkretnym zadaniu w danych warunkach. Przyszłe wersje programów, inne dokumenty i obciążenie komputera pozostają poza zakresem obserwacji."
+    },
+    {
+     "id": "sales6-413bb7d2c2bf",
+     "kind": "tekst",
+     "text": "Sprawdź też koszt zestawu potrzebnego do uzyskania pokazanego wyniku. Jeśli na drugim laptopie użyłeś przejściówki, która nie wchodzi w skład oferty, podaj jej cenę. Gdy na pierwszym prezentacja działa dzięki dodatkowej licencji, dopisz również ją, o ile klient nie ma już odpowiednich uprawnień. Porównuj kompletne warianty i rozdziel zakup jednorazowy od opłaty powracającej."
+    }
+   ]
+  },
+  {
+   "id": "sales6-4",
+   "title": "Oddaj ster osobie, która będzie używać produktu",
+   "blocks": [
+    {
+     "id": "sales6-7c1d1d9ae519",
+     "kind": "tekst",
+     "text": "Podczas pierwszej próby możesz pokazać czynność. W drugiej pozwól klientce powtórzyć ją od momentu wyjęcia sprzętu z torby. Zwróć uwagę, w którym miejscu zawahała się albo poprosiła o wskazówkę. Zanim podpowiesz, zapytaj, czego szuka. Możesz odkryć, że problemem jest oznaczenie gniazda, długość przewodu lub układ klawiszy, którego sam przestałeś zauważać."
+    },
+    {
+     "id": "sales6-f5676aac0c77",
+     "kind": "tekst",
+     "text": "Zamiast pytać „podoba się?”, poproś o odniesienie do poprzedniego spotkania. „Co byłoby łatwiejsze w sali u ostatniego klienta? Co nadal wymagałoby przygotowania?” Przy dwóch opcjach zapytaj, jaką różnicę zauważyła sama. Jeśli mówi, że żadnej istotnej, potraktuj to jako wynik. Droższy model może przegrać, jeśli jego zalety dotyczą zadań, których studio nie wykonuje."
+    },
+    {
+     "id": "sales6-8db0333a9b1a",
+     "kind": "tekst",
+     "text": "Zdarza się, że pokaz kończy się błędem. Nazwij moment awarii i zachowaj warunki próby. „Po przełączeniu na drugi ekran zniknęły notatki prowadzącej. Sprawdzę ustawienia widoku”. Jeśli uda się poprawić konfigurację, powtórz próbę od początku. Zapisz, czy ustawienie trzeba zmieniać za każdym razem. W przeciwnym razie obiecana oszczędność czasu może zniknąć przy następnym wyjeździe."
+    }
+   ]
+  },
+  {
+   "id": "sales6-5",
+   "title": "Przygotuj krótkie podsumowanie dla nieobecnych",
+   "blocks": [
+    {
+     "id": "sales6-f4935914796c",
+     "kind": "tekst",
+     "text": "Właściciel studia ma zatwierdzić wydatek po spotkaniu. Nie widział żadnej z prób. Przekaż mu cztery informacje w kolejności odpowiadającej decyzji. Jakie zadanie sprawdziliście, który wariant przeszedł próbę, ile kosztuje potrzebny zestaw i czego nadal nie sprawdziliście. Użyj słów zrozumiałych także dla osoby, która na co dzień nie pracuje przy projektach."
+    },
+    {
+     "id": "sales6-aeb5b6144954",
+     "kind": "tekst",
+     "text": "„Oba laptopy otworzyły prezentację i arkusz testowy. Model A połączył się z ekranem w studiu bez adaptera. Model B wymaga przejściówki za 80 zł, a po jej doliczeniu kosztuje o 220 zł mniej. Nie znamy jeszcze wyposażenia dwóch innych sal”. Taki opis pozwala zdecydować, czy wygoda podłączenia uzasadnia różnicę w cenie."
+    },
+    {
+     "id": "sales6-84a8550358cf",
+     "kind": "tekst",
+     "text": "Jeśli decyzja wymaga akceptacji kilku osób, do wiadomości dopisz jedno pytanie dla każdej z nich. Osobę odpowiedzialną za sprzęt poproś o potwierdzenie zgodności z używanym oprogramowaniem. Projektantkę zapytaj, czy chce jeszcze sprawdzić ciężar całego zestawu podczas przenoszenia. Właściciela poproś o potwierdzenie, czy przygotować wycenę dla jednego stanowiska, czy dla kilku. Przy większym zamówieniu upewnij się, że każda osoba ma podobne potrzeby. Pracownik korzystający wyłącznie ze stacjonarnego monitora może potrzebować zupełnie innego zestawu akcesoriów niż koleżanka pracująca stale w terenie."
+    },
+    {
+     "id": "sales6-8232db0f5cec",
+     "kind": "tekst",
+     "text": "Na zakończenie przedstaw własną rekomendację warunkowo. „Jeśli zwykle pracujecie w tej sali i adapter może zostać przy przewodzie, wybrałbym model B. Przy codziennej zmianie lokalizacji sprawdziłbym jeszcze wyposażenie miejsc przed zamówieniem”. Gdy pojawi się odpowiedź „za drogo”, będziecie mieli do czego odnieść różnicę. Kolejny kurs pokaże, jak ustalić, czy chodzi o budżet, porównanie ofert czy wątpliwość dotyczącą korzyści."
+    }
+   ]
+  }
+ ],
+ "summary": [
+  "Projektuj pokaz wokół zadania z dnia pracy klienta.",
+  "Porównuj urządzenia w tych samych warunkach i dolicz potrzebne dodatki.",
+  "Ustal, co klient sam zaobserwował i czego próba nie rozstrzyga."
+ ],
+ "quiz": [
+  {
+   "prompt": "Który cel nadaje się do sprawdzenia podczas pokazu?",
+   "options": [
+    "Zapewnić komfort wszystkich wyjazdów",
+    "Ocenić przyszłą bezawaryjność laptopa",
+    "Podłączyć ekran i uruchomić plik w minutę"
+   ],
+   "correct": [
+    2
+   ],
+   "explanation": "Pierwsze zadanie ma początek, koniec i obserwowalny wynik.",
+   "chapter": 1
+  },
+  {
+   "prompt": "Jeden plik był na dysku, drugi w sieci. Co zmienić?",
+   "options": [
+    "Odjąć szacowany czas pobierania",
+    "Zmierzyć szybszy komputer jeszcze raz",
+    "Ujednolicić położenie obu kopii"
+   ],
+   "correct": [
+    2
+   ],
+   "explanation": "Różny sposób dostępu do pliku utrudnia interpretację pomiaru.",
+   "chapter": 3
+  },
+  {
+   "prompt": "Projektantka nie widzi istotnej różnicy. Co sprawdzisz?",
+   "options": [
+    "Czy droższy model daje coś przy innych jej zadaniach",
+    "Czy da się powtórzyć wyłącznie szybszą próbę",
+    "Czy zainteresuje ją dłuższa lista parametrów"
+   ],
+   "correct": [
+    0
+   ],
+   "explanation": "Dopłata powinna mieć zastosowanie w rzeczywistych zadaniach klientki.",
+   "chapter": 4
+  }
+ ],
+ "task": {
+  "title": "Demonstracja bez katalogu",
+  "instructions": "Wybierz funkcję telefonu. Zaplanuj próbę dla osoby, która często pokazuje zdjęcia klientom. Napisz pytanie otwierające, przebieg próby i dwa ograniczenia wniosku. Odegraj pokaz.",
+  "minutes": 7,
+  "criteria": "Czy druga osoba może samodzielnie powtórzyć czynność? Czy po pokazie umie powiedzieć, co sprawdziła?"
+ },
+ "sources": [
+  {
+   "id": "68623e266531",
+   "author": "OpenStax",
+   "title": "Principles of Marketing, 15.3 Steps in the Personal Selling Process",
+   "year": "2023",
+   "url": "https://openstax.org/books/principles-marketing/pages/15-3-steps-in-the-personal-selling-process",
+   "kind": "podręcznik",
+   "checked": "2026-12-24",
+   "chapters": [
+    "sales6-1",
+    "sales6-2"
+   ]
+  }
+ ]
+}

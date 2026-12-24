@@ -1,0 +1,199 @@
+{
+ "chapters": [
+  {
+   "id": "sales1-1",
+   "title": "Dlaczego pytanie o cenę bywa mylące",
+   "blocks": [
+    {
+     "id": "sales1-c1367d7573f8",
+     "kind": "tekst",
+     "text": "„Ile kosztuje u was internet?” Masz otwarty cennik i dwie minuty do końca zmiany. Odpowiadasz, że od 55 zł. Klient dziękuje i odkłada słuchawkę. Wiesz, o co zapytał. Czy wiesz, jak wykorzysta odpowiedź?"
+    },
+    {
+     "id": "sales1-16f9ecae84e2",
+     "kind": "tekst",
+     "text": "Wyobraź sobie trzy osoby. Pierwsza przeprowadza się w piątek i musi zacząć pracę w poniedziałek. Druga otrzymała podwyżkę rachunku i chce sprawdzić, czy warto zostać u obecnego operatora. Trzecia próbuje ustalić ze współlokatorami podział kosztów. Dla każdej cena ma znaczenie. Tylko pierwsza prawdopodobnie odrzuci atrakcyjną ofertę na wieść o instalacji za dwa tygodnie."
+    },
+    {
+     "id": "sales1-375b11452cc3",
+     "kind": "tekst",
+     "text": "Odpowiedz na pytanie wprost. Jeśli cena zależy od adresu lub pakietu, nazwij warunek. Dopiero potem poproś o wskazówkę. „Sam internet kosztuje od 55 zł miesięcznie przy umowie na dwa lata. Co chciałby pan ustalić poza ceną?” Wszystkie kwoty w tej lekcji służą do ćwiczeń."
+    },
+    {
+     "id": "sales1-7de1cb0b2a72",
+     "kind": "tekst",
+     "text": "Pytanie zostawia miejsce na krótkie „nic więcej”. Uszanuj to. Klient może być na etapie zbierania danych do własnej tabeli. Dobrze opisana pozycja w tej tabeli przyda mu się bardziej niż rozmowa o stylu życia, na którą akurat nie ma czasu."
+    }
+   ]
+  },
+  {
+   "id": "sales1-2",
+   "title": "Rozpoznaj etap decyzji",
+   "blocks": [
+    {
+     "id": "sales1-4dbaa992a8be",
+     "kind": "tekst",
+     "text": "W podręczniku OpenStax proces zakupu opisano przez rozpoznanie potrzeby, szukanie informacji, ocenę możliwości, zakup i późniejszą ocenę wyboru. To model porządkujący obserwacje. W praktyce klient może wracać do wcześniejszych pytań, pominąć część etapów lub zrezygnować z zakupu. Użyj tego podziału, żeby wybrać jeden przydatny ruch."
+    },
+    {
+     "id": "sales1-e7b892805574",
+     "kind": "tekst",
+     "text": "Kiedy rozmówca mówi, że „od kilku dni coś przerywa”, zacznij od okoliczności. Co konkretnie przestaje działać? Jeśli kłopot dotyczy jednego urządzenia, sprzedaż szybszego łącza bez diagnozy oznacza ryzyko, że po zmianie problem zostanie. Zaproponuj właściwy kanał pomocy technicznej."
+    },
+    {
+     "id": "sales1-81e519b06074",
+     "kind": "tekst",
+     "text": "Kiedy klient pyta o dostępne prędkości, może po prostu rozpoznawać rynek. Pomóż mu zebrać porównywalne informacje. Powiedz, co podlega sprawdzeniu pod adresem i jakie elementy wpływają na koszt. Jeśli już zestawia dwie oferty, zapytaj, gdzie widzi największą różnicę. Powtarzanie całego katalogu parametrów zmusza go do ponownego wykonania pracy, którą ma za sobą."
+    },
+    {
+     "id": "sales1-b77811b1140f",
+     "kind": "Przykład",
+     "text": "„Mam już wycenę i termin. Chcę wiedzieć, czy mogę zmienić dzień wizyty”. Otwórz zasady zmiany terminu. Przedstawianie od początku wszystkich taryf wprowadza tu dodatkowy wysiłek bez wyraźnego celu."
+    },
+    {
+     "id": "sales1-00ca770edc67",
+     "kind": "tekst",
+     "text": "Po uruchomieniu usługi sprawdź, czy rezultat odpowiada temu, co ustaliliście. Jeśli klient potrzebował internetu w gabinecie, pytanie o działanie podczas spotkania w tym właśnie pokoju jest celniejsze niż ogólne „wszystko gra?”."
+    }
+   ]
+  },
+  {
+   "id": "sales1-3",
+   "title": "Oddziel warunek konieczny od preferencji",
+   "blocks": [
+    {
+     "id": "sales1-dc0def75c03c",
+     "kind": "tekst",
+     "text": "Właścicielka małej pracowni zamawia telefon. Chce dobrych zdjęć, dużego ekranu, niewysokiej ceny i odbioru dzisiaj. W magazynie są dwa modele. Jeden ma większy ekran, drugi mieści się w podanej cenie. Oba można odebrać dziś. Zamiast samemu ustalać hierarchię cech, zapytaj, co wykluczyłoby zakup."
+    },
+    {
+     "id": "sales1-b27985576f31",
+     "kind": "Dialog",
+     "text": "„Bez czego telefon odpada?” „Muszę zmieścić się w 1500 zł i mieć go do jutra. Wielkość ekranu to kwestia wygody”. „W takim razie pokażę model za 1450 zł. Co najczęściej będzie pani fotografować?”"
+    },
+    {
+     "id": "sales1-03e343dd9bdd",
+     "kind": "tekst",
+     "text": "W ten sposób poznałeś dwa warunki konieczne. Służą do odsiania wariantów. Preferencje przydają się dopiero przy wyborze spośród pozostałych. Jeśli żaden model nie przechodzi przez oba warunki, powiedz to. Możesz zapytać o zgodę na sprawdzenie innego punktu odbioru."
+    },
+    {
+     "id": "sales1-7092ddbd482a",
+     "kind": "tekst",
+     "text": "Uważaj na wieloznaczne opisy. „Dobre zdjęcia” mogą oznaczać wierny kolor tkaniny przy oknie albo czytelność małego napisu na metce. Zaproponuj próbę w zbliżonych warunkach, jeśli sklep na to pozwala. Porównaj zdjęcia tego samego przedmiotu na tym samym ekranie. Omów ograniczenia próby, zwłaszcza gdy oświetlenie w pracowni znacznie różni się od sklepowego."
+    },
+    {
+     "id": "sales1-6e32c04b177a",
+     "kind": "Błąd",
+     "text": "„Przy takiej pracy musi pani wziąć najlepszy aparat”. Sam przypisujesz klientce priorytet i pomijasz limit. Skutek może być bardzo konkretny. Jedyny dostępny dziś telefon w jej budżecie w ogóle nie pojawi się w rozmowie."
+    }
+   ]
+  },
+  {
+   "id": "sales1-4",
+   "title": "Sprawdź, z czym naprawdę konkurujesz",
+   "blocks": [
+    {
+     "id": "sales1-f5008d8474bb",
+     "kind": "tekst",
+     "text": "Klient ma do wyboru także pozostanie przy obecnym rozwiązaniu, naprawę albo odłożenie decyzji. Przy zmianie programu do rezerwacji dochodzi przepisanie kalendarza i wdrożenie zespołu. Nawet przy tańszym abonamencie właściciel salonu może uznać, że tuż przed świętami nie ma na to czasu."
+    },
+    {
+     "id": "sales1-4927e5dbd72f",
+     "kind": "tekst",
+     "text": "Zapytaj, co stanie się, jeśli przez miesiąc wszystko zostanie po staremu. Czasem usłyszysz o kolejnym miesiącu ręcznego przepisywania wizyt. Czasem odpowiedź brzmi „w sumie nic”. W obu przypadkach poznajesz koszt pozostania przy obecnej wersji w ocenie kupującego. Nie dopisuj mu strat, których sam nie potrafi potwierdzić."
+    },
+    {
+     "id": "sales1-14dbb70299ce",
+     "kind": "tekst",
+     "text": "Ustal, kto weźmie udział w decyzji. „Kto jeszcze będzie pracował z tym kalendarzem i co powinien sprawdzić?” może ujawnić, że osoba na recepcji potrzebuje wydruku na cały tydzień. Właściciel wybiera narzędzie, ale to recepcja wykryje brak ważnej funkcji. Zaproponuj wspólną próbę na przykładowych danych, zanim zaczniecie omawiać przenoszenie rezerwacji."
+    },
+    {
+     "id": "sales1-8b684b7bc7de",
+     "kind": "tekst",
+     "text": "Zamknij diagnozę jednym zdaniem do skorygowania. „Chce pan ograniczyć przepisywanie wizyt, ale do końca grudnia odpada przenoszenie całego kalendarza. Czy próbę wydruku możemy zrobić wcześniej, czy lepiej wrócić do całości w styczniu?” Termin wynika z realiów pracy salonu. Jeśli właściciel woli sam się odezwać, pozostaw mu tę możliwość."
+    },
+    {
+     "id": "sales1-db93d772440c",
+     "kind": "tekst",
+     "text": "Przed wysłaniem propozycji zrób jeszcze krótki test. Gdyby zniknęła z niej największa obiecywana korzyść, czy klient nadal wybrałby tę samą opcję? Jeśli tak, prawdopodobnie warto dowiedzieć się, co jeszcze wpłynęło na wybór. W salonie może chodzić o to, że nowa recepcjonistka już obsługiwała taki system i może przeszkolić resztę zespołu. To zmienia plan wdrożenia. Sprawdź z właścicielem, czy ma na to czas i czy zna dokładnie tę wersję programu. Dzięki temu wiedza o wyborze klienta przełoży się na przygotowanie pierwszego dnia pracy."
+    },
+    {
+     "id": "sales1-300d1db901b9",
+     "kind": "tekst",
+     "text": "Jeśli rozmawiasz z zespołem, poproś każdego uczestnika o wskazanie jednego kryterium odbioru. Recepcja może potrzebować wydruku, właściciel raportu, a pracownik w terenie dostępu z telefonu. Ustalcie wspólnie, które sprawdzenie musi się udać przed przeniesieniem pierwszej wizyty. Zanotujcie wynik próby wraz z nazwą sprawdzanej wersji. To ograniczy późniejsze spory o zakres demonstracji."
+    },
+    {
+     "id": "sales1-37fb3ce9aaae",
+     "kind": "tekst",
+     "text": "Do notatki po rozmowie wpisz powód rozważania zmiany, warunek konieczny, realną alternatywę i najbliższą czynność. W rubryce, której nie udało się ustalić, zostaw znak zapytania. Następną rozmowę możesz zacząć od jednej brakującej informacji. W kolejnym kursie przećwiczysz, jak wejść w taki temat w pierwszych sekundach po odebraniu telefonu."
+    }
+   ]
+  }
+ ],
+ "summary": [
+  "Pytanie o cenę nie przesądza o kryterium wyboru.",
+  "Warunki konieczne odsiewają warianty, preferencje pomagają wybrać spośród pozostałych.",
+  "Pozostanie przy obecnym rozwiązaniu też jest opcją."
+ ],
+ "quiz": [
+  {
+   "prompt": "Klient chce wyłącznie ceny do tabeli. Co mu podasz?",
+   "options": [
+    "Najpierw pytanie o powód zmiany",
+    "Kwotę i warunki jej uzyskania",
+    "Tylko najniższą opłatę z reklamy"
+   ],
+   "correct": [
+    1
+   ],
+   "explanation": "Warunki pozwalają porównać oferty, a klient jasno ograniczył zakres rozmowy.",
+   "chapter": 1
+  },
+  {
+   "prompt": "„Tablet musi być na jutro, kolor najlepiej czarny”. Co sprawdzisz najpierw?",
+   "options": [
+    "Dostępność czarnej obudowy",
+    "Termin dostępności modeli",
+    "Cenę zamówienia specjalnego"
+   ],
+   "correct": [
+    1
+   ],
+   "explanation": "Termin jest wyraźnym warunkiem, kolor na razie preferencją.",
+   "chapter": 3
+  },
+  {
+   "prompt": "Salon odkłada zmianę kalendarza do stycznia. Czego warto się dowiedzieć?",
+   "options": [
+    "Jaka promocja wymusi szybsze wdrożenie?",
+    "Który konkurent obniżył właśnie cenę?",
+    "Jak wyglądałoby pozostanie przy starym systemie?"
+   ],
+   "correct": [
+    2
+   ],
+   "explanation": "Obciążenie wdrożeniem może być ważniejsze od ceny. Przyczyna zwłoki pozostaje otwarta.",
+   "chapter": 4
+  }
+ ],
+ "task": {
+  "title": "Cztery pola decyzji",
+  "instructions": "Odtwórz z pamięci ostatnią rozmowę bez danych osobowych. Zapisz powód zmiany, warunek, alternatywę i następny krok. Do pierwszej luki ułóż pytanie.",
+  "minutes": 5,
+  "criteria": "Czy każda wpisana informacja wynika z wypowiedzi klienta? Zaznacz własne domysły."
+ },
+ "sources": [
+  {
+   "id": "313da8f8b506",
+   "author": "OpenStax",
+   "title": "Principles of Marketing, 3.3 The Consumer Purchasing Decision Process",
+   "year": "2023",
+   "url": "https://openstax.org/books/principles-marketing/pages/3-3-the-consumer-purchasing-decision-process",
+   "kind": "podręcznik",
+   "checked": "2026-12-24",
+   "chapters": [
+    "sales1-2"
+   ]
+  }
+ ]
+}

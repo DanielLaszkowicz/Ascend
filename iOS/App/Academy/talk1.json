@@ -1,0 +1,207 @@
+{
+ "chapters": [
+  {
+   "id": "talk1-1",
+   "title": "Po odpowiedzi „tak”",
+   "blocks": [
+    {
+     "id": "talk1-d1f254c0d445",
+     "kind": "tekst",
+     "text": "Na warsztatach fotografii siadasz obok chłopaka, który właśnie rozpakowuje aparat. Pytasz, czy jest tu pierwszy raz. Odpowiada „tak”. Po chwili obaj patrzycie na ekran z planem zajęć. Przez głowę przelatuje ci lista kolejnych pytań o pracę, dzielnicę, wiek i model aparatu. Które wybrać?"
+    },
+    {
+     "id": "talk1-9b53e1047987",
+     "kind": "tekst",
+     "text": "Najpierw wróć do sytuacji. Macie przed sobą wspólne wydarzenie i kilka minut przed rozpoczęciem. Nie znacie jeszcze swoich granic ani tego, czy druga osoba ma ochotę rozmawiać. Wystarczy dać jej łatwy sposób dołączenia do wymiany. „Ja pierwszy raz będę robił portrety przy lampie. Ty też przyszedłeś na tę część?” Teraz obaj wiecie, o czym możecie mówić."
+    },
+    {
+     "id": "talk1-0f0b6977dca4",
+     "kind": "tekst",
+     "text": "Pytanie zamknięte bywa dobrym początkiem, kiedy ktoś jednocześnie szuka miejsca albo wyjmuje rzeczy z plecaka. Można na nie odpowiedzieć krótko. Pytanie otwarte daje więcej swobody, ale wymaga też samodzielnego wybrania wątku. „Co cię tu sprowadza?” może pasować przy kawie. W kolejce do podpisania listy obecności łatwiejsze będzie „Też jesteś w grupie od portretu?”."
+    },
+    {
+     "id": "talk1-f1e55da5b180",
+     "kind": "Przykład",
+     "text": "Przed koncertem pytasz „Byłeś już w tej sali?”. Słyszysz „Raz, na balkonie”. Możesz odpowiedzieć „Właśnie się zastanawiam, jak tam słychać. Jak było?”. Jedno słowo z odpowiedzi wystarczyło, żeby rozmowa wyszła poza wymianę potwierdzeń."
+    }
+   ]
+  },
+  {
+   "id": "talk1-2",
+   "title": "Znajdź szczegół, który naprawdę cię ciekawi",
+   "blocks": [
+    {
+     "id": "talk1-0d3cd21b35b9",
+     "kind": "tekst",
+     "text": "Wracamy do warsztatów. Nowy znajomy mówi „W sumie przyszedłem dla siostry, otwiera swoją pracownię i potrzebuje zdjęć”. Masz tu przynajmniej trzy możliwe kierunki. Możesz spytać o rodzaj pracowni, o zdjęcia, których potrzebuje, albo o to, jak doszło do wspólnego projektu. Wybierz jeden. Pytanie o trzy rzeczy naraz pozostawia rozmówcy zadanie uporządkowania twojej ciekawości."
+    },
+    {
+     "id": "talk1-f93345bc2360",
+     "kind": "tekst",
+     "text": "Spróbuj wyobrazić sobie, co sam chciałbyś usłyszeć w odpowiedzi. Jeśli interesuje cię fotografowanie ludzi przy pracy, zapytaj „Chce pokazać siebie przy pracy czy gotowe rzeczy?”. Jeśli ciekawi cię działalność siostry, wystarczy „Co będzie robić w pracowni?”. Pytanie wynikające z poprzedniego zdania daje drugiej osobie sygnał, że możesz podążyć za jej opowieścią."
+    },
+    {
+     "id": "talk1-c0cca44cd530",
+     "kind": "tekst",
+     "text": "W badaniach Karen Huang i współautorów z 2017 roku osoby zadające więcej pytań, zwłaszcza nawiązujących do wypowiedzi partnera, były przeciętnie lepiej odbierane przez rozmówców. W 2025 roku opublikowano korektę drobnych błędów w raportowaniu wyników, podtrzymując wnioski. To wynik dotyczący badanych rozmów. Nie wyznacza idealnej liczby pytań i nie pozwala obiecać, że konkretny człowiek będzie chciał kontynuować kontakt."
+    },
+    {
+     "id": "talk1-7c994787b06e",
+     "kind": "Błąd",
+     "text": "„A gdzie pracujesz? Studiujesz? Skąd jesteś?”. Każde pytanie rozpoczyna nową historię, zanim poprzednia zdążyła się rozwinąć. Zamiast uzupełniać listę informacji, wybierz fragment, który druga osoba sama wniosła do rozmowy, i daj jej czas na odpowiedź."
+    }
+   ]
+  },
+  {
+   "id": "talk1-3",
+   "title": "Dodaj kawałek własnej historii",
+   "blocks": [
+    {
+     "id": "talk1-5665358d91cd",
+     "kind": "tekst",
+     "text": "Po dwóch pytaniach dowiadujesz się, że siostra robi ceramikę, a największym problemem są odbicia światła na szkliwie. Jeśli zapytasz jeszcze o gatunek gliny, a potem o temperaturę wypalania, rozmowa może przypominać wywiad. Spróbuj podzielić się własnym doświadczeniem związanym z tym, co właśnie usłyszałeś. Wystarczy jedno lub dwa zdania i chwila ciszy."
+    },
+    {
+     "id": "talk1-7734206007dc",
+     "kind": "Dialog",
+     "text": "„Próbowałem kiedyś zrobić zdjęcie zegarka na sprzedaż. Na każdym było widać mój telefon w szybce”. „U nas dokładnie to samo! Na kubkach odbija się pół kuchni”. „Ciekawe, czy dziś pokażą, co z tym zrobić”."
+    },
+    {
+     "id": "talk1-fb7d497c80e6",
+     "kind": "tekst",
+     "text": "Zauważ, że ostatnie zdanie niczego nie wymusza. Znajomy może opowiedzieć o dotychczasowych próbach, zaproponować wspólne pytanie do prowadzącej albo wrócić do ustawiania aparatu. Dałeś mu też informację o sobie, do której może nawiązać później. Jeżeli nie masz podobnego doświadczenia, możesz powiedzieć „Nigdy o tym nie pomyślałem. Teraz będę wypatrywał odbić na każdym zdjęciu”."
+    },
+    {
+     "id": "talk1-1d9058d2c7c1",
+     "kind": "tekst",
+     "text": "Własna historia czasem zajmuje więcej miejsca, niż planowałeś. Zauważ moment, w którym od zegarka przeszedłeś do wszystkich swoich zakupów z ostatniego roku. Możesz urwać opowieść naturalnie. „Ale odbiegłem od tematu. Mówiłeś, że zdjęcia mają być gotowe na otwarcie?”. Jeśli nie pamiętasz terminu, nie wstawiaj go dla efektu. Wróć do tego, co rozmówca rzeczywiście powiedział."
+    }
+   ]
+  },
+  {
+   "id": "talk1-4",
+   "title": "Kiedy odpuścić",
+   "blocks": [
+    {
+     "id": "talk1-4bd7aa31bc49",
+     "kind": "tekst",
+     "text": "Zdarza się, że po pierwszym pytaniu słyszysz „tak”, a po drugim „nie wiem”. Rozmówca wraca do aparatu. Możliwe, że jest zajęty, zmęczony, skupiony na zadaniu albo zwyczajnie woli ciszę. Nie rozstrzygniesz tego z jednego gestu. Wystarczy zakończyć próbę lekkim „Jasne, dobrych zdjęć” i wrócić do swoich rzeczy. Wyraźną odmowę rozmowy przyjmij od razu."
+    },
+    {
+     "id": "talk1-eeca13a19f2f",
+     "kind": "tekst",
+     "text": "Podobnie postępuj w sytuacji, w której druga osoba nie może swobodnie odejść. Pracownik obsługi może odpowiadać uprzejmie w ramach swoich obowiązków. Jeżeli za tobą ustawia się kolejka, skończ sprawę, podziękuj i zwolnij miejsce. Gdy ktoś korzysta ze słuchawek i czyta w autobusie, zastanów się, czy w ogóle jest powód, by mu przerywać."
+    },
+    {
+     "id": "talk1-29e1a8c48052",
+     "kind": "Przykład",
+     "text": "„Muszę teraz ogarnąć sprzęt, bo zaraz zaczynamy”. Odpowiedź „Pewnie, do zobaczenia na zajęciach” zamyka wymianę bez konieczności dalszego tłumaczenia się. Po przerwie możesz przywitać się uśmiechem. Zobacz, czy druga osoba sama wróci do wątku."
+    },
+    {
+     "id": "talk1-8cb64605b385",
+     "kind": "tekst",
+     "text": "Ty też możesz potrzebować ciszy. Przygotuj zdanie, które powiesz bez pośpiechu, zanim poczujesz irytację. „Miło cię poznać. Teraz muszę skupić się na ustawieniach, bo pierwszy raz mam ten aparat w ręku”. Gdy masz ochotę spotkać się w przerwie, dodaj tę propozycję. Jeśli wolisz odpocząć sam, możesz poprzestać na pierwszym zdaniu i wyjaśnieniu."
+    }
+   ]
+  },
+  {
+   "id": "talk1-5",
+   "title": "Jak wrócić do znajomości",
+   "blocks": [
+    {
+     "id": "talk1-1abae1dbd119",
+     "kind": "tekst",
+     "text": "Po warsztatach obaj czekacie na wydruk zdjęć. Wcześniej rozmawialiście z zaangażowaniem, a zajęcia przerwały wymianę. „I jak z tymi odbiciami na kubkach? Przyda się ten patent z kartką?”. Wracasz do szczegółu, który miał znaczenie dla znajomego. Jeśli rozmowa znów płynie, możesz zaproponować konkretną kontynuację. „Idę obok na kawę przed tramwajem. Chcesz dołączyć?”."
+    },
+    {
+     "id": "talk1-521884d3b29d",
+     "kind": "tekst",
+     "text": "Przyjmij odpowiedź dosłownie. „Dzisiaj nie dam rady” wystarcza do zamknięcia propozycji. Jeżeli rozmówca sam podsunie inny termin, ustalcie szczegóły. Gdy kontakt naturalnie się kończy, pożegnaj się. Udana krótka rozmowa może pozostać dokładnie tym, czym była, nawet jeśli nie zamienicie się numerami telefonu."
+    },
+    {
+     "id": "talk1-a115463d31a8",
+     "kind": "tekst",
+     "text": "Po powrocie przypomnij sobie jedno zdanie, które usłyszałeś, i własną odpowiedź. Czy wynikała z tego zdania? Czy dałeś drugiej osobie okazję do skorygowania twojego przypuszczenia? Czy potrafisz wskazać moment, w którym obie strony dołożyły coś od siebie? W następnej lekcji zajmiesz się sytuacją, gdy szczegół jest ważniejszy niż w rozmowie przy kawie i warto sprawdzić, czy dobrze zrozumiałeś jego znaczenie."
+    }
+   ]
+  }
+ ],
+ "summary": [
+  "Wspólna sytuacja podpowiada pierwszy temat.",
+  "Wybierz jeden szczegół odpowiedzi, o który naprawdę chcesz spytać.",
+  "Zostaw drugiej osobie swobodę zakończenia wymiany."
+ ],
+ "quiz": [
+  {
+   "prompt": "„Byłem raz na balkonie”. Chcesz poznać akustykę. Co powiesz?",
+   "options": [
+    "A gdzie zwykle mieszkasz?",
+    "Jak tam było słychać?",
+    "Ile koncertów widziałeś w tym roku?"
+   ],
+   "correct": [
+    1
+   ],
+   "explanation": "Pytanie o dźwięk wykorzystuje właśnie wskazane miejsce i odpowiada twojej ciekawości.",
+   "chapter": 1
+  },
+  {
+   "prompt": "Co wynika z badań Huang i współautorów?",
+   "options": [
+    "Każde pytanie zwiększa szansę na kontakt",
+    "W badanych rozmowach pomagały pytania nawiązujące",
+    "Ustalono optymalną liczbę pytań"
+   ],
+   "correct": [
+    1
+   ],
+   "explanation": "Wynik zbiorczy nie określa recepty dla pojedynczej rozmowy.",
+   "chapter": 2
+  },
+  {
+   "prompt": "Rozmówca mówi, że musi przygotować sprzęt. Jak reagujesz?",
+   "options": [
+    "Jasne, do zobaczenia na zajęciach",
+    "Pomogę, a ty dokończysz historię",
+    "To jeszcze szybko powiedz, skąd jesteś"
+   ],
+   "correct": [
+    0
+   ],
+   "explanation": "Rozmówca wskazał, że potrzebuje czasu na inne zadanie. Pozwól mu wrócić do niego.",
+   "chapter": 4
+  }
+ ],
+ "task": {
+  "title": "Druga kwestia",
+  "instructions": "Do zdania „Przyszedłem dla siostry, otwiera pracownię” dopisz dwa różne pytania i jedno krótkie zdanie o sobie. Przećwicz też pożegnanie.",
+  "minutes": 4,
+  "criteria": "Czy oba pytania wynikają z usłyszanego zdania i czy umiesz skończyć rozmowę po krótkiej odpowiedzi?"
+ },
+ "sources": [
+  {
+   "id": "67dd0c3aa7a2",
+   "author": "Karen Huang i współautorzy",
+   "title": "It doesn't hurt to ask: Question-asking increases liking",
+   "year": "2017",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/28447835/",
+   "kind": "publikacja naukowa",
+   "checked": "2026-12-24",
+   "chapters": [
+    "talk1-2"
+   ]
+  },
+  {
+   "id": "e8dd8ac483cb",
+   "author": "Journal of Personality and Social Psychology",
+   "title": "Correction to It doesn't hurt to ask: Question-asking increases liking by Huang et al.",
+   "year": "2025",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/40111841/",
+   "kind": "publikacja naukowa",
+   "checked": "2026-12-24",
+   "chapters": [
+    "talk1-2"
+   ]
+  }
+ ]
+}

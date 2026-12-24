@@ -1,0 +1,195 @@
+{
+ "chapters": [
+  {
+   "id": "sales5-1",
+   "title": "Ile wart jest odzyskany kwadrans",
+   "blocks": [
+    {
+     "id": "sales5-74f99faff83f",
+     "kind": "tekst",
+     "text": "„Z tym programem oszczędzi pan mnóstwo czasu”. Właściciel serwisu rowerowego patrzy na twój ekran. „Świetnie, a ile konkretnie? Bo ja na razie widzę tylko kolejną fakturę za 90 zł”. Sprzedajesz system przypomnień o odbiorze rowerów. Musisz zdecydować, co możesz uczciwie policzyć, zanim program zacznie działać w warsztacie."
+    },
+    {
+     "id": "sales5-e7425cc54256",
+     "kind": "tekst",
+     "text": "Zacznij od czynności, którą program rzeczywiście przejmuje. Dzisiaj pracownik otwiera kartę naprawy, wpisuje numer do telefonu, dzwoni, podaje termin odbioru i zaznacza wynik. Czasem klient pyta o wymienione części i koszt. Po wdrożeniu pracownik dalej musi oznaczyć naprawę jako gotową. System może wysłać wiadomość o odbiorze. Pytania o części nadal wymagają rozmowy."
+    },
+    {
+     "id": "sales5-6ea518e52f58",
+     "kind": "tekst",
+     "text": "W sprzedaży opartej na rozwiązywaniu problemów punktem wyjścia jest sytuacja użytkownika. Poniższe obliczenia są autorskim ćwiczeniem na fikcyjnych danych. W prawdziwej wycenie poproś właściciela o własne obserwacje i osobno sprawdź zasady rozliczenia programu. Zapisuj jednostki przy liczbach. Dwie minuty na rower i dwie minuty dziennie prowadzą do zupełnie innych wniosków."
+    }
+   ]
+  },
+  {
+   "id": "sales5-2",
+   "title": "Ustal zakres zmiany",
+   "blocks": [
+    {
+     "id": "sales5-bc07a122b2a1",
+     "kind": "tekst",
+     "text": "Zapytaj, ile zleceń zakończono w ostatnim pełnym tygodniu i przy ilu rozmowa ograniczyła się do informacji o odbiorze. „Mieliśmy 50 napraw. Przy 30 wystarczyłoby krótkie powiadomienie. Reszta potrzebowała omówienia albo odbiór był ustalony z góry”. W kalkulacji skup się na tych trzydziestu przypadkach."
+    },
+    {
+     "id": "sales5-b63fb05cf29a",
+     "kind": "tekst",
+     "text": "Dowiedz się, jak długo trwa cała obsługa jednego prostego powiadomienia i które kroki pozostają po wdrożeniu. Załóżmy, że dziś zajmuje ona dwie minuty, łącznie z otwarciem karty. Po zmianie pracownik nadal otwiera kartę i potwierdza status, co w próbnej obsłudze zajęło pół minuty. Potencjalna różnica to półtorej minuty na zlecenie."
+    },
+    {
+     "id": "sales5-859ac37400f1",
+     "kind": "Obliczenie",
+     "text": "30 prostych powiadomień razy 1,5 minuty daje 45 minut w badanym tygodniu. Cztery identyczne tygodnie dałyby 180 minut, czyli trzy godziny. To scenariusz dla czterech takich tygodni, a długość miesiąca i liczba napraw mogą się zmieniać."
+    },
+    {
+     "id": "sales5-e8e2b2a7b895",
+     "kind": "tekst",
+     "text": "Wiosną serwis pracuje inaczej niż w listopadzie. Jeżeli właściciel pamięta, że poza sezonem prostych powiadomień jest dziesięć tygodniowo, policz oddzielny wariant. Dziesięć razy półtorej minuty daje kwadrans. W czterech takich tygodniach wychodzi godzina. Pokazanie obu wyników daje klientowi podstawę do oceny stałego zobowiązania."
+    }
+   ]
+  },
+  {
+   "id": "sales5-3",
+   "title": "Dodaj pracę, która pojawi się po zmianie",
+   "blocks": [
+    {
+     "id": "sales5-935b5030c96f",
+     "kind": "tekst",
+     "text": "Wybierzcie kilka przykładowych zleceń i przejdźcie przez nie od początku do końca na danych demonstracyjnych. Co dzieje się, gdy klient nie odczyta wiadomości? Kto sprawdza niedostarczone powiadomienia? Kto odpowiada na pytanie o sobotni odbiór? Ustalcie, jak program pokazuje błędy i czy pracownik może je obsłużyć w dostępnym czasie."
+    },
+    {
+     "id": "sales5-6e6a94cee228",
+     "kind": "tekst",
+     "text": "Załóżmy, że sprawdzenie listy wyjątków zajmuje pięć minut tygodniowo i dodatkowo cztery osoby po otrzymaniu wiadomości dzwonią z pytaniem, które wcześniej zadawały przy pierwszym kontakcie. Każda rozmowa zajmuje dwie minuty. Z czterdziestu pięciu minut odejmujesz pięć oraz osiem. Pozostają trzydzieści dwie minuty tygodniowo, o ile te rozmowy faktycznie są nową pracą."
+    },
+    {
+     "id": "sales5-d1c4e6145bba",
+     "kind": "Błąd",
+     "text": "Podwójne odjęcie tej samej rozmowy zniekształca wynik. Jeżeli od początku wyłączyłeś z kalkulacji zlecenia wymagające wyjaśnień, dodatkowe telefony muszą dotyczyć przypadków ujętych wcześniej jako proste. Sprawdź, do której grupy należały."
+    },
+    {
+     "id": "sales5-cd6c508bb343",
+     "kind": "tekst",
+     "text": "Dolicz też wysiłek jednorazowy. Konfiguracja powiadomień może wymagać przygotowania tekstu, sprawdzenia działania i przeszkolenia zespołu. Ustal, kto wykona te czynności i kiedy. Właściciel może zaakceptować godzinę pracy w styczniu, ale odrzucić identyczne wdrożenie w pierwszy ciepły weekend marca."
+    }
+   ]
+  },
+  {
+   "id": "sales5-4",
+   "title": "Oddziel czas od pieniędzy",
+   "blocks": [
+    {
+     "id": "sales5-482dae9e16e8",
+     "kind": "tekst",
+     "text": "„Ile w takim razie zarobię na tych trzydziestu dwóch minutach?” Zapytaj, co pracownik zrobi w odzyskanym czasie. Jeśli powstanie kilka wolnych chwil pomiędzy odbiorami, być może uda się uporządkować zaplecze. Jeżeli zniknie jeden ciągły blok telefonów pod koniec dnia, właściciel może dzięki temu wcześniej zamknąć warsztat. Każda korzyść ma inny charakter."
+    },
+    {
+     "id": "sales5-fdd908c3e135",
+     "kind": "tekst",
+     "text": "Nie przeliczaj automatycznie minut na stawkę warsztatu. Dodatkowa naprawa wymaga wolnego stanowiska, odpowiednich części, mechanika i zamówienia od klienta. Dopiero właściciel może ocenić, czy wszystkie te warunki wystąpią razem. Nadal może uznać spokojniejsze zamknięcie dnia za wystarczający powód zakupu."
+    },
+    {
+     "id": "sales5-4ddf88615a9b",
+     "kind": "tekst",
+     "text": "Przedstaw pełny zakres opłat dla badanego okresu. Przyjmijcie przykładowo 90 zł miesięcznie za program i 10 groszy za każdą wysłaną wiadomość. Przy 120 wiadomościach w danym miesiącu dodatkowa opłata wyniesie 12 zł, razem 102 zł. Jeśli dostawca rozlicza fragmenty długiej wiadomości osobno, sprawdź długość tekstu przed podaniem przewidywanej liczby jednostek. Ustal też, czy podawane kwoty mają tę samą podstawę podatkową."
+    }
+   ]
+  },
+  {
+   "id": "sales5-5",
+   "title": "Zaproponuj próbę z kryterium przerwania",
+   "blocks": [
+    {
+     "id": "sales5-b3aaf3396c7d",
+     "kind": "tekst",
+     "text": "Poproś właściciela o zdefiniowanie wyniku, przy którym warto rozważyć dalsze korzystanie. „Chcę odzyskać przynajmniej pół godziny tygodniowo i mieć pewność, że nikt nie zostaje bez informacji”. Ustalcie, jak sprawdzicie oba warunki. Sam licznik wysłanych wiadomości nie pokazuje, czy ktoś otrzymał informację. Warto ustalić sposób kontroli wyjątków i kontaktu zastępczego."
+    },
+    {
+     "id": "sales5-9d497d31d48d",
+     "kind": "tekst",
+     "text": "Dobrze przygotowana próba obejmuje porównywalne dni. Zapiszcie liczbę zakończonych napraw, prostych powiadomień, oddzwonień oraz łączny czas obsługi. Przeliczcie wynik na jedno proste powiadomienie. Taka miara pomoże wyjaśnić, dlaczego mniejsza liczba zleceń w drugim tygodniu może odpowiadać za część różnicy w czasie pracy. Krótka obserwacja nadal nie przesądza o wyniku w całym roku."
+    },
+    {
+     "id": "sales5-1276a3e0d8c3",
+     "kind": "tekst",
+     "text": "Jeżeli nie ma możliwości uruchomienia wersji próbnej, przećwiczcie obsługę kilku fikcyjnych przypadków i nazwijcie wynik symulacją. Zaznacz, że prawdziwe reakcje klientów i częstość wyjątków pozostają nieznane. Przed podjęciem decyzji przedstaw koszt rzeczywistego wdrożenia i warunki zakończenia korzystania z usługi zgodnie z ofertą."
+    },
+    {
+     "id": "sales5-70e80b25def9",
+     "kind": "tekst",
+     "text": "Ustalcie, kto zatrzymuje próbę, jeśli okaże się, że kilka powiadomień z rzędu nie dociera do odbiorców. Zespół powinien wiedzieć, jak szybko wrócić do telefonów i gdzie zaznaczyć już obsłużone zlecenia. W przeciwnym razie przez dwa dni będziecie jednocześnie wysyłać wiadomości i dzwonić do tych samych osób. Taki wynik powie wam więcej o zamieszaniu przy wdrożeniu niż o przydatności narzędzia. Zanotuj godzinę zmiany sposobu obsługi i wyłącz ten okres z porównania zwykłych dni pracy, pozostawiając go w osobnej rubryce kosztu uruchomienia."
+    },
+    {
+     "id": "sales5-a65598cc3e73",
+     "kind": "tekst",
+     "text": "Zamknij rozmowę krótkim wnioskiem. „Przy trzydziestu prostych odbiorach w tygodniu wychodzi około trzydziestu dwóch minut po uwzględnieniu dodatkowej obsługi. Przy mniejszym ruchu wynik spadnie. Sprawdźmy najpierw, czy te minuty da się zebrać na koniec dnia”. W kolejnej lekcji przełożysz taki wynik na krótką prezentację dla osoby, która nie uczestniczyła w obliczeniach."
+    }
+   ]
+  }
+ ],
+ "summary": [
+  "Licz wyłącznie czynności objęte zmianą.",
+  "Uwzględnij wyjątki, wdrożenie i różnice sezonowe.",
+  "Sprawdź z klientem, do czego rzeczywiście wykorzysta odzyskany czas."
+ ],
+ "quiz": [
+  {
+   "prompt": "Którą grupę przyjąć do pierwszego obliczenia?",
+   "options": [
+    "30 napraw wymagających prostego powiadomienia",
+    "50 napraw zakończonych w tygodniu",
+    "20 napraw z innym przebiegiem odbioru"
+   ],
+   "correct": [
+    0
+   ],
+   "explanation": "Tylko w pierwszej grupie ustalono, że wiadomość może przejąć rolę rozmowy.",
+   "chapter": 2
+  },
+  {
+   "prompt": "Z 45 minut odzyskanych odejmujesz 5 minut kontroli i cztery dodatkowe rozmowy po 2 minuty. Ile zostaje?",
+   "options": [
+    "37 minut",
+    "32 minuty",
+    "36 minut"
+   ],
+   "correct": [
+    1
+   ],
+   "explanation": "Kontrola i rozmowy zajmują łącznie 13 minut. Sprawdź jeszcze, czy są nową pracą.",
+   "chapter": 3
+  },
+  {
+   "prompt": "Co trzeba ustalić przed przeliczeniem czasu na dodatkowe naprawy?",
+   "options": [
+    "Ile trwała najdroższa naprawa w tygodniu",
+    "Czy wolny czas, stanowisko i zlecenie wystąpią razem",
+    "Jaką stawkę warsztat podaje na stronie"
+   ],
+   "correct": [
+    1
+   ],
+   "explanation": "Sama stawka nie przesądza o możliwości wykonania kolejnego zlecenia.",
+   "chapter": 4
+  }
+ ],
+ "task": {
+  "title": "Przelicz inny tydzień",
+  "instructions": "Przyjmij 24 proste odbiory po 1,5 minuty oszczędności, pięć minut kontroli i trzy nowe telefony po dwie minuty. Oblicz wynik i napisz, czy próg właściciela został osiągnięty.",
+  "minutes": 5,
+  "criteria": "Punktem wyjścia jest 36 minut. Po odjęciu 11 zostaje 25. Do progu brakuje pięciu minut."
+ },
+ "sources": [
+  {
+   "id": "868f9c6c2738",
+   "author": "Salesforce UK",
+   "title": "What Is Sales? Meaning, Types and How to Succeed",
+   "year": "b.d.",
+   "url": "https://www.salesforce.com/uk/sales/what-is-sales/",
+   "kind": "materiał uzupełniający",
+   "checked": "2026-12-24",
+   "chapters": [
+    "sales5-1"
+   ]
+  }
+ ]
+}

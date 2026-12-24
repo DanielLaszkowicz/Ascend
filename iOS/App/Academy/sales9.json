@@ -1,0 +1,206 @@
+{
+ "chapters": [
+  {
+   "id": "sales9-1",
+   "title": "Jedna para słuchawek za dużo",
+   "blocks": [
+    {
+     "id": "sales9-1ea99ff8761d",
+     "kind": "tekst",
+     "text": "Klient zamawia laptop do pracy z domu. W koszyku jest już komputer z kamerą i mikrofonem. Masz możliwość zaproponowania wersji z większym dyskiem, zestawu słuchawkowego albo obu produktów. Klient mówi, że właśnie wydał na komputer więcej, niż planował. Którą propozycję powinien usłyszeć?"
+    },
+    {
+     "id": "sales9-ef7286b3aab8",
+     "kind": "tekst",
+     "text": "Nie masz jeszcze wystarczających danych. Być może klient ma świetne słuchawki i korzysta wyłącznie z dokumentów przechowywanych w firmowym systemie. Być może potrzebuje miejsca na duże pliki, ale zaraz po zakupie pracodawca wyposaży go w zestaw do rozmów. W obu przypadkach zaczynanie od promocji na akcesoria może odsunąć was od rzeczywistego celu."
+    },
+    {
+     "id": "sales9-530210b0776b",
+     "kind": "tekst",
+     "text": "W handlu spotkasz dwa angielskie określenia opisane między innymi w poradniku Shopify. Upselling polega na zaproponowaniu wyższej wersji wybranego produktu, a cross-selling na zaoferowaniu produktu uzupełniającego. W tym przykładzie większy dysk zamontowany fabrycznie jest rozszerzeniem modelu. Osobny zestaw słuchawkowy uzupełnia zakup."
+    },
+    {
+     "id": "sales9-dc0b3ad266da",
+     "kind": "tekst",
+     "text": "Dla klienta istotna jest różnica w użytkowaniu i całkowitej kwocie. Dlatego zacznij od jednego pytania o planowane zastosowanie, jeśli klient ma czas i chce je omówić. „Co musi działać od pierwszego dnia pracy i co ma pan już na miejscu?” Gdy klient chce tylko odebrać wcześniej wybrany sprzęt, uszanuj zakres wizyty."
+    }
+   ]
+  },
+  {
+   "id": "sales9-2",
+   "title": "Rozpoznaj brak w zestawie",
+   "blocks": [
+    {
+     "id": "sales9-3412fc72e1dd",
+     "kind": "tekst",
+     "text": "W odpowiedzi słyszysz, że klient codziennie prowadzi wideospotkania z kuchni, podczas gdy druga osoba pracuje przy sąsiednim biurku. Ma stare słuchawki do telefonu. Zanim zaproponujesz nowy zestaw, sprawdź, czy dotychczasowe słuchawki można podłączyć i czy ich mikrofon spełnia potrzeby rozmówcy. Zapytaj, co przeszkadzało podczas ostatniego połączenia."
+    },
+    {
+     "id": "sales9-32556abbadf2",
+     "kind": "tekst",
+     "text": "„Słyszę dobrze, ale moi rozmówcy słyszą też kolegę”. W tej sytuacji sama wygoda nauszników niewiele rozwiąże. Ustal, czy używany jest mikrofon laptopa, czy słuchawek. Jeżeli w ustawieniach programu wybrano mikrofon komputera, zacznij od próby po zmianie źródła dźwięku. W sklepie korzystaj z urządzenia testowego i uzgodnionego sposobu sprawdzenia."
+    },
+    {
+     "id": "sales9-fada62f0dbc2",
+     "kind": "Przykład",
+     "text": "Nagraj dwa krótkie zdania w porównywalnym otoczeniu. Raz wybierz mikrofon laptopa, drugi raz mikrofon zestawu. Odsłuchajcie próbki, zwracając uwagę na głos drugiej osoby. Powiedz, że sklep i dom różnią się akustyką, więc uzyskany efekt może się zmienić."
+    },
+    {
+     "id": "sales9-4c6e9a0392e7",
+     "kind": "tekst",
+     "text": "Jeżeli własne słuchawki działają wystarczająco dobrze, zakończ temat. Jeżeli nie pasują do komputera, porównaj koszt zgodnej przejściówki i nowego zestawu. Upewnij się, że przejściówka obsługuje również mikrofon. Samo odtwarzanie dźwięku nie rozwiązuje trudności z rozmowami."
+    }
+   ]
+  },
+  {
+   "id": "sales9-3",
+   "title": "Kiedy wyższa wersja ma sens",
+   "blocks": [
+    {
+     "id": "sales9-513426ce1c0d",
+     "kind": "tekst",
+     "text": "Wróć do większego dysku. Zamiast pytać, czy klient chce dwa razy więcej pamięci, zapytaj, z jakimi plikami pracuje poza biurem i ile miejsca zajmują dziś. Jeśli przechowuje tylko dokumenty, a komputer ma służyć do poczty i spotkań, możesz nie znaleźć żadnego powodu do zmiany modelu."
+    },
+    {
+     "id": "sales9-5b3555d63ddd",
+     "kind": "tekst",
+     "text": "Druga osoba montuje filmy podczas wyjazdów. Na ostatnim projekcie musiała regularnie zwalniać miejsce w połowie dnia. Sprawdź wielkość materiałów wejściowych, plików roboczych i gotowych eksportów oraz ilość wolnego miejsca faktycznie dostępną po zainstalowaniu potrzebnych programów. Pojemność podana w nazwie modelu nie określa bezpośrednio przestrzeni dostępnej na projekt."
+    },
+    {
+     "id": "sales9-ccfd4740a49d",
+     "kind": "tekst",
+     "text": "W przykładowym zestawieniu po konfiguracji wersja podstawowa pozostawia 350 GB wolnego miejsca. Typowy projekt wraz z plikami roboczymi zajmuje około 420 GB. Większy wariant ma po konfiguracji około 800 GB dostępnej przestrzeni i kosztuje o 450 zł więcej. Teraz możesz wyjaśnić konkretną różnicę. Przy tych założeniach projekt zmieści się na większym dysku, a w podstawowym wariancie trzeba będzie zmienić sposób pracy."
+    },
+    {
+     "id": "sales9-6e3ef0905f64",
+     "kind": "tekst",
+     "text": "Sprawdź też alternatywę z dyskiem zewnętrznym. Czy klient już go ma? Czy używany program pozwala wygodnie pracować na takim nośniku? Czy podczas podróży wystarcza portów i miejsca na stole? Jeśli istniejący sprzęt wystarcza, klient może wybrać tańszą wersję. Jeżeli zależy mu na pracy bez dodatkowych przewodów, dopłata może nabrać innego znaczenia."
+    }
+   ]
+  },
+  {
+   "id": "sales9-4",
+   "title": "Policz cenę całego wyboru",
+   "blocks": [
+    {
+     "id": "sales9-211d899e8c54",
+     "kind": "tekst",
+     "text": "Doradca przez telefon proponuje rozszerzenie abonamentu o usługę kosztującą 15 zł miesięcznie i jednocześnie jednorazowy zakup słuchawek za 150 zł. W rozmowie kilkakrotnie pada wyłącznie kwota 15 zł. Użytkownik może stracić orientację, co właściwie będzie płacił na początku i przez kolejne miesiące."
+    },
+    {
+     "id": "sales9-56ed675a5d13",
+     "kind": "Obliczenie",
+     "text": "Przy dwunastu miesiącach usługa kosztuje dodatkowo 180 zł. Razem ze słuchawkami daje to 330 zł ponad koszt głównego zakupu. Jeśli podstawowy abonament kosztuje 60 zł miesięcznie, pełny koszt roku z dodatkami wyniesie 1050 zł przy braku innych opłat."
+    },
+    {
+     "id": "sales9-c1fa1fbedc0b",
+     "kind": "tekst",
+     "text": "Podaj najpierw cenę podstawy, potem każdej opcji osobno, a na końcu sumę dla wybranego zestawu. Sprawdź, kiedy naliczana jest opłata jednorazowa i czy usługa działa po zakończeniu opisywanego okresu. Gdy obowiązuje bezpłatny etap próbny, wyjaśnij warunki późniejszej płatności i sposób rezygnacji zgodnie z rzeczywistą ofertą."
+    },
+    {
+     "id": "sales9-0bd310505d3e",
+     "kind": "tekst",
+     "text": "Oddziel produkty opcjonalne od elementów koniecznych do uzyskania obiecanego rezultatu. Jeśli do pokazanej funkcji wymagane jest osobno płatne oprogramowanie, jego koszt powinien pojawić się już przy prezentacji tego rozwiązania. Przedstawianie zakupu koniecznego składnika jako niespodziewanej okazji na samym końcu podważa wcześniejszą wycenę."
+    }
+   ]
+  },
+  {
+   "id": "sales9-5",
+   "title": "Daj klientowi prosty wybór",
+   "blocks": [
+    {
+     "id": "sales9-1f6801fbbae1",
+     "kind": "tekst",
+     "text": "Zacznij od przypomnienia potrzeby. „Wspominał pan, że rozmówcy słyszą osobę obok. Mamy zestaw za 150 zł, który możemy porównać z pana słuchawkami. Czy chce pan zrobić próbę?” Zgoda na test oznacza wyłącznie chęć sprawdzenia produktu. Po próbie zapytaj osobno, czy klient chce go kupić."
+    },
+    {
+     "id": "sales9-e7cc3aa5e5c9",
+     "kind": "tekst",
+     "text": "Kiedy klient odmawia, wróć do ustalonego zamówienia. „Zostajemy przy samym laptopie za 3200 zł”. Jeżeli zmienialiście konfigurację kilka razy, przeczytaj końcowy zestaw i upewnij się, że usunięto odrzucone pozycje. Zwróć uwagę na dodatki, które mogły pozostać w koszyku po wcześniejszej symulacji ceny."
+    },
+    {
+     "id": "sales9-ceac61ad3433",
+     "kind": "tekst",
+     "text": "Po kilku rozmowach przejrzyj własne propozycje. Przy każdej zapisz konkretną wypowiedź klienta, która uzasadniała przedstawienie rozszerzenia. Jeśli przy wszystkich pojawia się wyłącznie „była promocja”, przećwicz pytanie o to, co klient już posiada. Jeżeli proponujesz wyłącznie wyższą wersję, sprawdź, czy potrafisz wskazać sytuację, w której podstawowy model w zupełności wystarcza."
+    },
+    {
+     "id": "sales9-c61abde2a102",
+     "kind": "tekst",
+     "text": "Spróbuj odwrócić role. Wyobraź sobie, że kupujesz laptop dla siebie i masz już sprawdzone słuchawki. Jakie jedno pytanie doradcy pozwoliłoby ci zaoszczędzić czas przy kasie? Zapisz je jako możliwe otwarcie kolejnej rozmowy."
+    },
+    {
+     "id": "sales9-35234a092a9f",
+     "kind": "tekst",
+     "text": "W kolejnym warsztacie przeprowadzisz całą rozmowę od pierwszego pytania po końcowe zestawienie. Jednym z kryteriów będzie umiejętność zatrzymania sprzedaży dodatkowej w momencie, w którym klient ma już komplet potrzebnych rzeczy i nie chce kolejnych propozycji."
+    }
+   ]
+  }
+ ],
+ "summary": [
+  "Rozszerzenie zmienia wariant, dodatek uzupełnia zestaw.",
+  "Sprawdź, czy klient już posiada rozwiązanie swojego problemu.",
+  "Porównaj pełny koszt wariantu podstawowego i wybranych opcji."
+ ],
+ "quiz": [
+  {
+   "prompt": "Która propozycja jest sprzedażą uzupełniającą?",
+   "options": [
+    "Wyższa wersja laptopa z większym dyskiem",
+    "Wyższa wersja tego samego abonamentu",
+    "Osobny zestaw słuchawkowy do laptopa"
+   ],
+   "correct": [
+    2
+   ],
+   "explanation": "Słuchawki to dodatkowy produkt. Pozostałe propozycje zmieniają wersję podstawowego zakupu.",
+   "chapter": 1
+  },
+  {
+   "prompt": "Rozmówcy słyszą głosy z pokoju. Co sprawdzisz przed zakupem?",
+   "options": [
+    "Czy słuchawki mają większe nauszniki",
+    "Który mikrofon jest aktualnie wybrany",
+    "Czy laptop ma wystarczający dysk"
+   ],
+   "correct": [
+    1
+   ],
+   "explanation": "Ustawienia mogą wyjaśnić, dlaczego używany zestaw nie daje oczekiwanego efektu.",
+   "chapter": 2
+  },
+  {
+   "prompt": "Dodatek kosztuje 15 zł miesięcznie, słuchawki 150 zł jednorazowo. Ile klient dopłaci w rok?",
+   "options": [
+    "180 zł",
+    "330 zł",
+    "165 zł"
+   ],
+   "correct": [
+    1
+   ],
+   "explanation": "Dwanaście płatności po 15 zł i jednorazowe 150 zł dają razem 330 zł.",
+   "chapter": 4
+  }
+ ],
+ "task": {
+  "title": "Dwie uczciwe rekomendacje",
+  "instructions": "Przygotuj dwie propozycje dla osoby montującej film o objętości 420 GB. W pierwszej klient ma odpowiedni dysk zewnętrzny. W drugiej potrzebuje pracować w podróży bez dodatkowego sprzętu. Podaj koszt różnicy.",
+  "minutes": 6,
+  "criteria": "Czy rekomendacje zmieniają się wraz z warunkami pracy? Powiedz, co klient traci i zyskuje, wydając dodatkowe 450 zł."
+ },
+ "sources": [
+  {
+   "id": "897791abd537",
+   "author": "Michael Keenan, Shopify",
+   "title": "Upselling: Definition, Examples & 7 Techniques",
+   "year": "2026",
+   "url": "https://www.shopify.com/blog/what-is-upselling",
+   "kind": "model sprzedaży",
+   "checked": "2026-12-24",
+   "chapters": [
+    "sales9-1",
+    "sales9-3"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+# Ascend 2.0
+1. Audyt. SwiftUI, iOS 17+, dane Atlas i Player, wspólny plan z widżetami, lokalne zakładki i 89 materiałów. Brak trwałej pozycji czytania. Zachowujemy Shelf i Reader, osobny rejestr edukacyjny, bez zmian XP. Ilustracje Editorial2A do 480 px. Punkt odniesienia w outputs/Ascend3/QA/Bloki.png.
+2. Model. Katalog offline, osobne lekcje, dziennik v1 i ranking. Test kompilacji po spięciu widoków.
+3. Widoki katalogu, blok kursu, ścieżki i biblioteka. Weryfikacja proporcji w fazie QA.
+4. Czytnik i zapis położenia bloku, spis treści, podsumowanie i powrót z quizu. Do testu po uruchomieniu katalogu.
+5. Połączono Dzisiaj, Ascend, Zdrowie i Profil. Ćwiczenia w Dzisiaj mają własny stan bez modyfikacji misji.
+6. Biblioteka. 30 kursów, 153 rozdziały, 688 bloków, 34 086 słów treści głównej. 25 minikursów i pięć pogłębionych. W Dzisiaj 31 istniejących krótkich lektur. 27 powiązań w links.json. Spis i bibliografia w COURSES.md.
+7. Kontrola jakości. check-learning.sh potwierdził 30 kursów i 98 pytań. Poprzednie testy planu i ilustracji przeszły. Symulatory SE i standardowy zweryfikowane również z dużym tekstem. Pierwszy test interfejsu pokazał powrót do tego samego fragmentu po restarcie i ćwiczenie w Dzisiaj. Powtórzenie z dokładniejszą kontrolą ujawniło zawieszenie podczas przejścia do następnej lekcji. Zmieniono zagnieżdżanie czytników na zmianę identyfikatora wewnątrz jednego widoku. Do ponownego testu.
+
+7. Ponowny test po poprawce. Learn3 na iPhonie 16 Pro Max z iOS 27.3 zakończył się pomyślnie. Oba testy przeszły. Po restarcie użytkownik trafia do tego samego fragmentu rozdziału trzeciego. Test otwiera go spisem treści i przesuwa tekst, więc nie odtwarza rzeczywistego czasu lektury dwóch rozdziałów. Po quizie i ręcznym ukończeniu kursu widać 1/10 i następną lekcję „Pierwsze 15 sekund”. Ćwiczenie pozostaje w Dzisiaj. Przejrzano zrzuty kategorii, czytnika, zakładek i zadania. Build Debug na iOS i symulatorze zakończony pomyślnie.
+8. Dokumenty i katalog umieszczono w docs. Galeria znajduje się w outputs/Ascend-Learning. Nie wykonano testu obciążenia dla tysiąca kursów, pomiaru wycieków ani niezależnej recenzji specjalisty. Aplikacja nie synchronizuje danych nauki między urządzeniami.

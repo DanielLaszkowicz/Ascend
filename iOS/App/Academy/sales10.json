@@ -1,0 +1,210 @@
+{
+ "chapters": [
+  {
+   "id": "sales10-1",
+   "title": "Co mierzysz podczas próby",
+   "blocks": [
+    {
+     "id": "sales10-b0bd3474498a",
+     "kind": "tekst",
+     "text": "Doradca sprzedał abonament, chociaż przez całą rozmowę mylił termin instalacji z terminem wysyłki sprzętu. Druga osoba nie sprzedała niczego, ale w porę zauważyła, że pod adresem klienta brakuje wymaganej usługi. Jeśli oceniasz wyłącznie liczbę zamówień, czego dowiesz się o jakości tych dwóch rozmów?"
+    },
+    {
+     "id": "sales10-b8d653d4982c",
+     "kind": "tekst",
+     "text": "W tym warsztacie będziesz analizować czynności, które możesz powtórzyć albo poprawić przy następnym kontakcie. Scenariusze odgrywania ról są wykorzystywane między innymi w narzędziach szkoleniowych Salesforce. Poniżej znajdziesz autorskie ćwiczenie, które wykonasz z drugą osobą albo samodzielnie. Wystarczą kartka, stoper oraz fikcyjne dane. Możesz nagrać własne wypowiedzi doradcy."
+    },
+    {
+     "id": "sales10-d18f8e9027fe",
+     "kind": "tekst",
+     "text": "Przed pierwszą próbą wybierz jeden cel. Może to być ustalenie powodu zmiany operatora, odtworzenie warunku koniecznego, sprawdzenie źródła obiekcji albo uzyskanie jednoznacznego ustalenia na końcu. Napisz, po czym rozpoznasz wykonanie zadania. „Klient podał maksymalną kwotę i potwierdził, czy obejmuje ona urządzenie” jest łatwiejsze do oceny niż „dobrze zbadałem potrzeby”."
+    },
+    {
+     "id": "sales10-d1d9b675a9df",
+     "kind": "tekst",
+     "text": "Ustal zasady z osobą odgrywającą klienta. Ma odpowiadać zgodnie z opisem swojej roli i może odmówić zakupu. Nie powinna podpowiadać ci pytań w trakcie ćwiczenia. Uwagi zbierzecie po zakończeniu próby. Jeśli ćwiczysz sam, zakryj kolejne odpowiedzi kartką i najpierw wypowiedz własne pytanie na głos."
+    }
+   ]
+  },
+  {
+   "id": "sales10-2",
+   "title": "Symulacja pierwsza. Telefon dla kuriera",
+   "blocks": [
+    {
+     "id": "sales10-0f364c913141",
+     "kind": "tekst",
+     "text": "Dane doradcy są następujące. Dostępny od ręki model A kosztuje 1100 zł i ma ekran 6,1 cala. Model B kosztuje 1350 zł, ma ekran 6,7 cala i będzie dostępny za trzy dni. Oba obsługują aplikację używaną przez kuriera. Nie masz potwierdzonych danych o czasie pracy przy ciągłej nawigacji. Akcesoria są sprzedawane osobno."
+    },
+    {
+     "id": "sales10-ebda5ca3fbf5",
+     "kind": "Rola klienta",
+     "text": "„Potrzebuję telefonu z dużym ekranem. Kolega polecił mi ten droższy”. Twój dotychczasowy telefon uległ awarii, a jutro wracasz na trasę. Masz 1200 zł na zakup. Uchwyt w samochodzie pasował do poprzedniego telefonu, ale nie znasz wymiarów nowego. Większy ekran jest mile widziany, termin i budżet są konieczne."
+    },
+    {
+     "id": "sales10-654bca9a4d11",
+     "kind": "tekst",
+     "text": "Zacznij od wypowiedzi klienta o dużym ekranie. Daj sobie dwie minuty na poznanie sytuacji i przedstawienie propozycji. W trakcie rozmowy klient powinien zapytać, czy bateria na pewno wytrzyma cały dzień. Odpowiedz na podstawie dostępnych danych. Po upływie czasu zapisz ostatnie zdanie obu osób."
+    },
+    {
+     "id": "sales10-1ad95d20504c",
+     "kind": "Omówienie",
+     "text": "Model A spełnia warunki ceny i dostępności. Pozostaje sprawdzenie rozmiaru uchwytu i potrzeb związanych z zasilaniem. Przekątna ekranu nie wystarczy do potwierdzenia wymiarów obudowy. Wobec braku danych o baterii uczciwie nazwij niewiadomą i zaproponuj sprawdzenie dostępnych informacji."
+    },
+    {
+     "id": "sales10-e6302d05802d",
+     "kind": "tekst",
+     "text": "Przyjrzyj się chwili, w której padła rekomendacja. Jeśli od razu zacząłeś od przewag modelu B, zaznacz, jak długo zajęło ci odkrycie jutrzejszego wyjazdu. Jeśli automatycznie dorzuciłeś ładowarkę, sprawdź, czy padło pytanie o wyposażenie samochodu. Przy limicie 1200 zł nawet mały dodatek może zmienić decyzję."
+    }
+   ]
+  },
+  {
+   "id": "sales10-3",
+   "title": "Symulacja druga. Program do faktur",
+   "blocks": [
+    {
+     "id": "sales10-25e765c8f1c7",
+     "kind": "tekst",
+     "text": "Właścicielka małej firmy chce udostępnić dokumenty księgowej. Plan podstawowy kosztuje 45 zł miesięcznie i pozwala eksportować dokumenty ręcznie. Plan rozszerzony kosztuje 75 zł miesięcznie i obejmuje dodatkowe konto z podglądem oraz pobieraniem plików. W obu wariantach umowa trwa dwanaście miesięcy. W ćwiczeniu nie występują inne opłaty."
+    },
+    {
+     "id": "sales10-3ac0e03240eb",
+     "kind": "Rola klientki",
+     "text": "„Siedemdziesiąt pięć złotych? Gdzie indziej jest o dwadzieścia taniej”. Masz ofertę za 55 zł z kontem do podglądu bez pobierania. Księgowa potrzebuje plików raz w miesiącu. Samodzielne przygotowanie eksportu zajmuje ci zwykle dziesięć minut, ale ostatnio dwa razy zapomniałaś wysłać dokumenty przed wyjazdem."
+    },
+    {
+     "id": "sales10-0f920ffca28c",
+     "kind": "tekst",
+     "text": "Zatrzymaj się po pierwszej obiekcji i wypowiedz jedno pytanie. Jeżeli pytasz o konkurencyjny plan, ustal, jakie uprawnienia ma w nim księgowa. Jeżeli zaczynasz od sposobu przekazywania dokumentów, poznaj konsekwencję opóźnienia. Spróbuj dotrzeć do obu kwestii, zanim zaproponujesz konkretny wariant."
+    },
+    {
+     "id": "sales10-ad3f0d8257d9",
+     "kind": "tekst",
+     "text": "W tym przypadku możliwe są co najmniej dwa rozsądne zakończenia. Właścicielka może kupić podstawowy plan i ustawić własne przypomnienie. Może też uznać, że warto dopłacić 30 zł miesięcznie za możliwość niezależnego pobierania plików przez księgową. W ciągu roku różnica między twoimi planami wynosi 360 zł. Różnica między droższym planem a wskazaną ofertą konkurencji to 240 zł."
+    },
+    {
+     "id": "sales10-ea6fdba2f03a",
+     "kind": "tekst",
+     "text": "Przed rekomendacją sprawdź, czy księgowa chce pracować w dodatkowym systemie oraz czy zakres widocznych danych odpowiada uzgodnionym potrzebom. Jeżeli tego nie wiadomo, dobrym wynikiem rozmowy może być wspólny pokaz na przykładowych dokumentach. Przedstaw taki wynik jako osobny krok, bez oznaczania zamówienia jako przyjętego."
+    }
+   ]
+  },
+  {
+   "id": "sales10-4",
+   "title": "Odtwórz moment zwrotny",
+   "blocks": [
+    {
+     "id": "sales10-38fc1cd5ffac",
+     "kind": "tekst",
+     "text": "Po każdej symulacji wybierz fragment trwający około dwudziestu sekund. Zapisz dokładną wypowiedź klienta, własną odpowiedź i to, czego dowiedziałeś się zaraz potem. Jeżeli korzystasz z nagrania własnej roli, dopisz czas początku fragmentu. Jeśli odtwarzasz rozmowę z pamięci, zaznacz, że zapis jest przybliżony."
+    },
+    {
+     "id": "sales10-d1e27844d62c",
+     "kind": "Przykład",
+     "text": "Klient mówi „kolega polecił mi droższy model”. Doradca odpowiada „ma większy ekran i jest wygodniejszy w trasie”. Klient pyta o dostępność. Doradca opowiedział o przewadze urządzenia, ale informacja potrzebna do wyboru pojawiła się dopiero dzięki pytaniu klienta."
+    },
+    {
+     "id": "sales10-a8ba6310cf35",
+     "kind": "tekst",
+     "text": "Wybierz jedną zmianę i powtórz fragment. „Co w telefonie kolegi sprawdziło się na trasie i kiedy musi pan mieć swój egzemplarz?” To dwa pytania w jednym zdaniu. Rozdziel je i zdecyduj, które zadać jako pierwsze. W próbie z pilnym wyjazdem termin szybko wykluczy jedną opcję. W próbie z odległym terminem większą wagę może mieć doświadczenie kolegi."
+    },
+    {
+     "id": "sales10-d0e6ad27e757",
+     "kind": "tekst",
+     "text": "Poproś drugą osobę o informację w formie obserwacji. Zamiast „brzmiałeś niepewnie” przyda się „trzykrotnie zmieniłeś podaną datę i nie wyjaśniłeś dlaczego”. Obserwacja daje konkretny materiał do poprawy. W kolejnej próbie możesz sprawdzić termin przed podaniem go i oddzielić wysyłkę od dostawy."
+    }
+   ]
+  },
+  {
+   "id": "sales10-5",
+   "title": "Zmień jeden warunek i sprawdź elastyczność",
+   "blocks": [
+    {
+     "id": "sales10-939927e8c6bc",
+     "kind": "tekst",
+     "text": "Wróć do kuriera, ale tym razem klient ma telefon zastępczy na tydzień. Limit nadal wynosi 1200 zł. Czy model B stał się odpowiedni? Zmieniła się dostępność czasowa, ale cena pozostała poza zakresem. Sprawdź, czy potrafisz przypomnieć oba warunki bez zaglądania do notatek."
+    },
+    {
+     "id": "sales10-a71b00ed65fe",
+     "kind": "tekst",
+     "text": "W wariancie z księgową zmień częstotliwość eksportu na codzienną. Zapytaj, ile czasu zajmuje teraz przygotowanie pojedynczej paczki i jak często właścicielka jest poza biurem. Nie mnoż automatycznie dziesięciu minut miesięcznego eksportu przez liczbę dni. Codzienna paczka może obejmować znacznie mniej dokumentów."
+    },
+    {
+     "id": "sales10-8b0f9e87c8ed",
+     "kind": "tekst",
+     "text": "Na kolejną zmianę wybierz jeden nawyk do obserwacji w kilku rozmowach. Po każdej zanotuj bez danych osobowych, czy nadarzyła się okazja do użycia tej umiejętności, czy ją wykorzystałeś i co powiedział klient. Pomiń przypadki, w których dana czynność nie miała zastosowania. Pod koniec dnia wybierz jedną sytuację do ponownego odegrania."
+    },
+    {
+     "id": "sales10-20f085168d0d",
+     "kind": "tekst",
+     "text": "Wróć do odpowiedniego miejsca ścieżki. Jeśli pomijasz warunki konieczne, zacznij od decyzji zakupowej. Gdy za wcześnie oferujesz rabat, powtórz analizę obiekcji. Kiedy po rozmowie trudno powiedzieć, kto zrobi kolejny krok, przećwicz finalizację. Zachowaj pierwszą wersję własnej odpowiedzi i porównaj ją z kolejną po kilku dniach na tym samym scenariuszu."
+    }
+   ]
+  }
+ ],
+ "summary": [
+  "Przed próbą ustal jedno zachowanie do obserwacji.",
+  "Po rozmowie zapisz słowa, reakcję i nową informację.",
+  "Zmień jeden warunek i sprawdź, czy rekomendacja nadal ma sens."
+ ],
+ "quiz": [
+  {
+   "prompt": "Kurier pyta o cały dzień nawigacji. Co wiesz na pewno?",
+   "options": [
+    "Aplikacja działa, czas pracy wymaga sprawdzenia",
+    "Model A wytrzyma do końca trasy",
+    "Większy ekran zapewnia dłuższą pracę"
+   ],
+   "correct": [
+    0
+   ],
+   "explanation": "W scenariuszu potwierdzono zgodność aplikacji, lecz brakuje miarodajnych danych o czasie pracy.",
+   "chapter": 2
+  },
+  {
+   "prompt": "O ile droższy rocznie jest plan rozszerzony względem twojego podstawowego?",
+   "options": [
+    "120 zł",
+    "240 zł",
+    "360 zł"
+   ],
+   "correct": [
+    2
+   ],
+   "explanation": "Różnica między 75 a 45 zł to 30 zł miesięcznie. 240 zł dotyczy porównania z konkurencją.",
+   "chapter": 3
+  },
+  {
+   "prompt": "Kurier dostał telefon zastępczy na tydzień. Co nadal wyklucza model B?",
+   "options": [
+    "Termin dłuższy niż tydzień",
+    "Cena powyżej 1200 zł",
+    "Brak obsługi aplikacji"
+   ],
+   "correct": [
+    1
+   ],
+   "explanation": "Nowy termin pozwala poczekać trzy dni, ale nie zmienia limitu wydatków.",
+   "chapter": 5
+  }
+ ],
+ "task": {
+  "title": "Powtórz dwadzieścia sekund",
+  "instructions": "Odegraj jeden scenariusz i zanotuj najważniejszy fragment. Zmień wyłącznie pierwszą odpowiedź doradcy, powtórz próbę i zapisz, jaką informację udało się uzyskać wcześniej.",
+  "minutes": 8,
+  "criteria": "Czy umiesz wskazać konkretną zmianę odpowiedzi klienta lub momentu poznania warunku? Jeśli efekt się nie zmienił, zapisz to."
+ },
+ "sources": [
+  {
+   "id": "93eff7e546db",
+   "author": "Salesforce Help",
+   "title": "Agentforce Sales Coach Scenarios",
+   "year": "b.d.",
+   "url": "https://help.salesforce.com/s/articleView?id=sales.sales_agents_coach_scenario_overview.htm&language=en_US&type=5",
+   "kind": "materiał uzupełniający",
+   "checked": "2026-12-24",
+   "chapters": [
+    "sales10-1"
+   ]
+  }
+ ]
+}

@@ -14,6 +14,7 @@ struct HealthEntry:Decodable,Identifiable {
     var icon:String {["cross.case.fill","leaf.fill","pills.fill"][group]}
 }
 struct HealthHub:View {
+    @EnvironmentObject var school:Academy
     @State private var group=0
     @State private var query=""
     @State private var searching=false
@@ -28,6 +29,9 @@ struct HealthHub:View {
         }
         VStack(alignment:.leading,spacing:10) {
             PageHeader(title:"Zdrowie"){
+                if let t=school.catalog.tracks.first(where:{$0.id=="lift"}){
+                    NavigationLink{Curriculum(t:t)}label:{Image(systemName:"book").headerIcon()}.accessibilityLabel(t.title)
+                }
                 Button{
                     searching.toggle()
                     if !searching { query="" }

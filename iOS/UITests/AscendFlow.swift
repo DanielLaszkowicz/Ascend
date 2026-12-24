@@ -46,14 +46,14 @@ final class AscendFlow: XCTestCase {
         app.buttons["Zamknij"].firstMatch.tap()
         app.tabBars.buttons["Odkrywaj"].tap()
         capture("Odkrywaj")
-        XCTAssertTrue(app.buttons["article-waves"].waitForExistence(timeout:6))
+        XCTAssertTrue(app.buttons["Zakładki"].waitForExistence(timeout:6))
         app.buttons["Zakładki"].tap()
+        app.buttons["Zapisane artykuły"].tap()
         let saved=app.buttons["Zapisane · 1"]
         XCTAssertTrue(saved.waitForExistence(timeout:5))
         saved.tap()
         capture("Biblioteka")
         app.buttons["Usuń z zapisanych"].firstMatch.tap()
-        app.buttons["Zamknij"].firstMatch.tap()
         app.tabBars.buttons["Ascend"].tap()
         let node=app.buttons["star-1"]
         XCTAssertTrue(node.waitForExistence(timeout:8))
@@ -78,50 +78,102 @@ final class AscendFlow: XCTestCase {
     func testEditorial() throws {
         let app=XCUIApplication()
         func shot(_ name:String){
+            sleep(1)
             let image=XCTAttachment(screenshot:app.screenshot())
             image.name=name;image.lifetime = .keepAlways;add(image)
         }
+        continueAfterFailure=false
+        app.launchArguments=["-DiscoverPreview","-AppleLanguages","(pl)","-AppleLocale","pl_PL"]
+        app.launchEnvironment["ASCEND_TEST_SESSION"]=UUID().uuidString
         app.launch()
-        app.tabBars.buttons["Odkrywaj"].tap()
-        let waves=app.buttons["article-waves"]
-        XCTAssertTrue(waves.waitForExistence(timeout:8))
-        shot("Bloki")
-        waves.tap()
-        let close=app.buttons["Zamknij"].firstMatch
-        XCTAssertTrue(close.waitForExistence(timeout:8))
-        let save=app.buttons["Zapisz"].firstMatch
-        let changed=save.exists
-        if changed{save.tap()}
-        close.tap()
-        app.buttons["Zakładki"].firstMatch.tap()
-        let article=app.buttons["article-waves"].firstMatch
-        XCTAssertTrue(article.waitForExistence(timeout:6))
-        shot("Zapisane")
-        if changed {
-            article.tap()
-            app.buttons["Usuń z zapisanych"].firstMatch.tap()
-            close.tap()
+        func tap(_ id:String){
+            let button=app.buttons[id].firstMatch
+            XCTAssertTrue(button.waitForExistence(timeout:8),id)
+            button.tap()
         }
-        close.tap()
-        for _ in 0..<4 {app.swipeUp(velocity:.fast)}
-        shot("Przewijanie")
-        for name in ["Wygląd","Styl","Kariera","Relacje","Forma"] {
+        func reveal(_ id:String){
+            let button=app.buttons[id].firstMatch
+            for _ in 0..<8 {
+                if button.exists && button.isHittable {return}
+                app.swipeUp(velocity:.slow)
+            }
+        }
+        XCTAssertTrue(app.buttons["Kariera"].waitForExistence(timeout:12))
+        sleep(1)
+        shot("Discover")
+        tap("Kariera")
+        shot("Kariera")
+        tap("path-sales")
+        shot("Sciezka")
+        tap("start")
+        tap("Zapisz kurs")
+        shot("Kurs")
+        tap("Spis treści")
+        shot("Spis")
+        let third=app.buttons.matching(NSPredicate(format:"label BEGINSWITH '3. '")).firstMatch
+        XCTAssertTrue(third.waitForExistence(timeout:5))
+        third.tap()
+        app.swipeUp(velocity:.slow)
+        sleep(2)
+        shot("Pozycja")
+        app.terminate()
+        app.launch()
+        XCTAssertTrue(app.staticTexts["Kontynuuj naukę"].waitForExistence(timeout:12))
+        shot("Kontynuacja")
+        tap("course-sales1")
+        sleep(2)
+        shot("Powrot")
+        tap("Spis treści")
+        tap("Podsumowanie")
+        shot("Wnioski")
+        reveal("Dodaj do Dzisiaj")
+        tap("Dodaj do Dzisiaj")
+        for i in 0..<3 {
+            reveal("answer-0")
+            tap("answer-0")
+            reveal("Sprawdź odpowiedź")
+            tap("Sprawdź odpowiedź")
+            if i==0 {shot("Quiz")}
+            let id=i==2 ? "Zobacz wynik":"Kolejne pytanie"
+            reveal(id)
+            tap(id)
+        }
+        reveal("Ukończ kurs")
+        tap("Ukończ kurs")
+        shot("Wynik")
+        reveal("next-course")
+        tap("next-course")
+        XCTAssertTrue(app.staticTexts["Pierwsze 15 sekund"].firstMatch.waitForExistence(timeout:6))
+        shot("Dalej")
+        app.terminate()
+        app.launch()
+        tap("Zakładki")
+        shot("Zapisane")
+        XCTAssertTrue(app.buttons["course-sales1"].exists)
+        app.tabBars.buttons["Dzisiaj"].tap()
+        reveal("Usuń z Dzisiaj")
+        XCTAssertTrue(app.buttons["Usuń z Dzisiaj"].exists)
+        shot("Zadanie")
+    }
+
+    @MainActor
+    func testCategories() throws {
+        let app=XCUIApplication()
+        app.launchArguments=["-DiscoverPreview","-AppleLanguages","(pl)"]
+        app.launchEnvironment["ASCEND_TEST_SESSION"]=UUID().uuidString
+        app.launch()
+        continueAfterFailure=false
+        XCTAssertTrue(app.buttons["Kariera"].waitForExistence(timeout:16))
+        for name in ["Dla Ciebie","Wygląd","Styl","Kariera","Relacje","Forma"] {
             let category=app.buttons[name].firstMatch
             if !category.isHittable {app.buttons["Kariera"].firstMatch.swipeLeft()}
             category.tap()
-            XCTAssertTrue(category.isSelected)
             sleep(1)
-            shot(name)
+            XCTAssertTrue(category.isSelected)
+            let shot=XCTAttachment(screenshot:app.screenshot())
+            shot.name=name
+            shot.lifetime = .keepAlways
+            add(shot)
         }
-        for _ in 0..<5 {app.swipeUp(velocity:.fast)}
-        shot("Koniec")
-        app.terminate()
-        app.launchArguments=["-IllustrationGallery"]
-        app.launch()
-        XCTAssertTrue(app.navigationBars["Illustration Gallery"].waitForExistence(timeout:8))
-        shot("Galeria")
-        app.swipeUp()
-        app.swipeUp()
-        app.swipeDown()
     }
 }

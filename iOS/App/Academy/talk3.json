@@ -1,0 +1,196 @@
+{
+ "chapters": [
+  {
+   "id": "talk3-1",
+   "title": "W sobotę przeprowadzka",
+   "blocks": [
+    {
+     "id": "talk3-1eba93a5b377",
+     "kind": "tekst",
+     "text": "W środę wieczorem dostajesz wiadomość od znajomego. „Masz wolną sobotę? Potrzebuję pomocy przy przeprowadzce”. W kalendarzu rzeczywiście nic nie ma. Od dawna planujesz jednak zwyczajnie się wyspać i spędzić kilka godzin samemu. Zaczynasz pisać, że chyba jedziesz do rodziny. Kasujesz odpowiedź. Przychodzi kolejna wiadomość. „To co, mam po ciebie podjechać o ósmej?”."
+    },
+    {
+     "id": "talk3-e7df4aa55451",
+     "kind": "tekst",
+     "text": "Są tu dwie różne sprawy. Znajomy chce wiedzieć, czy może na ciebie liczyć. Ty zastanawiasz się, czy twoje plany są wystarczająco ważne, by uzasadnić odmowę. Jeśli wiesz, że w sobotę nie chcesz nosić mebli, możesz odpowiedzieć na pierwsze pytanie od razu. „W sobotę nie pomogę przy przeprowadzce. Poszukaj proszę kogoś innego”. To informacja, na podstawie której druga osoba może zacząć działać."
+    },
+    {
+     "id": "talk3-5507728b9b4b",
+     "kind": "tekst",
+     "text": "W poradniku Centre for Clinical Interventions poświęconym asertywnej odmowie F. Michel zachęca do przyjrzenia się przekonaniom, które utrudniają odpowiedź. Jednym z nich jest utożsamianie odmowy spełnienia prośby z odrzuceniem człowieka. W praktyce możesz lubić znajomego, cieszyć się z jego nowego mieszkania i zachować wolną sobotę. Jeśli chcesz, zmieścisz to w dwóch zdaniach."
+    },
+    {
+     "id": "talk3-f694e2636131",
+     "kind": "Przykład",
+     "text": "„Super, że w końcu dostaliście klucze! W sobotę nie przyjadę pomagać”. To ciepła wiadomość z jednoznaczną odpowiedzią. Gdy znajomy organizuje transport, może od razu ustalić, ile osób będzie na miejscu i czy potrzebuje dodatkowej pary rąk."
+    }
+   ]
+  },
+  {
+   "id": "talk3-2",
+   "title": "Odmowa, odroczenie czy propozycja?",
+   "blocks": [
+    {
+     "id": "talk3-070a65e098a9",
+     "kind": "tekst",
+     "text": "Czasami rzeczywiście jeszcze nie znasz odpowiedzi. Jutro dostaniesz grafik, musisz sprawdzić bilet albo porozmawiać z domownikami. Powiedz wtedy, czego brakuje i kiedy wrócisz z decyzją. „Jutro do południa dostanę grafik. Dam znać do trzynastej. Jeśli potrzebujesz potwierdzenia dziś, organizuj transport beze mnie”. Ustaw przypomnienie, żeby wrócić z odpowiedzią w ustalonym czasie."
+    },
+    {
+     "id": "talk3-d36e8e328ab2",
+     "kind": "tekst",
+     "text": "Inna sytuacja to częściowa dostępność. Chcesz pomóc, ale możesz poświęcić na to godzinę. „Mogę przyjechać od dziesiątej do jedenastej i pomóc przy kartonach. O jedenastej wychodzę. Czy taka pomoc wam się przyda?”. Znajomy może stwierdzić, że potrzebuje kogoś na całą trasę. Pozwól mu odrzucić propozycję, tak jak sam chcesz mieć możliwość odmowy."
+    },
+    {
+     "id": "talk3-cf3e079cf1e3",
+     "kind": "tekst",
+     "text": "Trzecia możliwość to całkowita odmowa. Znasz decyzję i nie planujesz zmieniać zdania. Zwróć uwagę na słowa „raczej”, „chyba”, „może później” oraz „zobaczę”. W prawdziwej niepewności są użyteczne. Kiedy decyzja już zapadła, sugerują, że warto poczekać albo negocjować. Przeczytaj swoją wiadomość oczami osoby, która musi za pięć minut zamówić samochód. Czy wie, ile miejsc zarezerwować?"
+    },
+    {
+     "id": "talk3-08265bed47b3",
+     "kind": "Błąd",
+     "text": "„W sobotę chyba nie dam rady, ale odezwij się rano”. Jeśli wiesz, że nie pojedziesz, przesuwasz trudny moment na dzień przeprowadzki. Zostawiasz też mniej czasu na znalezienie zastępstwa. Krótka odpowiedź w środę może być znacznie bardziej pomocna niż serdeczne zapewnienia bez decyzji."
+    }
+   ]
+  },
+  {
+   "id": "talk3-3",
+   "title": "Gdy znajomy próbuje rozwiązać twój powód",
+   "blocks": [
+    {
+     "id": "talk3-a9a438f8240d",
+     "kind": "tekst",
+     "text": "Piszesz „Nie przyjadę, bo rano nie mam autobusu”. Znajomy odpowiada „Przecież mogę po ciebie podjechać”. Jeśli jedyną przeszkodą był transport, propozycja rozwiązuje problem. Jeśli podałeś brak autobusu jako wygodne wytłumaczenie, teraz musisz szukać kolejnego. Właśnie dlatego opłaca się podawać tylko takie uzasadnienia, które są prawdziwe i które chcesz ujawnić."
+    },
+    {
+     "id": "talk3-86e6bde62045",
+     "kind": "Dialog",
+     "text": "„Mogę cię odebrać nawet o dziesiątej”. „Dzięki za propozycję. Zostawiam tę sobotę na odpoczynek, więc nie przyjadę”. „Ale to tylko kilka pudeł”. „Słyszę, że brakuje wam ludzi. W sobotę mnie nie będzie”."
+    },
+    {
+     "id": "talk3-a01e4b0b6715",
+     "kind": "tekst",
+     "text": "W drugiej odpowiedzi uznajesz sytuację znajomego i powtarzasz decyzję. Możesz użyć prawie tych samych słów. To jedna z technik ćwiczonych w materiale CCI. Ma sens wtedy, gdy treść prośby pozostaje ta sama. Jeżeli pojawia się naprawdę nowa informacja, zatrzymaj się na chwilę. Sprawdź, czy chcesz ją uwzględnić, zanim automatycznie powtórzysz wcześniejszą odpowiedź."
+    },
+    {
+     "id": "talk3-9ec7ce625407",
+     "kind": "tekst",
+     "text": "Dla przykładu znajomy wyjaśnia, że wcale nie potrzebuje pomocy w sobotę. Chce tylko pożyczyć na weekend twoje pudła. Teraz rozpatrujesz inną prośbę. Możesz się zgodzić, określić termin zwrotu lub odmówić również tego. Zgoda na pożyczenie pudeł nie zmienia wcześniejszego ustalenia dotyczącego twojej obecności. Dla jasności możesz dopisać „Odbierz je w piątek, w sobotę mnie nie będzie”."
+    }
+   ]
+  },
+  {
+   "id": "talk3-4",
+   "title": "Gdy wcześniej powiedziałeś „tak”",
+   "blocks": [
+    {
+     "id": "talk3-6182041db108",
+     "kind": "tekst",
+     "text": "Jeżeli już obiecałeś pomoc i znajomy zarezerwował na tej podstawie transport, sytuacja wygląda inaczej. Odwołanie zobowiązania wpływa na cudze plany. Skontaktuj się możliwie szybko, nazwij zmianę i weź odpowiedzialność za to, co wcześniej uzgodniłeś. Możesz przeprosić za konkretny kłopot i zaproponować realne działanie naprawcze. Zanim obiecasz zastępstwo, sprawdź, czy ktokolwiek wyraził zgodę."
+    },
+    {
+     "id": "talk3-85ded610bf5e",
+     "kind": "Przykład",
+     "text": "„Obiecałem przyjechać w sobotę i wiem, że zamówiłeś już busa. Nie będę mógł dotrzeć. Przepraszam, że musisz teraz zmieniać plan. Mogę dziś do osiemnastej zapytać dwie osoby, czy mają czas, i oddzwonić z odpowiedzią. Czy to pomoże?”."
+    },
+    {
+     "id": "talk3-b99459d7a313",
+     "kind": "tekst",
+     "text": "Rozmówca może być rozczarowany. Nie musisz natychmiast przekonywać go, że nie ma do tego prawa. „Rozumiem, że to komplikuje ci dzień” wystarczy, by uznać skutek. Gdy rozmowa przechodzi w wyzwiska, możesz ją zakończyć. W sytuacji gróźb albo obawy o własne bezpieczeństwo priorytetem jest znalezienie bezpiecznego miejsca i wsparcia. Nie musisz kontynuować konfrontacji dla przećwiczenia techniki."
+    },
+    {
+     "id": "talk3-62b08df151ea",
+     "kind": "tekst",
+     "text": "Jeśli uzgodniliście telefon do osiemnastej, zadzwoń również wtedy, gdy żadna z pytanych osób nie może pomóc. Brak wiadomości pozostawiłby znajomego w niepewności co do liczby ludzi i czasu na szukanie innego rozwiązania."
+    }
+   ]
+  },
+  {
+   "id": "talk3-5",
+   "title": "Sprawdź, czy umiesz przyjąć odmowę",
+   "blocks": [
+    {
+     "id": "talk3-33f3d764b3bd",
+     "kind": "tekst",
+     "text": "Teraz zamień się rolami. Prosisz kogoś o pomoc i słyszysz „Nie dam rady w sobotę”. Możesz odpowiedzieć „Dzięki za szybką odpowiedź, zapytam kogoś innego”. Zwróć uwagę na pokusę dopytywania o szczegóły. Gdy nie są potrzebne do dalszych ustaleń, zostaw je drugiej osobie. Odmowa wystarczy do podjęcia twojej kolejnej decyzji."
+    },
+    {
+     "id": "talk3-fdf26c2b1acc",
+     "kind": "tekst",
+     "text": "Zupełnie inaczej brzmi „W sobotę odpada, ale w piątek mogę pomóc przy pakowaniu”. Jeśli propozycja jest dla ciebie użyteczna, ustal godziny i zakres. Gdy nie jest, podziękuj. W obu przypadkach szanujesz granicę dotyczącą soboty. Nie wpisuj znajomego na listę sobotnich kierowców tylko dlatego, że zaoferował pomoc w innym terminie."
+    },
+    {
+     "id": "talk3-3dc91859a7c3",
+     "kind": "tekst",
+     "text": "Na zakończenie przeczytaj ostatnią prośbę, na którą trudno było ci odpowiedzieć. Czy była dobrowolna? Czy wcześniej coś obiecałeś? Czy decyzja już zapadła? W przypadku obowiązków służbowych lub formalnych ustaleń trzeba uwzględnić także zakres odpowiedzialności i uzgodnić priorytety. W kolejnej lekcji zajmiesz się sytuacją, gdy dwie osoby pamiętają wcześniejsze zobowiązanie zupełnie inaczej."
+    }
+   ]
+  }
+ ],
+ "summary": [
+  "Odróżnij znaną decyzję od rzeczywistej potrzeby czasu.",
+  "Proponuj tylko taką pomoc, której możesz udzielić.",
+  "Zmiana wcześniejszej obietnicy wymaga uwzględnienia jej skutków."
+ ],
+ "quiz": [
+  {
+   "prompt": "Znasz już decyzję, że nie jedziesz. Która wersja jest najczytelniejsza?",
+   "options": [
+    "Raczej nie dam rady, zobaczymy",
+    "Napisz rano, może się uda",
+    "W sobotę nie przyjadę pomagać"
+   ],
+   "correct": [
+    2
+   ],
+   "explanation": "Tylko pierwsza wiadomość pozwala od razu szukać zastępstwa bez czekania na zmianę odpowiedzi.",
+   "chapter": 2
+  },
+  {
+   "prompt": "Znajomy pyta teraz wyłącznie o pożyczenie pudeł. Co się zmieniło?",
+   "options": [
+    "Poprzednia odmowa straciła ważność",
+    "Rozpatrujesz osobną prośbę",
+    "Musisz zgodzić się na mniejszą pomoc"
+   ],
+   "correct": [
+    1
+   ],
+   "explanation": "Nowa sprawa może mieć własną odpowiedź niezależną od wyjazdu.",
+   "chapter": 3
+  },
+  {
+   "prompt": "Zadeklarowałeś pomoc, lecz sytuacja się zmieniła. Co jest najpilniejsze?",
+   "options": [
+    "Najpierw zagwarantować zastępstwo",
+    "Szybko powiadomić o zmianie ustalenia",
+    "Poczekać do dnia przeprowadzki"
+   ],
+   "correct": [
+    1
+   ],
+   "explanation": "Wcześniejsza wiadomość pozostawia czas na zmianę planu. Nie gwarantuj cudzej dostępności.",
+   "chapter": 4
+  }
+ ],
+ "task": {
+  "title": "Trzy odpowiedzi na prośbę",
+  "instructions": "Napisz odmowę, odroczenie do konkretnej godziny i ograniczoną propozycję pomocy. Dodaj odpowiedź na ponowną prośbę o to samo.",
+  "minutes": 5,
+  "criteria": "Czy odbiorca każdej wiadomości wie, co może teraz zaplanować?"
+ },
+ "sources": [
+  {
+   "id": "cc8f4a7dd11d",
+   "author": "F. Michel, Centre for Clinical Interventions",
+   "title": "Assert Yourself! Module Six. How to Say No Assertively",
+   "year": "2008",
+   "url": "https://cci.health.wa.gov.au/~/media/CCI/Consumer-Modules/Assert-Yourself/Assert-Yourself---06---How-to-Say-No-Assertively.pdf",
+   "kind": "materiał uzupełniający",
+   "checked": "2026-12-24",
+   "chapters": [
+    "talk3-1",
+    "talk3-2"
+   ]
+  }
+ ]
+}

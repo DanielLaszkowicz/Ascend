@@ -1,0 +1,214 @@
+{
+ "chapters": [
+  {
+   "id": "lift3-1",
+   "title": "Ten sam hantel, trzy różne zadania",
+   "blocks": [
+    {
+     "id": "lift3-9e25cc6a2b17",
+     "kind": "tekst",
+     "text": "Na stojaku zostały tylko hantle o masie ośmiu kilogramów. Jeden z łatwością podnosisz z ławki, ale gdy próbujesz unieść wyprostowaną rękę w bok, musisz pochylić tułów i wziąć zamach. Kolega sugeruje, żebyś „przyzwyczaił się do ciężaru”. Jak zdecydować, czy poczekać na lżejszy sprzęt?"
+    },
+    {
+     "id": "lift3-8b6e23bdf8a7",
+     "kind": "tekst",
+     "text": "Porównaj trzy sytuacje. W pierwszej trzymasz hantel przy boku. W drugiej zginasz łokieć, przybliżając ciężar do barku. W trzeciej odsuwasz wyprostowaną rękę od tułowia. W każdym przypadku masa na etykiecie jest taka sama. Zmienia się położenie ciężaru względem stawów oraz zadanie mięśni. Im dalej w poziomie od barku znajduje się ciężar, tym większy moment siły wywołuje względem barku jego ciężar działający pionowo w dół."
+    },
+    {
+     "id": "lift3-1627ca4aed99",
+     "kind": "tekst",
+     "text": "W praktyce każdemu ćwiczeniu przypisz osobny punkt startowy. Jeśli potrafisz wykonać wiosłowanie z konkretnym hantlem, nie przenoś automatycznie tej masy na unoszenie ramion. Podobnie przy zmianie maszyny na hantle. Urządzenie może podpierać tułów i prowadzić uchwyty po określonym torze. Wolny ciężar wymaga samodzielnego prowadzenia ruchu. Najpierw poznaj nową wersję z lekkim oporem."
+    }
+   ]
+  },
+  {
+   "id": "lift3-2",
+   "title": "Pierwsza próba",
+   "blocks": [
+    {
+     "id": "lift3-244ade565e40",
+     "kind": "tekst",
+     "text": "Sprawdź, czy umiesz bezpiecznie podnieść i odłożyć sprzęt. Jeśli ćwiczenie może uwięzić cię pod ciężarem, potrzebujesz odpowiednich zabezpieczeń oraz instruktażu. Podczas nauki wybierz z trenerem wariant, który możesz spokojnie zakończyć także wtedy, gdy kolejny ruch okaże się za trudny. Nie próbuj ustalać maksymalnego ciężaru na jedno powtórzenie przy pierwszym kontakcie ze sprzętem."
+    },
+    {
+     "id": "lift3-7d77bfca54d6",
+     "kind": "tekst",
+     "text": "Po rozgrzewce wykonaj kilka prób z lekkim obciążeniem. Ustal docelową pozycję i zakres ruchu. Mayo Clinic proponuje na początek obciążenie pozwalające swobodnie wykonać dwanaście do piętnastu powtórzeń. To wskazówka do doboru ciężaru dla zdrowej osoby dorosłej. Gdy już po kilku ruchach potrzebujesz zamachu, przerwij próbę i wybierz lżejszy wariant. Jeżeli pojawia się ból, zatrzymaj ćwiczenie."
+    },
+    {
+     "id": "lift3-e14b28632eca",
+     "kind": "Przykład",
+     "text": "Przy uginaniu ramion Michał wykonał osiem spokojnych ruchów. Przy dziewiątym odchylił plecy i wyrzucił hantle do góry. Zapisuje osiem kontrolowanych powtórzeń i uwagę o zamachu. Po odpoczynku prosi instruktora o sprawdzenie ustawienia oraz dobiera mniejsze hantle."
+    },
+    {
+     "id": "lift3-771f1ac19122",
+     "kind": "tekst",
+     "text": "Sytuację odwrotną też warto zanotować. Zrobiłeś całą zaplanowaną serię, oddychałeś swobodnie i czujesz, że mógłbyś bez trudu powtórzyć podobną liczbę ruchów. W dniu nauki możesz na tym poprzestać. Kiedy dobrze znasz już ćwiczenie, zapisz możliwość sprawdzenia nieco większego oporu przy następnej okazji. Przeskakiwanie co chwilę między parami hantli utrudnia ocenę, jak zadziałała pierwsza próba."
+    }
+   ]
+  },
+  {
+   "id": "lift3-3",
+   "title": "Co znaczy „mam jeszcze dwa”?",
+   "blocks": [
+    {
+     "id": "lift3-33f3296ac2e6",
+     "kind": "tekst",
+     "text": "W planach treningowych pojawia się skrót RIR od angielskiego określenia liczby powtórzeń w zapasie. Osoba, która kończy serię z oceną „dwa”, sądzi, że zdołałaby wykonać jeszcze mniej więcej dwa ruchy. Zanim porównasz tę liczbę z czyjąś oceną, ustalcie, co uznajecie za udane powtórzenie. Czy tułów pozostaje w miejscu? Jak daleko przesuwa się uchwyt? Czy druga osoba pomaga?"
+    },
+    {
+     "id": "lift3-09601ed24b5a",
+     "kind": "tekst",
+     "text": "W dzienniku przyjmij praktyczną zasadę. Liczysz wyłącznie powtórzenia, które potrafiłbyś wykonać samodzielnie w ustalonym zakresie i z kontrolą. Gdy do kolejnego ruchu potrzebujesz pomocy, zapas takich powtórzeń się skończył. Jeżeli dopiero poznajesz ćwiczenie, zamiast wpisywać wymuszoną liczbę zanotuj „duży zapas”, „kilka w zapasie” lub „trudno ocenić”."
+    },
+    {
+     "id": "lift3-dc01fd991f3e",
+     "kind": "tekst",
+     "text": "Israel Halperin i współautorzy w przeglądzie opublikowanym w Sports Medicine porównali przewidywania ćwiczących z liczbą rzeczywiście wykonanych powtórzeń do momentu, gdy dalsza praca okazała się niemożliwa. Uczestnicy przeciętnie zaniżali swoje możliwości o około jedno powtórzenie, ale wyniki bardzo się różniły. Dodanie jedynki do każdej własnej oceny byłoby nieuprawnionym wykorzystaniem średniej."
+    },
+    {
+     "id": "lift3-3e5488c81d4f",
+     "kind": "Błąd",
+     "text": "Po każdej serii robisz dodatkowe powtórzenia aż do niepowodzenia, żeby sprawdzić trafność oceny. W ten sposób zmieniasz trening i zwiększasz zmęczenie przed kolejnym zadaniem. Według przeglądu ACSM z 2026 roku przeciętny zdrowy dorosły może osiągać korzyści bez regularnego doprowadzania serii do takiego końca."
+    }
+   ]
+  },
+  {
+   "id": "lift3-4",
+   "title": "Dlaczego kończysz?",
+   "blocks": [
+    {
+     "id": "lift3-657266a83a9a",
+     "kind": "tekst",
+     "text": "Dwie osoby odkładają hantle po dziesięciu ruchach. Jedna czuje, że mięśnie ramion mają już niewielki zapas. Drugiej wyślizguje się uchwyt, bo dłonie są mokre. W drugim przypadku wynik mówi niewiele o sile ramion. Najpierw trzeba zadbać o pewny chwyt i suchy sprzęt. Różne przyczyny przerwania serii prowadzą do różnych decyzji."
+    },
+    {
+     "id": "lift3-6139f8f5c3a0",
+     "kind": "tekst",
+     "text": "Zadaj sobie pytanie od razu po odłożeniu ciężaru. „Co konkretnie zatrzymało serię?”. Możliwe odpowiedzi to osiągnięcie zaplanowanej liczby, zmiana sposobu wykonania, osłabienie chwytu, brak pewności co do ustawienia albo ból. Przy bólu kończysz ćwiczenie. Jeśli objawy utrzymują się lub wracają, skonsultuj je z odpowiednim specjalistą. W przypadku wątpliwości technicznych poproś o demonstrację."
+    },
+    {
+     "id": "lift3-dabd6c9b2470",
+     "kind": "Przykład",
+     "text": "„Wyciskanie na maszynie, siedzisko trzy, drugi otwór stosu. Dwanaście równych ruchów. Koniec zgodnie z planem, zostało kilka. Bez bólu”. Taki zapis umożliwia powtórzenie zadania. Przy następnej wizycie sprawdzisz, czy na tym samym ustawieniu końcówka wygląda podobnie."
+    },
+    {
+     "id": "lift3-40ec63a4240d",
+     "kind": "tekst",
+     "text": "Czasami serię kończy sygnał z telefonu albo prośba o zwolnienie stanowiska. Oznacz taką próbę jako przerwaną z zewnątrz. Zaznacz liczbę wykonanych ruchów, ale zostaw ocenę wysiłku pustą, jeśli jej nie pamiętasz. Dzięki temu w miesięcznym przeglądzie pojedyncza czwórka obok kilku dwunastek nie zostanie omyłkowo uznana za nagły spadek możliwości."
+    },
+    {
+     "id": "lift3-e9e23950437a",
+     "kind": "tekst",
+     "text": "Na wspólnym treningu ustal jeszcze, co oznacza pomoc partnera. Jeśli przy dziesiątym ruchu chwycił uchwyt i pomógł go przesunąć, zapisz dziewięć samodzielnych powtórzeń i jedno z pomocą. Gdy następnym razem zrobisz dziesięć sam, będziesz wiedział, co się poprawiło. Jeżeli partner jedynie stał obok w gotowości, nie ma powodu odejmować powtórzenia. Zapytaj go po serii, czy dotykał sprzętu, jeśli tego nie widziałeś."
+    }
+   ]
+  },
+  {
+   "id": "lift3-5",
+   "title": "Decyzja przed następną wizytą",
+   "blocks": [
+    {
+     "id": "lift3-90c9379cdb0c",
+     "kind": "tekst",
+     "text": "Zanim odłożysz telefon, dopisz jedno zdanie o kolejnej próbie. Jeśli nie masz pewności co do ustawienia, zaplanuj powtórzenie go z instruktorem. Jeżeli zakres był równy, a końcówka wymagająca, pozostań przy znanej wersji. Jeśli seria kolejny raz przebiegła bardzo łatwo, rozważ mały krok w górę przy zachowaniu tego samego ruchu. To propozycje organizacji treningu, które możesz dopasować do swojego planu."
+    },
+    {
+     "id": "lift3-c694dfede092",
+     "kind": "tekst",
+     "text": "Nie zakładaj, że pierwszy dostępny skok ciężaru jest mały. Przejście z dwóch kilogramów na trzy zwiększa masę o połowę. Przejście z dziesięciu na jedenaście zmienia ją o jedną dziesiątą. Ten sam dodatkowy kilogram ma zupełnie inne znaczenie w obu przypadkach. W kolejnym kursie prześledzisz decyzje osoby, która utknęła między dwiema płytkami stosu i musiała wybrać inny sposób zwiększania trudności."
+    }
+   ]
+  }
+ ],
+ "summary": [
+  "Dobieraj opór osobno do każdego wariantu ćwiczenia.",
+  "Opisuj przewidywany zapas razem z kryterium poprawnego ruchu.",
+  "Zapisz przyczynę przerwania serii przed decyzją o zwiększeniu oporu."
+ ],
+ "quiz": [
+  {
+   "prompt": "Znasz ciężar z wiosłowania. Jak wybrać go do unoszenia ramion?",
+   "options": [
+    "Powtórzyć masę z wiosłowania",
+    "Podzielić ciężar zawsze przez dwa",
+    "Zacząć od lekkiej osobnej próby"
+   ],
+   "correct": [
+    2
+   ],
+   "explanation": "Zmiana położenia ręki i zadania mięśni wymaga osobnego doboru oporu.",
+   "chapter": 1
+  },
+  {
+   "prompt": "Co oznacza RIR 2?",
+   "options": [
+    "Szacuję jeszcze dwa podobne ruchy",
+    "Wykonałem dwie serie robocze",
+    "Odpoczywam przez dwie minuty"
+   ],
+   "correct": [
+    0
+   ],
+   "explanation": "Zapas jest przewidywaniem i zależy od przyjętej jakości powtórzenia.",
+   "chapter": 3
+  },
+  {
+   "prompt": "Uchwyt zaczyna się ślizgać. Co wniesie najwięcej do dziennika?",
+   "options": [
+    "Ocena zapasu ramion równa zero",
+    "Plan zwiększenia ciężaru",
+    "Powód zakończenia i stan uchwytu"
+   ],
+   "correct": [
+    2
+   ],
+   "explanation": "Próba została przerwana przez chwyt, więc nie ustala możliwości ramion.",
+   "chapter": 4
+  }
+ ],
+ "task": {
+  "title": "Dwie serie na papierze",
+  "instructions": "Zapisz dwie wersje serii dwunastu powtórzeń. W pierwszej zachowujesz spory zapas, w drugiej tracisz kontrolę po ośmiu ruchach. Dopisz decyzje na następny raz.",
+  "minutes": 5,
+  "criteria": "Czy zapis odróżnia zaplanowaną liczbę od ruchów wykonanych samodzielnie i pod kontrolą?"
+ },
+ "sources": [
+  {
+   "id": "c22db90a0e5d",
+   "author": "Mayo Clinic Staff",
+   "title": "Weight training: Do's and don'ts of proper technique",
+   "year": "2026",
+   "url": "https://www.mayoclinic.org/healthy-lifestyle/fitness/in-depth/weight-training/art-20045842",
+   "kind": "poradnik zdrowotny",
+   "checked": "2026-12-24",
+   "chapters": [
+    "lift3-2"
+   ]
+  },
+  {
+   "id": "05eaf9e60779",
+   "author": "Israel Halperin i współautorzy",
+   "title": "Accuracy in Predicting Repetitions to Task Failure in Resistance Exercise: A Scoping Review and Exploratory Meta-analysis",
+   "year": "2022",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/34542869/",
+   "kind": "publikacja naukowa",
+   "checked": "2026-12-24",
+   "chapters": [
+    "lift3-3"
+   ]
+  },
+  {
+   "id": "4670646e07f0",
+   "author": "American College of Sports Medicine",
+   "title": "ACSM Unveils Landmark 2026 Resistance Training Guidelines",
+   "year": "2026",
+   "url": "https://acsm.org/resistance-training-guidelines-update-2026/",
+   "kind": "zalecenia organizacji",
+   "checked": "2026-12-24",
+   "chapters": [
+    "lift3-3"
+   ]
+  }
+ ]
+}

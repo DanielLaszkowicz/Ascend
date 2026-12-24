@@ -1,0 +1,351 @@
+{
+ "chapters": [
+  {
+   "id": "talk4-1",
+   "title": "Film, który miał zostać w grupie",
+   "blocks": [
+    {
+     "id": "talk4-dbee2eb4e9da",
+     "kind": "tekst",
+     "text": "W niedzielę wieczorem dostajesz od kolegi link. Na publicznym profilu jego projektu pojawił się krótki film z sobotnich warsztatów. W połowie nagrania opowiadasz o swoim pierwszym nieudanym wystąpieniu. Rozpoznajesz ludzi, salę i własny głos. Pamiętasz też, że kolega przed włączeniem kamery powiedział „zrobimy pamiątkę dla ekipy”. Od razu piszesz „Miałeś to zostawić dla nas. Wszystko zrobisz dla zasięgów”."
+    },
+    {
+     "id": "talk4-2ede677b654e",
+     "kind": "tekst",
+     "text": "Po pięciu minutach przychodzi odpowiedź. „Sam napisałeś, że mogę wrzucić. Nie będę teraz siedział całą noc przy montażu, bo zmieniłeś zdanie”. W historii czatu rzeczywiście widzisz swoje „jasne, wrzucaj”. Wiadomość pojawiła się zaraz po pytaniu o zdjęcia z warsztatów. Kilka linijek wyżej jest też pytanie o film. Nie użyłeś funkcji odpowiedzi na konkretną wiadomość."
+    },
+    {
+     "id": "talk4-d0ba545ce6a2",
+     "kind": "tekst",
+     "text": "Co teraz? Możesz zrobić zrzut ekranu, zakreślić pytanie o zdjęcia i wysłać go z komentarzem „naucz się czytać”. Możesz też zacząć przepraszać za zamieszanie i zostawić film w sieci, chociaż nadal ci to przeszkadza. Zanim zdecydujesz, wyodrębnij dwie sprawy. Chcesz możliwie szybko zatrzymać publiczne wyświetlanie materiału ze swoim udziałem. Chcesz także ustalić ze znajomym, jak obaj rozumieliście zgodę i jak uniknąć podobnej sytuacji przy następnym projekcie."
+    },
+    {
+     "id": "talk4-7377c0c0e183",
+     "kind": "tekst",
+     "text": "Te sprawy mają różne terminy. Żeby poprosić o ukrycie nagrania, nie musisz najpierw ustalić, kto miał rację w sobotę. Żeby odbudować współpracę, zapewne będziecie potrzebowali czegoś więcej niż samego zniknięcia filmu. W tej lekcji przejdziemy przez obie rozmowy. Przykład dotyczy komunikacji i praktycznych ustaleń między uczestnikami. Kwestie prawne związane z publikacją wizerunku wymagają osobnej oceny sytuacji."
+    }
+   ]
+  },
+  {
+   "id": "talk4-2",
+   "title": "Najpierw zatrzymaj to, co dzieje się teraz",
+   "blocks": [
+    {
+     "id": "talk4-f639c6b16b45",
+     "kind": "tekst",
+     "text": "Przeczytaj pierwszą wiadomość jeszcze raz. Znajomy wie, że jesteś wściekły i podejrzewasz go o pogoń za popularnością. Czy wie, czego oczekujesz w ciągu najbliższych kilku minut? Możliwe, że wyobraża sobie ponowny montaż całego filmu. Być może wystarczyłoby tymczasowe ograniczenie widoczności materiału przez osobę zarządzającą kontem. Trzeba to powiedzieć wprost i ustalić, kto ma dostęp do ustawień."
+    },
+    {
+     "id": "talk4-0bcb0d996de5",
+     "kind": "Dialog",
+     "text": "„Chodzi mi o fragment, w którym opowiadam o wystąpieniu. Nie chcę, żeby był publiczny. Możesz teraz ukryć ten film i dać mi znać, kiedy to zrobisz? O wersji do publikacji porozmawiajmy jutro. Za chwilę mogę zadzwonić, jeśli tak będzie łatwiej”."
+    },
+    {
+     "id": "talk4-d1edcda1b469",
+     "kind": "tekst",
+     "text": "W tej odpowiedzi pojawia się konkretny fragment, oczekiwane działanie, termin i prośba o potwierdzenie. Zwróć uwagę, że nie obiecujesz zgody na kolejną wersję. Proponujesz rozmowę. Znajomy może odpowiedzieć, że nie ma dostępu do konta po weekendzie. Wtedy potrzebujesz ustalić, kto ma dostęp i czy można się z tą osobą skontaktować. Kłótnia o podpis pod zdjęciami może na chwilę poczekać."
+    },
+    {
+     "id": "talk4-7aed6ed902d8",
+     "kind": "tekst",
+     "text": "Jeżeli film został udostępniony w kilku miejscach, wypisz te, o których wiesz. Nie rozsyłaj w grupie kolejnych kopii prywatnego fragmentu tylko po to, żeby pokazać problem. Do wskazania materiału osobie odpowiedzialnej zwykle wystarczy nazwa profilu, data i opis sceny. Ogranicz liczbę osób, które muszą poznać szczegóły. Potwierdzenie ukrycia jednego wpisu dotyczy tego wpisu. Nie gwarantuje zniknięcia wszystkich możliwych kopii."
+    },
+    {
+     "id": "talk4-571b3886cf20",
+     "kind": "Błąd",
+     "text": "„Dopóki nie przyznasz, że zrobiłeś to specjalnie, nie mamy o czym rozmawiać”. Taki warunek uzależnia działanie od przyznania się do motywu, którego nie potrafisz sprawdzić. Można stanowczo domagać się ukrycia własnego fragmentu i jednocześnie zostawić na później wyjaśnienie przebiegu rozmowy."
+    },
+    {
+     "id": "talk4-dac5152dafb9",
+     "kind": "tekst",
+     "text": "Jeżeli zamiast odpowiedzi pojawiają się groźby, szantaż lub obawa o bezpieczeństwo, odłóż scenariusz wspólnego wyjaśniania. Zadbaj o wsparcie zaufanej osoby, skorzystaj z odpowiednich możliwości zgłoszenia i poszukaj profesjonalnej pomocy stosownej do sytuacji. Nie masz obowiązku spotykać się sam na sam z kimś, kogo się obawiasz. Dalsza część lekcji zakłada, że obie strony mogą swobodnie i bezpiecznie uczestniczyć w rozmowie."
+    }
+   ]
+  },
+  {
+   "id": "talk4-3",
+   "title": "Odtwórz dwie wersje wydarzeń",
+   "blocks": [
+    {
+     "id": "talk4-2f583f8fbf38",
+     "kind": "tekst",
+     "text": "Załóżmy, że kolega ukrył film i umówiliście się na poniedziałek. Przed rozmową przygotuj krótką notatkę w trzech częściach. W pierwszej umieść rzeczy, które możecie wspólnie sprawdzić. W drugiej zapisz, jak sam je zrozumiałeś. W trzeciej pozostaw pytania o to, czego jeszcze nie wiesz. Ten podział jest ćwiczeniem redakcyjnym. Możesz wykorzystać go również przy sporze o grafik, termin oddania projektu albo wspólne wydatki."
+    },
+    {
+     "id": "talk4-5718e078ddc8",
+     "kind": "tekst",
+     "text": "W części pierwszej zapisujesz kolejność wiadomości. W sobotę o siedemnastej padło pytanie o film. Kilka minut później ktoś zapytał o zdjęcia. Twoje „jasne, wrzucaj” pojawiło się po obu wpisach i nie wskazywało konkretnej wiadomości. W niedzielę publiczny film zawierał fragment twojej wypowiedzi. Wieczorem poprosiłeś o ukrycie materiału i otrzymałeś potwierdzenie. Jeżeli nie pamiętasz dokładnej godziny, nie dopisuj jej dla porządku."
+    },
+    {
+     "id": "talk4-2acd7fe83152",
+     "kind": "tekst",
+     "text": "W drugiej części zapisujesz własną perspektywę. Słowa o pamiątce dla ekipy oznaczały dla ciebie, że pełny film zobaczy tylko zamknięta grupa. W wiadomości o publikacji miałeś na myśli wspólne zdjęcie sprzed sali. Byłeś zaskoczony, kiedy zobaczyłeś swoje osobiste wspomnienie na publicznym profilu. Zależy ci na tym, by decydować, czy tę historię usłyszą ludzie spoza warsztatów."
+    },
+    {
+     "id": "talk4-fe6011949e5a",
+     "kind": "tekst",
+     "text": "W trzeciej części zostawiasz kilka pytań. Co dokładnie znajomy chciał pokazać na profilu? Którą wiadomość zobaczył przed twoją odpowiedzią? Czy widział pytanie o zdjęcia? Kto zatwierdzał końcową wersję? Nie zadawaj wszystkich pytań naraz. Na początek wybierz to, które najwięcej wyjaśni w sprawie waszych różnych interpretacji. „Do czego odniosłeś moje «wrzucaj»?”."
+    },
+    {
+     "id": "talk4-32da53867ab5",
+     "kind": "tekst",
+     "text": "Spróbuj teraz przedstawić możliwą wersję znajomego w jednym zdaniu. „Być może montował film, zerknął na powiadomienie i uznał, że odpowiadam na jego pytanie o nagranie”. To hipoteza do sprawdzenia. Rozważenie jej nie zobowiązuje cię do zaakceptowania publicznego filmu. Pomaga jedynie przygotować pytanie, na które naprawdę nie znasz odpowiedzi."
+    }
+   ]
+  },
+  {
+   "id": "talk4-4",
+   "title": "Jak otworzyć drugą rozmowę",
+   "blocks": [
+    {
+     "id": "talk4-975df71688d8",
+     "kind": "tekst",
+     "text": "Autorzy książki Difficult Conversations, których podejście omawia Program on Negotiation przy Harvard Law School, proponują otwieranie trudnej rozmowy z perspektywy bezstronnego obserwatora. Nazywają to trzecią opowieścią. Chodzi o taki opis różnicy między punktami widzenia, w którym obie osoby mogą rozpoznać swoją sytuację. Nie musisz rozstrzygać, że odpowiedzialność dzieli się dokładnie po połowie."
+    },
+    {
+     "id": "talk4-854a99a07edc",
+     "kind": "Przykład",
+     "text": "„Ja pisałem o zdjęciu, a ty odczytałeś moją wiadomość jako odpowiedź o filmie. Chciałbym zrozumieć, jak do tego doszło, i ustalić, co robimy z nagraniem. Masz teraz kwadrans?”. Gdy nie wiesz jeszcze, jak kolega odczytał wiadomość, zamień pierwsze zdanie na „Wygląda na to, że inaczej zrozumieliśmy mój wpis na grupie”."
+    },
+    {
+     "id": "talk4-f99c9df955e8",
+     "kind": "tekst",
+     "text": "Porównaj to z początkiem „Chcę wyjaśnić, dlaczego złamałeś naszą umowę”. W tej wersji przed pierwszą odpowiedzią rozstrzygasz już, że obaj znaliście i jednakowo rozumieliście ustalenia. Kolega może poświęcić następne dziesięć minut na wykazywanie, że żadnej umowy nie było. Otwierając rozmowę od różnicy interpretacji, możesz od razu zapytać o konkretny moment w historii czatu."
+    },
+    {
+     "id": "talk4-925e6a958810",
+     "kind": "tekst",
+     "text": "Warto też wrócić do własnego zarzutu. „Wczoraj napisałem, że wszystko zrobisz dla zasięgów. Nie wiedziałem, co tobą kierowało. Przepraszam za ten tekst. Nadal nie chcę, żeby moja wypowiedź była publiczna”. Przepraszasz za przypisanie motywu. Zachowujesz stanowisko w sprawie publikacji. Nie uzależniasz przeprosin od tego, czy druga osoba natychmiast odpowie podobnym gestem."
+    },
+    {
+     "id": "talk4-d425db87a2de",
+     "kind": "tekst",
+     "text": "A jeśli znajomy zaczyna od „Przez ciebie zmarnowałem pół niedzieli”? Masz prawo zaznaczyć, że chcesz rozmawiać bez obrażania się. Możesz także poprosić o opis pracy, którą musiał wykonać. Być może obawia się, że utraci cały materiał do projektu. Wiedza o tym pozwoli później sprawdzić, czy istnieje rozwiązanie zachowujące część jego pracy i twoją prywatność."
+    }
+   ]
+  },
+  {
+   "id": "talk4-5",
+   "title": "Słuchanie pod presją",
+   "blocks": [
+    {
+     "id": "talk4-8ce9469e37b1",
+     "kind": "tekst",
+     "text": "W poprzedniej lekcji o słuchaniu ćwiczyłeś parafrazę, pytanie i uznanie perspektywy. W konflikcie pojawia się dodatkowe utrudnienie. Kiedy druga osoba opowiada swoją wersję, w głowie możesz już układać odpowiedź na pierwsze zdanie. Jeśli nie chcesz zgubić istotnego szczegółu, zapisz jedno słowo na kartce i wróć do słuchania. Po chwili sprawdź, czy nadal musisz o niego pytać."
+    },
+    {
+     "id": "talk4-49a2dccba0ba",
+     "kind": "Dialog",
+     "text": "„Przecież wysłałem ci w sobotę podgląd”. „Mówisz o tym krótkim ujęciu sali?”. „Nie, wysłałem potem link do całości”. „Tego nie widziałem. Gdzie go wysłałeś?”. „W prywatnej wiadomości. Po twoim «wrzucaj» uznałem, że obejrzałeś”."
+    },
+    {
+     "id": "talk4-290880f0b1ff",
+     "kind": "tekst",
+     "text": "Sprawdzacie historię i znajdujecie link. Przyszedł kwadrans po twojej wiadomości na grupie. To zmienia kolejność zdarzeń. Możesz powiedzieć „Widzę, że link jest z siedemnastej trzydzieści, a moja odpowiedź na grupie z siedemnastej piętnaście. Nie mogłem wtedy widzieć tej wersji. Czy było jeszcze jakieś wcześniejsze nagranie?”. Podajesz informację i zostawiasz możliwość uzupełnienia. Jeżeli nie było wcześniejszej wersji, macie wspólny punkt odniesienia."
+    },
+    {
+     "id": "talk4-33b7e0a13888",
+     "kind": "tekst",
+     "text": "Teraz oddaj głos drugiej stronie. „Co było dla ciebie najtrudniejsze po mojej wiadomości?”. Kolega odpowiada, że projekt miał zostać pokazany organizatorom przed poniedziałkowym spotkaniem, a po ukryciu filmu został z pustym miejscem w prezentacji. Słyszysz konkretny skutek. Możesz go uznać. „Rozumiem, że miałeś gotowy materiał na rano i nagle zabrakło ci przykładu do pokazania”."
+    },
+    {
+     "id": "talk4-91b9accfcd65",
+     "kind": "tekst",
+     "text": "Zauważ, co zmieniło się w opisie. Na początku wydawało się, że walczycie o publiczne wyświetlenia. Teraz pojawia się osobna potrzeba pokazania organizatorom, jak wyglądały warsztaty. Możesz zapytać, czy do tego celu wystarczy kadr pustej sali, plansza z programem albo materiał przygotowany specjalnie do prezentacji. W żadnej z tych propozycji nie musisz wyrażać zgody na rozpowszechnianie własnego wspomnienia."
+    },
+    {
+     "id": "talk4-4e5b514f7c21",
+     "kind": "tekst",
+     "text": "Istnieje też trudniejsza możliwość. Po pytaniu kolega przyznaje, że znał twoje zastrzeżenia, ale uznał twoją wypowiedź za najmocniejszy fragment i opublikował ją mimo wszystko. Wtedy nie ma sensu dalej szukać nieporozumienia w godzinach wysłania linku. Potrzebujesz ustalić, gdzie materiał trafił, jak zostanie wycofany i czy w ogóle chcesz ponownie współpracować. Zmiana strategii po uzyskaniu nowych informacji jest uzasadniona."
+    }
+   ]
+  },
+  {
+   "id": "talk4-6",
+   "title": "Opcje, których wcześniej nie było",
+   "blocks": [
+    {
+     "id": "talk4-c5a861d66047",
+     "kind": "tekst",
+     "text": "Wróćmy do wersji z błędnie odczytaną wiadomością. Macie dwie potrzeby. Ty chcesz zachować kontrolę nad osobistą historią. Znajomy potrzebuje użytecznego materiału o projekcie i chce ograniczyć dodatkową pracę. Każde z was najpierw zapisuje po dwa rozwiązania. Przez chwilę nie oceniajcie pomysłów, tylko dopiszcie, czego wymaga każdy wariant. Potem odrzućcie te, które naruszają czyjąś jasno określoną granicę."
+    },
+    {
+     "id": "talk4-b68f7c7dc089",
+     "kind": "tekst",
+     "text": "Wariant pierwszy to usunięcie całego twojego wystąpienia wraz z towarzyszącym mu dźwiękiem. Znajomy sprawdza, czy da się przejść od wcześniejszej sceny do następnej bez utraty sensu. Potrzebuje czasu na montaż i sprawdzenie napisów. Jeśli tekst twojej historii pozostał w planszy końcowej, samo wycięcie obrazu nie spełnia celu. Ustalcie, kto obejrzy końcowy plik przed podjęciem decyzji o jego użyciu."
+    },
+    {
+     "id": "talk4-f974ca4c052c",
+     "kind": "tekst",
+     "text": "Wariant drugi to osobna, krótka prezentacja z materiałów, które można wykorzystać w uzgodnionym zakresie. Znajomy ma już program, zdjęcie sali przed rozpoczęciem zajęć i własną wypowiedź o projekcie. Może z nich złożyć trzy slajdy. W ten sposób zdąży na spotkanie, a decyzja o przygotowaniu publicznej wersji filmu może poczekać do spokojniejszego terminu."
+    },
+    {
+     "id": "talk4-ad234296c2d0",
+     "kind": "tekst",
+     "text": "Wariant trzeci zakłada, że pierwotny film pozostanie wyłącznie w zamkniętej grupie. Zanim się zgodzisz, sprawdź, kto w niej uczestniczy, czy w ogóle chcesz nadal dzielić się tam historią i jak wygląda możliwość dalszego udostępniania. Wcześniejsza chęć pokazania filmu ekipie nie musi odpowiadać twojemu obecnemu stanowisku. Współuczestnicy również mają własne granice dotyczące swojego udziału."
+    },
+    {
+     "id": "talk4-efed7c4ecd6a",
+     "kind": "Porównanie",
+     "text": "Rozmycie twarzy przy zachowanym głosie może wystarczyć komuś, komu zależy na niewidoczności twarzy. W twojej sytuacji prywatna jest sama opowieść. Nawet przy czarnym ekranie odbiorca usłyszy to, czego nie chcesz ujawniać. Oceniaj propozycję według tego, co ma chronić."
+    },
+    {
+     "id": "talk4-1fb60437f7de",
+     "kind": "tekst",
+     "text": "Do każdej opcji dodaj koszt i osobę odpowiedzialną. „Zrobimy nową wersję” pozostawia pytanie, kto ma otworzyć projekt i kiedy znajdzie czas. Jeżeli chcesz pomóc, możesz na przykład przejrzeć przygotowany plik w uzgodnionym terminie. Nie musisz przejmować montażu tylko po to, żeby przyspieszyć zgodę. Znajomy może też zdecydować, że nowa wersja nie jest warta dodatkowej pracy."
+    }
+   ]
+  },
+  {
+   "id": "talk4-7",
+   "title": "Ustalenie odporne na kolejny skrót",
+   "blocks": [
+    {
+     "id": "talk4-0fb10b63f003",
+     "kind": "tekst",
+     "text": "Wybraliście prezentację na poranne spotkanie i możliwość późniejszego przygotowania krótszego filmu. Teraz przyda się wiadomość zamykająca. „Na spotkaniu pokazujesz trzy slajdy bez mojego wystąpienia. Dotychczasowy film pozostaje ukryty. Jeśli przygotujesz nowy montaż, wyślij mi prywatnie gotowy plik z nazwą wersji i miejscem planowanej publikacji. Odpowiem wprost, czy zgadzam się na wykorzystanie mojego udziału w tej wersji. Do tego czasu jej nie publikuj”."
+    },
+    {
+     "id": "talk4-e6f48ba5bb48",
+     "kind": "tekst",
+     "text": "Co się stanie przy braku odpowiedzi? W poprzednim układzie znajomy sam próbował odgadnąć znaczenie krótkiej wiadomości. Tym razem dopiszcie zasadę na wypadek ciszy. „Jeżeli nie odpowiem do środy, korzystasz ze slajdów i film czeka”. Ustalcie również, czy po kolejnej zmianie montażu potrzebne jest ponowne obejrzenie. Szczególnej uwagi wymagają nowe napisy, opis, miniatura i kanał publikacji. Każda z tych rzeczy może zmienić odbiór materiału."
+    },
+    {
+     "id": "talk4-52ca6682a7c9",
+     "kind": "Przykład",
+     "text": "„Obejrzałem plik warsztaty_03 z poniedziałku. W tej wersji nie ma mojej historii ani w dźwięku, ani w napisach. Potwierdzam ustalenie dotyczące mojego fragmentu. W sprawie wystąpień pozostałych osób skontaktuj się z nimi bezpośrednio”. Takie potwierdzenie dotyczy określonego pliku i własnego udziału."
+    },
+    {
+     "id": "talk4-781387a3dbf8",
+     "kind": "tekst",
+     "text": "Kiedy nie udało się uzgodnić rozwiązania, nazwij dokładnie punkt sporny. „Zgadzamy się, że publiczna wersja pozostaje ukryta. Nie ustaliliśmy, czy materiał trafi do zamkniętej grupy. Wrócimy do tego po rozmowie z organizatorką”. W ten sposób brak pełnego porozumienia nie zaciera części już uzgodnionej. Jeśli potrzebujecie pośrednika, wybierzcie osobę akceptowaną przez obie strony i ustalcie, co możecie jej przekazać."
+    },
+    {
+     "id": "talk4-7db1852c0fd8",
+     "kind": "tekst",
+     "text": "Pamiętaj o rzeczywistym zakończeniu sprawy. Czy osoba odpowiedzialna potwierdziła wykonanie uzgodnionej czynności? Czy wiadomo, kto wróci z odpowiedzią i w jakim terminie? Jeżeli po kilku dniach nadal nie masz informacji o usunięciu fragmentu z drugiego profilu, wróć do tej jednej kwestii. Nie musisz ponownie wysyłać całej historii sobotniej rozmowy."
+    }
+   ]
+  },
+  {
+   "id": "talk4-8",
+   "title": "Przenieś metodę do innej sytuacji",
+   "blocks": [
+    {
+     "id": "talk4-a366bb7dc629",
+     "kind": "tekst",
+     "text": "Wyobraź sobie wspólny wyjazd. Przyjaciel zarezerwował nocleg na trzy noce, a ty sądziłeś, że zostajecie na dwie. W grupie pojawiło się twoje „pasuje” pod kilkoma propozycjami. Zanim zaczniecie ustalać, kto komu co obiecał, sprawdźcie, do kiedy można zmienić rezerwację i kto ma do niej dostęp. Ustalcie, czy jest działanie wymagające uwagi jeszcze dziś. Nie zatwierdzajcie w pośpiechu kolejnych kosztów bez wiedzy pozostałych uczestników."
+    },
+    {
+     "id": "talk4-dc082ddc4e9d",
+     "kind": "tekst",
+     "text": "Otwórz rozmowę od różnicy. „Ja rozumiałem wyjazd jako dwie noce, a w potwierdzeniu widzę trzy. Sprawdźmy, z których wiadomości każde z nas korzystało”. Potem nazwij swój udział. „Odpowiedziałem jednym słowem, choć na ekranie były dwie daty”. Zapytaj, czego potrzebował znajomy, kiedy podejmował decyzję. Możliwe, że próbował zdążyć przed zakończeniem oferty i zebrał odpowiedzi w jednej tabeli z niewłaściwą datą."
+    },
+    {
+     "id": "talk4-89f723a3c147",
+     "kind": "tekst",
+     "text": "Na koniec przygotujcie nową formę potwierdzenia. Jedna wiadomość zawiera miejsce, dzień przyjazdu, dzień wyjazdu, liczbę nocy, cenę na osobę i termin decyzji. Każdy odpowiada bezpośrednio na tę wiadomość. Ustalacie też, co robicie, gdy do wskazanej godziny zabraknie odpowiedzi. Konkretne ustalenia mogą wyglądać inaczej niż w sprawie filmu, ale rozumowanie pozostaje podobne."
+    },
+    {
+     "id": "talk4-99c10099dd49",
+     "kind": "tekst",
+     "text": "Po każdej trudnej rozmowie zadaj sobie jeszcze jedno pytanie. Czy rozwiązanie zależy od tego, że następnym razem obaj będziecie idealnie pamiętać wszystkie szczegóły, czy ułatwiliście sobie sprawdzenie ustaleń? Dobra wiadomość końcowa sprawdza się właśnie wtedy, gdy po tygodniu żadna osoba nie pamięta już dokładnej kolejności zdań. W ostatniej lekcji przećwiczysz, jak opisać konkretny skutek czyjegoś zachowania przy wspólnym projekcie i jak poprosić o użyteczną zmianę."
+    }
+   ]
+  }
+ ],
+ "summary": [
+  "Oddziel pilne działanie od późniejszego wyjaśnienia intencji.",
+  "Zacznij od różnicy między wersjami, którą obie strony mogą rozpoznać.",
+  "Oceń propozycje według tego, co naprawdę chcesz chronić.",
+  "Zapisz wersję materiału, odpowiedzialność, termin i sposób działania przy braku odpowiedzi."
+ ],
+ "quiz": [
+  {
+   "prompt": "Film wciąż jest publiczny. Czego potrzebujesz najpierw?",
+   "options": [
+    "Dokładnego wyjaśnienia motywów autora",
+    "Ustalenia, kto może go teraz ukryć",
+    "Pełnego planu ponownego montażu"
+   ],
+   "correct": [
+    1
+   ],
+   "explanation": "Zatrzymanie bieżącej publikacji można uzgodnić przed wyjaśnieniem historii sporu.",
+   "chapter": 2
+  },
+  {
+   "prompt": "Które otwarcie ujmuje obie wersje?",
+   "options": [
+    "Chcę, żebyś przyznał się do złamania umowy",
+    "Muszę ustalić, dlaczego mnie zignorowałeś",
+    "Inaczej odczytaliśmy mój wpis na grupie"
+   ],
+   "correct": [
+    2
+   ],
+   "explanation": "Pierwsza wersja wskazuje różnicę możliwą do wspólnego zbadania. Pozostałe przesądzają naruszenie albo zamiar.",
+   "chapter": 4
+  },
+  {
+   "prompt": "Prywatna jest sama opowieść. Co sprawdzisz po montażu?",
+   "options": [
+    "Obraz, dźwięk i napisy z historią",
+    "Wyłącznie nazwę pliku z filmem",
+    "Wyłącznie rozmycie rysów twarzy"
+   ],
+   "correct": [
+    0
+   ],
+   "explanation": "Historia może pozostać w ścieżce audio lub w tekście po usunięciu obrazu.",
+   "chapter": 6
+  },
+  {
+   "prompt": "Które ustalenie rozwiązuje problem ciszy?",
+   "options": [
+    "Po wysłaniu pliku wszystko będzie jasne",
+    "Decyzję podejmiemy w odpowiednim czasie",
+    "Bez odpowiedzi do środy zostają slajdy"
+   ],
+   "correct": [
+    2
+   ],
+   "explanation": "Konkretny termin i wariant zastępczy ograniczają potrzebę zgadywania.",
+   "chapter": 7
+  }
+ ],
+ "task": {
+  "title": "Odtwórz konflikt o wyjazd",
+  "instructions": "Napisz pierwszą wiadomość dotyczącą rezerwacji. Oddziel obserwację od interpretacji, zadaj pytanie, zaproponuj dwa warianty i ułóż potwierdzenie z zasadą na wypadek ciszy.",
+  "minutes": 9,
+  "criteria": "Czy druga osoba może odtworzyć daty, termin działania i skutek braku odpowiedzi bez przeglądania całego czatu?"
+ },
+ "sources": [
+  {
+   "id": "c24cafedb920",
+   "author": "PON Staff, Harvard Law School",
+   "title": "Think Like a Mediator",
+   "year": "2013",
+   "url": "https://www.pon.harvard.edu/daily/mediation/think-like-a-mediator/",
+   "kind": "materiał uzupełniający",
+   "checked": "2026-12-24",
+   "chapters": [
+    "talk4-3",
+    "talk4-4",
+    "talk4-6"
+   ]
+  },
+  {
+   "id": "8b5649ebe550",
+   "author": "PON Staff, Harvard Law School",
+   "title": "Negotiation Skills for Win-Win Negotiations",
+   "year": "2026",
+   "url": "https://www.pon.harvard.edu/daily/negotiation-skills-daily/listening-skills-for-maximum-success/",
+   "kind": "materiał uzupełniający",
+   "checked": "2026-12-24",
+   "chapters": [
+    "talk4-5"
+   ]
+  }
+ ]
+}

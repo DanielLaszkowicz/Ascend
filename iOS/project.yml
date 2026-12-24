@@ -18,8 +18,11 @@ targets:
     platform: iOS
     sources:
       - path: App
-        excludes: [Editorial2A]
+        excludes: [Editorial2A, Academy]
       - Shared
+      - path: App/Academy
+        type: folder
+        buildPhase: resources
       - path: App/Editorial2A
         type: folder
         buildPhase: resources

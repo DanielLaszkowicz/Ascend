@@ -1,0 +1,673 @@
+{
+ "courses": [
+  {
+   "id": "hair1",
+   "title": "Jak układają się włosy?",
+   "goal": "Rozpoznaj kierunek wzrostu, skręt i zachowanie pasm po wyschnięciu.",
+   "art": "wyglad-wlosy",
+   "track": "hair",
+   "version": "20410cf49233",
+   "words": 910,
+   "minutes": 5,
+   "count": 4,
+   "headings": [
+    "Grzywka, która zawsze wraca na swoje miejsce",
+    "Cztery cechy, które łatwo pomylić",
+    "Jedno mycie jako punkt odniesienia",
+    "Co z obserwacji wynika dla cięcia"
+   ],
+   "practice": 5
+  },
+  {
+   "id": "hair2",
+   "title": "Fryzura a proporcje",
+   "goal": "Sprawdź na własnym zdjęciu, co zmienia odsłonięcie czoła i szerokość boków.",
+   "art": "wyglad-profil",
+   "track": "hair",
+   "version": "f0475ba945bb",
+   "words": 923,
+   "minutes": 5,
+   "count": 4,
+   "headings": [
+    "Ta sama twarz, trzy różne kontury",
+    "Ustaw aparat raz",
+    "Gdzie wędruje wzrok",
+    "Jak przełożyć obraz na wizytę"
+   ],
+   "practice": 8
+  },
+  {
+   "id": "hair3",
+   "title": "Rozmowa z fryzjerem",
+   "goal": "Ustal długość, kontur i domową rutynę, zanim ruszą nożyczki.",
+   "art": "wyglad-nozyczki",
+   "track": "hair",
+   "version": "a8e87c7f7876",
+   "words": 907,
+   "minutes": 5,
+   "count": 4,
+   "headings": [
+    "Co oznacza „trochę krócej”",
+    "Dwa zdjęcia i jeden warunek",
+    "Uzgodnij plan w lustrze",
+    "Ostatnie pięć minut wizyty"
+   ],
+   "practice": 4
+  },
+  {
+   "id": "hair4",
+   "title": "Jak suszyć włosy?",
+   "goal": "Przećwicz kierunek, objętość i kontrolę fal w porannej rutynie.",
+   "art": "wyglad-suszarka",
+   "track": "hair",
+   "version": "f20ea2fb84e6",
+   "words": 2214,
+   "minutes": 12,
+   "count": 8,
+   "headings": [
+    "Po co rozdzielać suszenie na etapy",
+    "Punkt wyjścia po myciu",
+    "Wariant pierwszy. Odsłonięty przód",
+    "Wariant drugi. Boki i okulary",
+    "Wariant trzeci. Fala bez ciągłego poprawiania",
+    "Dwa poranki w mieszkaniu Michała",
+    "Jak zbudować krótszą wersję rutyny",
+    "Co zrobić, kiedy próby dają sprzeczne wyniki"
+   ],
+   "practice": 6
+  },
+  {
+   "id": "hair5",
+   "title": "Pasta, krem czy pomada?",
+   "goal": "Dobierz chwyt i połysk, a potem sprawdź najmniejszą użyteczną porcję.",
+   "art": "wyglad-pomada",
+   "track": "hair",
+   "version": "1951e28b3a06",
+   "words": 912,
+   "minutes": 5,
+   "count": 4,
+   "headings": [
+    "Dlaczego w sklepie wszystko obiecuje teksturę",
+    "Jak czytać instrukcję przed otwarciem słoika",
+    "Porcja i miejsce pierwszego kontaktu",
+    "Test w zwykłym dniu pracy"
+   ],
+   "practice": 5
+  },
+  {
+   "id": "style1",
+   "title": "Jak leży koszula?",
+   "goal": "Sprawdź kołnierzyk, ramiona i swobodę ruchu podczas przymiarki.",
+   "art": "styl-koszula",
+   "track": "style",
+   "version": "0085ff7fa4b7",
+   "words": 915,
+   "minutes": 5,
+   "count": 4,
+   "headings": [
+    "Pierwszy test przy zapiętym kołnierzyku",
+    "Ramiona i napięcie na klatce",
+    "Rękawy przy zegarku i przy biurku",
+    "Dół koszuli i ostateczna decyzja"
+   ],
+   "practice": 6
+  },
+  {
+   "id": "style2",
+   "title": "Długość spodni",
+   "goal": "Ustal, jak nogawka ma układać się na konkretnym bucie.",
+   "art": "styl-jeansy",
+   "track": "style",
+   "version": "e29488f7a16b",
+   "words": 912,
+   "minutes": 5,
+   "count": 4,
+   "headings": [
+    "Najpierw załóż buty",
+    "Co oznacza załamanie",
+    "Dlaczego dwie pary o tej samej długości leżą inaczej",
+    "Dwie pary butów i jedna poprawka"
+   ],
+   "practice": 7
+  },
+  {
+   "id": "style3",
+   "title": "Kolory i faktury",
+   "goal": "Połącz granat, beż i brąz, zmieniając kontrast i powierzchnię materiału.",
+   "art": "styl-sweter",
+   "track": "style",
+   "version": "a52c7ac47835",
+   "words": 906,
+   "minutes": 5,
+   "count": 4,
+   "headings": [
+    "Granatowy sweter na trzech tłach",
+    "Jak zobaczyć kontrast",
+    "Faktura, którą widać z drugiego końca pokoju",
+    "Trzy wersje na ten sam dzień"
+   ],
+   "practice": 6
+  },
+  {
+   "id": "style4",
+   "title": "Garderoba do pracy",
+   "goal": "Zaplanuj tydzień spotkań, dojazdów i prania w ramach ustalonego budżetu.",
+   "art": "styl-teczka",
+   "track": "style",
+   "version": "a708ae9f0d80",
+   "words": 2209,
+   "minutes": 12,
+   "count": 8,
+   "headings": [
+    "Zanim kupisz pierwszy zestaw",
+    "Spis rzeczy gotowych na jutro",
+    "Zbuduj zestawy od dołu",
+    "Ile zmian zmieści się między praniami",
+    "Przypadek Kuby. Pięć zmian i 450 zł",
+    "Zakup, który przechodzi próbę pełnego dnia",
+    "Poniedziałek bez decyzji w ostatniej chwili",
+    "Kiedy zmienia się miejsce pracy"
+   ],
+   "practice": 10
+  },
+  {
+   "id": "style5",
+   "title": "Warstwy pod płaszczem",
+   "goal": "Sprawdź swobodę ramion, kołnierze i długości całego zestawu.",
+   "art": "styl-plaszcz",
+   "track": "style",
+   "version": "1885cc937cd9",
+   "words": 911,
+   "minutes": 5,
+   "count": 4,
+   "headings": [
+    "Płaszcz kupiony w ciepły dzień",
+    "W którym miejscu brakuje swobody",
+    "Trzy kołnierze przy jednej szyi",
+    "Co widać po zdjęciu płaszcza"
+   ],
+   "practice": 6
+  },
+  {
+   "id": "sales1",
+   "title": "Jak klient wybiera?",
+   "goal": "Ustal, co przesądzi o zmianie usługi.",
+   "art": "kariera-strategia",
+   "track": "sales",
+   "version": "37266612f2ff",
+   "words": 928,
+   "minutes": 5,
+   "count": 4,
+   "headings": [
+    "Dlaczego pytanie o cenę bywa mylące",
+    "Rozpoznaj etap decyzji",
+    "Oddziel warunek konieczny od preferencji",
+    "Sprawdź, z czym naprawdę konkurujesz"
+   ],
+   "practice": 5
+  },
+  {
+   "id": "sales2",
+   "title": "Pierwsze 15 sekund",
+   "goal": "Otwórz rozmowę i ustal jej zakres.",
+   "art": "kariera-telefon",
+   "track": "sales",
+   "version": "363ebfe378c2",
+   "words": 926,
+   "minutes": 5,
+   "count": 4,
+   "headings": [
+    "Oddzwaniasz w sprawie oferty",
+    "Przygotuj jedno użyteczne zdanie",
+    "Daj klientowi wpływ na przebieg",
+    "Wiarygodność w trudnym otwarciu"
+   ],
+   "practice": 4
+  },
+  {
+   "id": "sales3",
+   "title": "Słuchanie w praktyce",
+   "goal": "Sprawdź, co klient miał na myśli.",
+   "art": "kariera-mikrofon",
+   "track": "sales",
+   "version": "a48b9d516f76",
+   "words": 918,
+   "minutes": 5,
+   "count": 4,
+   "headings": [
+    "Usłysz całą wypowiedź",
+    "Trzy ruchy aktywnego słuchania",
+    "Zapisz to, co zmienia rekomendację",
+    "Co zrobić, kiedy źle zrozumiesz"
+   ],
+   "practice": 6
+  },
+  {
+   "id": "sales4",
+   "title": "Pytania SPIN",
+   "goal": "Odkryj problem i sprawdź jego wagę.",
+   "art": "kariera-dialog",
+   "track": "sales",
+   "version": "e5825b558807",
+   "words": 925,
+   "minutes": 5,
+   "count": 5,
+   "headings": [
+    "Jedna prośba i cztery różne pytania",
+    "Sytuacja w jednym konkretnym dniu",
+    "Problem widziany oczami użytkownika",
+    "Konsekwencje bez wyolbrzymiania",
+    "Wartość rozwiązania i próba"
+   ],
+   "practice": 7
+  },
+  {
+   "id": "sales5",
+   "title": "Wartość w liczbach",
+   "goal": "Policz, co oferta zmienia w pracy klienta.",
+   "art": "kariera-stoper",
+   "track": "sales",
+   "version": "48a89ae832dd",
+   "words": 912,
+   "minutes": 5,
+   "count": 5,
+   "headings": [
+    "Ile wart jest odzyskany kwadrans",
+    "Ustal zakres zmiany",
+    "Dodaj pracę, która pojawi się po zmianie",
+    "Oddziel czas od pieniędzy",
+    "Zaproponuj próbę z kryterium przerwania"
+   ],
+   "practice": 5
+  },
+  {
+   "id": "sales6",
+   "title": "Pokaż różnicę",
+   "goal": "Przeprowadź pokaz na zadaniu klienta.",
+   "art": "kariera-laptop",
+   "track": "sales",
+   "version": "fa816bc81021",
+   "words": 916,
+   "minutes": 5,
+   "count": 5,
+   "headings": [
+    "Zaczynasz od końca demonstracji",
+    "Z cechy zbuduj sprawdzalną korzyść",
+    "Uczciwe porównanie wymaga tych samych warunków",
+    "Oddaj ster osobie, która będzie używać produktu",
+    "Przygotuj krótkie podsumowanie dla nieobecnych"
+   ],
+   "practice": 7
+  },
+  {
+   "id": "sales7",
+   "title": "„Za drogo”. Co dalej?",
+   "goal": "Rozpoznaj przyczynę obiekcji i negocjuj warunki.",
+   "art": "kariera-negocjacje",
+   "track": "sales",
+   "version": "01d69e372385",
+   "words": 2223,
+   "minutes": 12,
+   "count": 8,
+   "headings": [
+    "Zatrzymaj odruch rabatowania",
+    "Kiedy granicą jest budżet",
+    "Kiedy oferty wyglądają podobnie",
+    "Kiedy dopłata nie ma zastosowania",
+    "Gdy chodzi o ryzyko zmiany",
+    "Przygotuj granice negocjacji",
+    "Negocjacje z właścicielem firmy",
+    "Zamknij wątek z jasnym wynikiem"
+   ],
+   "practice": 9
+  },
+  {
+   "id": "sales8",
+   "title": "Czy to już decyzja?",
+   "goal": "Uzgodnij kolejny krok bez nacisku.",
+   "art": "kariera-notatnik",
+   "track": "sales",
+   "version": "ec9c4b4cfc2c",
+   "words": 914,
+   "minutes": 5,
+   "count": 5,
+   "headings": [
+    "Klient pyta o termin",
+    "Trzy poziomy gotowości",
+    "Zadaj jedno wyraźne pytanie",
+    "„Muszę się zastanowić”",
+    "Sprawdź, co ma się wydarzyć po rozmowie"
+   ],
+   "practice": 5
+  },
+  {
+   "id": "sales9",
+   "title": "Kiedy warto dopłacić?",
+   "goal": "Dobierz rozszerzenie lub dodatek do celu.",
+   "art": "kariera-sluchawki",
+   "track": "sales",
+   "version": "2954bc93853c",
+   "words": 925,
+   "minutes": 5,
+   "count": 5,
+   "headings": [
+    "Jedna para słuchawek za dużo",
+    "Rozpoznaj brak w zestawie",
+    "Kiedy wyższa wersja ma sens",
+    "Policz cenę całego wyboru",
+    "Daj klientowi prosty wybór"
+   ],
+   "practice": 6
+  },
+  {
+   "id": "sales10",
+   "title": "Warsztat rozmowy",
+   "goal": "Odegraj sprzedaż i popraw jeden moment.",
+   "art": "kariera-maszyna",
+   "track": "sales",
+   "version": "7616c6d011dc",
+   "words": 991,
+   "minutes": 6,
+   "count": 5,
+   "headings": [
+    "Co mierzysz podczas próby",
+    "Symulacja pierwsza. Telefon dla kuriera",
+    "Symulacja druga. Program do faktur",
+    "Odtwórz moment zwrotny",
+    "Zmień jeden warunek i sprawdź elastyczność"
+   ],
+   "practice": 8
+  },
+  {
+   "id": "talk1",
+   "title": "Początek rozmowy",
+   "goal": "Przejdź od pierwszego pytania do wspólnego tematu.",
+   "art": "relacje-rozmowa",
+   "track": "talk",
+   "version": "f2b67252f16d",
+   "words": 918,
+   "minutes": 5,
+   "count": 5,
+   "headings": [
+    "Po odpowiedzi „tak”",
+    "Znajdź szczegół, który naprawdę cię ciekawi",
+    "Dodaj kawałek własnej historii",
+    "Kiedy odpuścić",
+    "Jak wrócić do znajomości"
+   ],
+   "practice": 4
+  },
+  {
+   "id": "talk2",
+   "title": "Słuchanie bez zgadywania",
+   "goal": "Sprawdź, co rozmówca miał na myśli.",
+   "art": "relacje-mikrofon",
+   "track": "talk",
+   "version": "f4d6e0f3e2ba",
+   "words": 920,
+   "minutes": 5,
+   "count": 5,
+   "headings": [
+    "Dobra rada w złym momencie",
+    "Parafraza, którą można poprawić",
+    "Jedno pytanie na raz",
+    "Jak uznać emocje bez wydawania wyroku",
+    "Ustal swoją rolę"
+   ],
+   "practice": 5
+  },
+  {
+   "id": "talk3",
+   "title": "Odmowa bez wymówek",
+   "goal": "Postaw granicę i odpowiedz na nacisk.",
+   "art": "relacje-wiadomosc",
+   "track": "talk",
+   "version": "64d1acd99dcd",
+   "words": 914,
+   "minutes": 5,
+   "count": 5,
+   "headings": [
+    "W sobotę przeprowadzka",
+    "Odmowa, odroczenie czy propozycja?",
+    "Gdy znajomy próbuje rozwiązać twój powód",
+    "Gdy wcześniej powiedziałeś „tak”",
+    "Sprawdź, czy umiesz przyjąć odmowę"
+   ],
+   "practice": 5
+  },
+  {
+   "id": "talk4",
+   "title": "Rozmowa po konflikcie",
+   "goal": "Od dwóch wersji zdarzeń do wspólnego ustalenia.",
+   "art": "relacje-kamera",
+   "track": "talk",
+   "version": "635c0701964e",
+   "words": 2223,
+   "minutes": 12,
+   "count": 8,
+   "headings": [
+    "Film, który miał zostać w grupie",
+    "Najpierw zatrzymaj to, co dzieje się teraz",
+    "Odtwórz dwie wersje wydarzeń",
+    "Jak otworzyć drugą rozmowę",
+    "Słuchanie pod presją",
+    "Opcje, których wcześniej nie było",
+    "Ustalenie odporne na kolejny skrót",
+    "Przenieś metodę do innej sytuacji"
+   ],
+   "practice": 9
+  },
+  {
+   "id": "talk5",
+   "title": "Informacja zwrotna",
+   "goal": "Opisz zachowanie i skutek, a potem zapytaj o intencję.",
+   "art": "relacje-profil",
+   "track": "talk",
+   "version": "e2902e59e99d",
+   "words": 917,
+   "minutes": 5,
+   "count": 5,
+   "headings": [
+    "„Musisz być bardziej profesjonalny”",
+    "Sytuacja, którą oboje pamiętacie",
+    "Zachowanie bez etykiety",
+    "Wpływ, który możesz uzasadnić",
+    "Zrób miejsce na wyjaśnienie"
+   ],
+   "practice": 6
+  },
+  {
+   "id": "lift1",
+   "title": "Pierwszy tydzień",
+   "goal": "Zaplanuj dwa treningi całego ciała.",
+   "art": "forma-torba",
+   "track": "lift",
+   "version": "cb2ab27b90b8",
+   "words": 911,
+   "minutes": 5,
+   "count": 5,
+   "headings": [
+    "Ile razy naprawdę dotrzesz na salę?",
+    "Jak czytać rozpiskę",
+    "Sprawdź, co pracuje",
+    "Pierwsza wizyta krok po kroku",
+    "Co zabrać na drugi trening"
+   ],
+   "practice": 6
+  },
+  {
+   "id": "lift2",
+   "title": "Ruch pod kontrolą",
+   "goal": "Porównaj pierwsze i ostatnie powtórzenie.",
+   "art": "forma-mata",
+   "track": "lift",
+   "version": "1fc0eaea9ce7",
+   "words": 925,
+   "minutes": 5,
+   "count": 4,
+   "headings": [
+    "Które powtórzenie się liczy?",
+    "Wstawanie z krzesła",
+    "Pompka przy ścianie",
+    "Jak poprosić o użyteczną korektę"
+   ],
+   "practice": 4
+  },
+  {
+   "id": "lift3",
+   "title": "Jaki ciężar wybrać?",
+   "goal": "Oceń wysiłek i ustal, kiedy skończyć serię.",
+   "art": "forma-hantel",
+   "track": "lift",
+   "version": "42534e6e5723",
+   "words": 918,
+   "minutes": 5,
+   "count": 5,
+   "headings": [
+    "Ten sam hantel, trzy różne zadania",
+    "Pierwsza próba",
+    "Co znaczy „mam jeszcze dwa”?",
+    "Dlaczego kończysz?",
+    "Decyzja przed następną wizytą"
+   ],
+   "practice": 5
+  },
+  {
+   "id": "lift4",
+   "title": "Kiedy dołożyć ciężar?",
+   "goal": "Podejmij decyzję na podstawie dziennika.",
+   "art": "forma-talerz",
+   "track": "lift",
+   "version": "bd1e84ca9716",
+   "words": 2223,
+   "minutes": 12,
+   "count": 8,
+   "headings": [
+    "Między dwiema płytkami",
+    "Jakiego wyniku szukasz?",
+    "Co mówi badanie dwóch sposobów progresji?",
+    "Ustal warunki kolejnej próby",
+    "Dziennik Kuby z czterech spotkań",
+    "Co zrobić, kiedy skok jest zbyt duży?",
+    "Jak zauważyć pozorny zastój",
+    "Decyzja, którą da się sprawdzić"
+   ],
+   "practice": 8
+  },
+  {
+   "id": "lift5",
+   "title": "Bilans miesiąca",
+   "goal": "Zdecyduj, co zostawić w planie treningów.",
+   "art": "forma-bidon",
+   "track": "lift",
+   "version": "cf55ca553382",
+   "words": 920,
+   "minutes": 5,
+   "count": 5,
+   "headings": [
+    "Osiem terminów, pięć wizyt",
+    "Gdzie zniknął czas?",
+    "Czy program pokrywa cały tydzień?",
+    "Wybierz jeden ruch do porównania",
+    "Umowa na kolejne cztery tygodnie"
+   ],
+   "practice": 7
+  }
+ ],
+ "tracks": [
+  {
+   "id": "hair",
+   "category": "Wygląd",
+   "title": "Włosy i dobór fryzury",
+   "art": "wyglad-portret",
+   "goal": "Rozpoznaj, co robią Twoje włosy, i przygotuj konkretną rozmowę z fryzjerem.",
+   "skills": [
+    "Obserwacja",
+    "Układanie",
+    "Dobór cięcia"
+   ]
+  },
+  {
+   "id": "style",
+   "category": "Styl",
+   "title": "Fundamenty męskiego stylu",
+   "art": "styl-wieszak",
+   "goal": "Sprawdź proporcje ubrań i zbuduj zestawy na różne okazje.",
+   "skills": [
+    "Dopasowanie",
+    "Kolor",
+    "Kompozycja"
+   ]
+  },
+  {
+   "id": "sales",
+   "category": "Kariera",
+   "title": "Sprzedaż konsultacyjna",
+   "art": "kariera-headset",
+   "goal": "Przeprowadź rozmowę od pierwszego pytania po uzgodnienie kolejnego kroku. Przećwicz też sytuację, w której warto odradzić zakup.",
+   "skills": [
+    "Słuchanie",
+    "Diagnoza potrzeb",
+    "Negocjacje",
+    "Prezentacja wartości"
+   ]
+  },
+  {
+   "id": "talk",
+   "category": "Relacje",
+   "title": "Komunikacja interpersonalna",
+   "art": "relacje-kawa",
+   "goal": "Sprawdzaj, co rozumiesz z rozmowy, i mów jasno o swoich potrzebach.",
+   "skills": [
+    "Empatia",
+    "Granice",
+    "Informacja zwrotna"
+   ]
+  },
+  {
+   "id": "lift",
+   "category": "Forma",
+   "title": "Podstawy treningu siłowego",
+   "art": "forma-kettlebell",
+   "goal": "Zbuduj pierwszy plan i naucz się korygować go na podstawie dziennika.",
+   "skills": [
+    "Planowanie",
+    "Technika",
+    "Regeneracja"
+   ]
+  }
+ ],
+ "insights": [
+  "essay-look-0",
+  "essay-style-1",
+  "essay-sales-2",
+  "essay-social-3",
+  "essay-hab-4",
+  "essay-vid-5",
+  "essay-barb-6",
+  "essay-frag-7",
+  "essay-voice-8",
+  "essay-ward-9",
+  "essay-prompt-10",
+  "essay-creat-11",
+  "essay-self-12",
+  "essay-brow-13",
+  "essay-make-14",
+  "essay-follow-15",
+  "essay-friend-16",
+  "essay-meal-17",
+  "essay-gym-18",
+  "essay-work-19",
+  "essay-photo-20",
+  "essay-vid-21",
+  "essay-shoe-22",
+  "essay-look-25",
+  "essay-cult-clav-26",
+  "essay-sales-27",
+  "essay-rel-28",
+  "essay-fit-29",
+  "essay-hab-30",
+  "essay-voice-31",
+  "essay-work-32"
+ ]
+}

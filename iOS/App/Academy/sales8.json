@@ -1,0 +1,206 @@
+{
+ "chapters": [
+  {
+   "id": "sales8-1",
+   "title": "Klient pyta o termin",
+   "blocks": [
+    {
+     "id": "sales8-2bd688765e7f",
+     "kind": "tekst",
+     "text": "„A gdybym zdecydowała się dzisiaj, kiedy dotarłby telefon?” Brzmi jak zapowiedź zakupu. Otwierasz formularz, pytasz o adres i słyszysz w odpowiedzi zaskoczenie. „Przecież ja tylko pytałam. Muszę jeszcze porozmawiać z córką”. W jednej chwili z rozmowy o dostawie przeskoczyłeś do zbierania danych do zakupu."
+    },
+    {
+     "id": "sales8-ead5587e426e",
+     "kind": "tekst",
+     "text": "Pytanie o realizację jest użyteczną wskazówką. Klientka wyobraża sobie przynajmniej jeden możliwy przebieg zdarzeń. Być może sprawdza, czy prezent dotrze na urodziny. Być może porównuje twoją firmę ze sklepem, w którym może odebrać urządzenie za godzinę. W obu przypadkach potrzebuje odpowiedzi o terminie."
+    },
+    {
+     "id": "sales8-4fcd4976d26d",
+     "kind": "tekst",
+     "text": "Spróbuj inaczej. „Dla tego modelu widzę przewidywaną wysyłkę jutro. Dostawa to zwykle kolejny etap. Na kiedy potrzebuje pani telefonu?” Używaj tylko aktualnych danych z własnego systemu. Gdy data jest szacowana, zachowaj to określenie. Jeżeli termin ma znaczenie krytyczne, sprawdź dostępność odbioru osobistego, zanim zaproponujesz wysyłkę."
+    },
+    {
+     "id": "sales8-c9cccd5d3795",
+     "kind": "tekst",
+     "text": "OpenStax opisuje finalizację sprzedaży i późniejszy kontakt jako odrębne części procesu. W tej lekcji przećwiczysz moment przejścia od oceny oferty do ustalenia, co obie strony mają zrobić. W przykładowych rozmowach oddzielaj prośbę o informację, wybór wariantu i decyzję o złożeniu zamówienia. Każda z nich upoważnia do innego następnego kroku."
+    }
+   ]
+  },
+  {
+   "id": "sales8-2",
+   "title": "Trzy poziomy gotowości",
+   "blocks": [
+    {
+     "id": "sales8-b50b08b9fd52",
+     "kind": "tekst",
+     "text": "Na pierwszym poziomie klient zbiera informacje o skutkach hipotetycznego zakupu. Pyta o montaż, dostawę, przeniesienie numeru, dostępność kolorów lub działanie konkretnej funkcji. Odpowiedz i sprawdź, co ta informacja zmienia w jego ocenie. „Czy odbiór w piątek rozwiązuje sprawę terminu, czy potrzebuje pani jeszcze wcześniejszej daty?”"
+    },
+    {
+     "id": "sales8-ce66d07c4442",
+     "kind": "tekst",
+     "text": "Na drugim poziomie klient zawęża wybór. „To już chyba wolałabym ten zielony z większą pamięcią”. Możesz potwierdzić wariant i podać jego pełną cenę. Jeśli większa pamięć zmienia dostępność lub termin, zaktualizuj wcześniejszą odpowiedź. Upewnij się, że nie przypisujesz zielonemu modelowi warunków sprawdzonych chwilę wcześniej dla czarnego."
+    },
+    {
+     "id": "sales8-9dbcc9ef3276",
+     "kind": "tekst",
+     "text": "Na trzecim poziomie klient wyraźnie komunikuje, co chce zrobić. „Poproszę o złożenie zamówienia na zielony telefon z pamięcią 256 GB”. Możesz przejść do odpowiedniej procedury, wyjaśniając jej przebieg i wymagane potwierdzenia. Rozmowa szkoleniowa nie zastępuje obowiązujących w firmie kroków przyjmowania zamówień ani informacji przekazywanych kupującemu."
+    },
+    {
+     "id": "sales8-0ca9b1f73d08",
+     "kind": "Błąd",
+     "text": "„To na jaki adres wysyłamy?” zadane w odpowiedzi na pytanie o termin pomija sam wybór. Takie zdanie sprawdza się dopiero wtedy, kiedy wiadomo już, że klient chce zamówić wysyłkę i można przejść do tego etapu."
+    },
+    {
+     "id": "sales8-25760a432a04",
+     "kind": "tekst",
+     "text": "Nie zakładaj, że gotowość rośnie przy każdym pytaniu. Nowa informacja może cofnąć rozmowę. Dostawa po urodzinach wyklucza wcześniej wybrany model. Brak wersji z odpowiednią pamięcią przywraca do gry konkurencyjną ofertę. Pozwól klientowi wrócić do porównania, nawet jeżeli masz już otwarty formularz."
+    }
+   ]
+  },
+  {
+   "id": "sales8-3",
+   "title": "Zadaj jedno wyraźne pytanie",
+   "blocks": [
+    {
+     "id": "sales8-8cd1de5c6f11",
+     "kind": "tekst",
+     "text": "Przed pytaniem o decyzję podsumuj warunki istotne dla rozmówcy. „Zielony model z pamięcią 256 GB kosztuje w naszym przykładzie 1800 zł. Jest dostępny do odbioru w piątek w sklepie w centrum. Czy chce pani zamówić właśnie ten wariant?” Potem zatrzymaj się. Dodawanie kolejnych propozycji utrudnia rozpoznanie, na które pytanie klient odpowiada."
+    },
+    {
+     "id": "sales8-3ad477a02af7",
+     "kind": "Dialog",
+     "text": "„Chce pani go zamówić? Czy może lepiej odbiór w sobotę? Zostajemy przy zielonym?” „Tak”. Spróbuj teraz zapisać, co dokładnie potwierdziła rozmówczyni. Wróć do jednej kwestii i poproś o doprecyzowanie."
+    },
+    {
+     "id": "sales8-b28f01869b8a",
+     "kind": "tekst",
+     "text": "Przy dłuższej ciszy w rozmowie telefonicznej upewnij się, że połączenie działa. Możesz powiedzieć „Jestem na linii, proszę spokojnie sprawdzić”. Jeżeli klient chce przemyśleć sprawę samodzielnie, pozwól zakończyć rozmowę. Ciszy nie traktuj jako metody wymuszania decyzji."
+    },
+    {
+     "id": "sales8-f99b98c53b15",
+     "kind": "tekst",
+     "text": "Zwróć uwagę na wypowiedzi warunkowe. „Wezmę, jeśli da się odebrać w czwartek”. Odpowiedz najpierw na warunek. „Sprawdzę czwartek dla tej wersji”. Po uzyskaniu informacji potwierdź cały wybór, zwłaszcza gdy wcześniejszy odbiór wymaga zmiany sklepu lub dodatkowej opłaty. Nie podejmuj za klienta decyzji, czy dojazd do innej dzielnicy ma dla niego znaczenie."
+    }
+   ]
+  },
+  {
+   "id": "sales8-4",
+   "title": "„Muszę się zastanowić”",
+   "blocks": [
+    {
+     "id": "sales8-cd95379935c4",
+     "kind": "tekst",
+     "text": "To zdanie może oznaczać potrzebę czasu, brak informacji, konieczność uzgodnienia z drugą osobą albo uprzejmą chęć zakończenia rozmowy. Zamiast próbować odgadnąć przyczynę, zaproponuj pomoc raz i zostaw przestrzeń na odmowę. „Czy przyda się pani jakieś porównanie do namysłu, czy ma już pani wszystko?”"
+    },
+    {
+     "id": "sales8-f81281e10a5c",
+     "kind": "tekst",
+     "text": "Jeżeli klientka chce porozmawiać z córką o pamięci telefonu, przygotuj krótkie zestawienie obu pojemności, ich kosztu i dostępności. Nie potrzebujesz kontaktu do córki. Jeżeli klientka mówi, że sama wróci po decyzji, uszanuj to. Jeżeli prosi o telefon w piątek, ustal godzinę i temat. Oddziel prośbę o kontakt od rezerwacji towaru."
+    },
+    {
+     "id": "sales8-c88318bccfbd",
+     "kind": "Przykład",
+     "text": "„Zadzwonię w piątek o szesnastej, żeby sprawdzić, którą wersję pani wybrała. Do tego czasu telefon pozostaje w sprzedaży. Przed zamówieniem sprawdzę ponownie stan magazynu”. Tak określone ustalenie usuwa ryzyko, że klientka uzna sam umówiony telefon za blokadę urządzenia."
+    },
+    {
+     "id": "sales8-e9dc923c547d",
+     "kind": "tekst",
+     "text": "W sprzedaży do firmy ustal, czy rozmówca przygotowuje zestawienie, rekomenduje wybór czy może zatwierdzić zamówienie. Jeżeli materiały przechodzą do właściciela, zapytaj, czego potrzebuje on do podjęcia decyzji. Termin narady jest przydatną informacją organizacyjną, ale sam w sobie nie jest terminem zawarcia umowy."
+    }
+   ]
+  },
+  {
+   "id": "sales8-5",
+   "title": "Sprawdź, co ma się wydarzyć po rozmowie",
+   "blocks": [
+    {
+     "id": "sales8-99f04f5cd593",
+     "kind": "tekst",
+     "text": "Po pozytywnej decyzji wyjaśnij kolejność dalszych etapów. Wskaż, co zrobi firma, czego potrzebuje od kupującego oraz gdzie kupujący zobaczy potwierdzenie. Zwróć uwagę na zależności. Jeśli wysyłka rozpoczyna się dopiero po określonej czynności klienta, powiedz to, zanim zakończysz kontakt. W przeciwnym razie obie strony mogą czekać na siebie nawzajem."
+    },
+    {
+     "id": "sales8-59d344b459a3",
+     "kind": "tekst",
+     "text": "Po odroczeniu decyzji zapisz uzgodniony wynik równie starannie. „Wysyłam dziś zestawienie dwóch wersji. Klientka decyduje samodzielnie, bez kolejnego telefonu”. Po odmowie zakończ uprzejmie, bez próby ponownego otwierania tej samej sprzedaży innym pytaniem. Notatka powinna odpowiadać rzeczywistemu finałowi rozmowy."
+    },
+    {
+     "id": "sales8-184ffc8ac58e",
+     "kind": "tekst",
+     "text": "Przy przekazaniu sprawy współpracownikowi zapisz dokładny model oraz ostatnią uzgodnioną czynność. Jeśli klientka chciała otrzymać wyłącznie zestawienie, przy kolejnym kontakcie nie powinna usłyszeć pytania, dlaczego nadal nie odebrała telefonu ze sklepu. Prosty opis statusu ogranicza takie nieporozumienia."
+    },
+    {
+     "id": "sales8-6c51a1059c29",
+     "kind": "tekst",
+     "text": "Gdy klient wróci po kilku dniach, nie zaczynaj od założenia, że wszystko pozostaje aktualne. Przypomnij wariant, zapytaj, czy coś zmieniło się od poprzedniego kontaktu i sprawdź aktualną cenę oraz stan magazynu. Jeżeli warunki uległy zmianie, pokaż różnicę przed przejściem dalej. W kolejnym kursie zajmiesz się sytuacją, gdy po ustaleniu głównego wyboru pojawia się sensowny powód do zaproponowania dodatkowego produktu."
+    }
+   ]
+  }
+ ],
+ "summary": [
+  "Pytanie o realizację może służyć wyłącznie porównaniu ofert.",
+  "Pytaj o jedną decyzję naraz i doprecyzuj warunki.",
+  "Rozróżniaj ofertę, kontakt, rezerwację i zamówienie."
+ ],
+ "quiz": [
+  {
+   "prompt": "„Gdybym kupił dzisiaj, kiedy przyjedzie kurier?” Co sprawdzisz najpierw?",
+   "options": [
+    "Pełne dane do wystawienia dokumentu",
+    "Przewidywany termin dla wybranego wariantu",
+    "Dogodną godzinę przyjęcia zamówienia"
+   ],
+   "correct": [
+    1
+   ],
+   "explanation": "Klient pyta warunkowo o realizację. Na tym etapie potrzebuje informacji.",
+   "chapter": 1
+  },
+  {
+   "prompt": "„Wezmę, jeśli odbiór będzie w czwartek”. Jest dostępny w innym sklepie. Co dalej?",
+   "options": [
+    "Zamów wysyłkę na czwartek zamiast odbioru",
+    "Podaj nową lokalizację i potwierdź wybór",
+    "Przekaż zamówienie do drugiego sklepu"
+   ],
+   "correct": [
+    1
+   ],
+   "explanation": "Zmiana miejsca może wpływać na decyzję. Potwierdź pełne warunki.",
+   "chapter": 3
+  },
+  {
+   "prompt": "Co oznacza zgoda na telefon w piątek?",
+   "options": [
+    "Przyjęcie aktualnej ceny zakupu",
+    "Rezerwację produktu do piątku",
+    "Uzgodnienie czasu kolejnej rozmowy"
+   ],
+   "correct": [
+    2
+   ],
+   "explanation": "Dalszy kontakt i rezerwacja to dwie osobne czynności.",
+   "chapter": 4
+  }
+ ],
+ "task": {
+  "title": "Napraw niejasne „tak”",
+  "instructions": "Odegraj rozmowę o zakupie telefonu. Zapytaj jednocześnie o kolor, odbiór i zakup. Następnie przepisz rozmowę tak, aby po każdej odpowiedzi wiadomo było, co można zrobić dalej.",
+  "minutes": 5,
+  "criteria": "Czy potrafisz wskazać pojedynczą wypowiedź klienta dotyczącą zamówienia? Jeśli jej brakuje, dopisz jedno zrozumiałe pytanie."
+ },
+ "sources": [
+  {
+   "id": "68623e266531",
+   "author": "OpenStax",
+   "title": "Principles of Marketing, 15.3 Steps in the Personal Selling Process",
+   "year": "2023",
+   "url": "https://openstax.org/books/principles-marketing/pages/15-3-steps-in-the-personal-selling-process",
+   "kind": "podręcznik",
+   "checked": "2026-12-24",
+   "chapters": [
+    "sales8-1",
+    "sales8-5"
+   ]
+  }
+ ]
+}

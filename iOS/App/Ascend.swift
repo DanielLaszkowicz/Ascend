@@ -39,6 +39,7 @@ struct AscendApp: App {
 }
 let sections=[("face","Facecard"),("body","Sylwetka"),("style","Styl"),("hard","Hardmaxxing"),("social","Social media"),("dating","Dating"),("sales","Sales")]
 struct Root:View {
+    @StateObject private var school=Academy()
     @StateObject private var player=Player()
     @Environment(\.scenePhase) var phase
     var body:some View {
@@ -52,7 +53,8 @@ struct Root:View {
             }.tag(1).tabItem{Label("Ascend",systemImage:"mountain.2")}
             NavigationStack{HealthHub()}.tag(4).tabItem{Label("Zdrowie",systemImage:"heart.text.square")}
             NavigationStack{Options()}.tag(2).tabItem{Label("Profil",systemImage:"person.circle")}
-        }.environmentObject(player)
+        }.environmentObject(player).environmentObject(school)
+        .safeAreaInset(edge:.top){if school.warning {Text("Nie udało się odczytać historii. Zapis nauki jest wstrzymany.").foregroundStyle(.orange)}}
         .onAppear{player.change(notify:false)}
         .onChange(of:phase){_,new in if new == .active {player.change(notify:false)}}
         .onReceive(NotificationCenter.default.publisher(for:.NSCalendarDayChanged)){_ in player.change()}
@@ -209,6 +211,7 @@ struct TodayScreen:View {
                         Divider().padding(.leading,48)
                     }
                 }
+                StudyToday(article:$selection)
                 Button{player.tab=3}label:{HStack{Text("Dla Ciebie").font(.title2.bold());Spacer();Image(systemName:"arrow.right").font(.title2)}}.buttonStyle(.plain)
                 ScrollView(.horizontal,showsIndicators:false){
                     HStack(alignment:.top,spacing:12){
@@ -230,7 +233,7 @@ struct TodayScreen:View {
 }
 extension String {var capitalizedFirst:String {prefix(1).uppercased()+dropFirst()}}
 extension Resource {
-    var minutes:Int { max(1,Int(ceil(Double([summary,body,action,caution].compactMap{$0}.joined(separator:" ").split(whereSeparator:{$0.isWhitespace}).count)/185))) }
+    var minutes:Int { max(1,Int(ceil(Double([summary,body,action,caution].compactMap{$0}.joined(separator:" ").split(whereSeparator:{$0.isWhitespace}).count)/195))) }
     var section:String {sections.first{$0.0==area}?.1 ?? kind}
 }
 struct EditorialBlock:View {
@@ -277,59 +280,6 @@ struct EditorialBlock:View {
         .overlay(alignment:.topTrailing){SaveCard(card:c).font(.body).tint(.white.opacity(0.76))}
     }
 }
-struct Discover:View {
-    @EnvironmentObject var player:Player
-    @State var group=0
-
-    @State var selection:Resource?
-    @State var library:Int?
-    private var feed:[Resource] {
-        let cards=Atlas.live.cards
-        #if DEBUG
-        if let n=ProcessInfo.processInfo.environment["ASCEND_PREVIEW"].flatMap(Int.init),cards.indices.contains(n) {
-            return Array(cards[n...])+Array(cards[..<n])
-        }
-        #endif
-        return cards
-    }
-    let names=["Dla Ciebie","Wygląd","Styl","Kariera","Relacje","Forma"]
-    let buckets=[[],["face","hard"],["style"],["sales"],["dating","social"],["body"]]
-    var body:some View {
-        let cards=feed.filter{group==0 || buckets[group].contains($0.area ?? "")}
-        VStack(spacing:10) {
-            PageHeader(title:"Odkrywaj",magazine:true){
-                Button{library=0}label:{Image(systemName:"magnifyingglass").headerIcon()}.accessibilityLabel("Szukaj")
-                Button{library=1}label:{Image(systemName:"bookmark").headerIcon()}.accessibilityLabel("Zakładki")
-            }
-            ScrollViewReader { proxy in
-                CategoryBar(names:names,group:$group)
-                    .onChange(of:group){_,next in
-                        proxy.scrollTo(next,anchor:.center)
-                    }
-            }
-            if cards.isEmpty {ContentUnavailableView("Brak artykułów",systemImage:"rectangle.stack")}
-            else {
-                ScrollView {
-                    LazyVStack(spacing:11){
-                        ForEach(cards){card in
-                            EditorialBlock(c:card){selection=card}
-                        }
-                    }.padding(.horizontal,17).padding(.top,3).padding(.bottom,44)
-                }.id(group).scrollIndicators(.hidden)
-                .mask(alignment:.bottom){
-                    VStack(spacing:0){
-                        Color.white
-                        LinearGradient(colors:[.white,.clear],startPoint:.top,endPoint:.bottom).frame(height:18)
-                    }
-                }
-            }
-        }.background(Color.black.ignoresSafeArea()).toolbarBackground(.visible,for:.tabBar).toolbar(.hidden,for:.navigationBar)
-        .sheet(item:$selection){Reader(card:$0)}
-        .sheet(isPresented:Binding(get:{library != nil},set:{if !$0{library=nil}})){
-            NavigationStack{Shelf(filter:library==1 ? 1:0).toolbar{ToolbarItem(placement:.cancellationAction){Button("Zamknij"){library=nil}}}}
-        }
-    }
-}
 struct Summit:View {
     @EnvironmentObject var player:Player
     @State var chosen:Int?
@@ -340,6 +290,7 @@ struct Summit:View {
         let active=topics.first{$0.id==chosen} ?? topics.first{!data.completed($0)} ?? topics.first
         VStack(alignment:.leading,spacing:8) {
             PageHeader(title:"Mapa rozwoju"){
+                NavigationLink{StudyHistory()}label:{Image(systemName:"book").headerIcon()}.accessibilityLabel("Postęp nauki")
                 Button{full=true}label:{Image(systemName:"square.3.layers.3d").headerIcon()}.accessibilityLabel("Wszystkie tematy")
             }
             Button{full=true}label:{HStack{Text(data.week(Date())==1 ? "Pierwsze wrażenie" : "Tydzień \(data.week(Date()))");Image(systemName:"chevron.down")}.font(.headline).foregroundStyle(.white)}.padding(.horizontal,20)
@@ -398,6 +349,7 @@ struct SaveCard:View {
     }
 }
 struct Reader:View {
+    @EnvironmentObject var school:Academy
     let card:Resource
     @Environment(\.dismiss) var dismiss
     var body:some View {
@@ -415,6 +367,9 @@ struct Reader:View {
                         Text(s).font(.body).lineSpacing(5).ascendPanel()
                     }
                     Divider()
+                    if let id=school.related[card.id],let c=school.catalog.courses.first(where:{$0.id==id}) {
+                        NavigationLink {CourseReader(c:c)} label:{Label("Powiązany kurs · "+c.title,systemImage:"book")}
+                    }
                     DisclosureGroup("Źródła i kontekst"){
                         ForEach(Atlas.live.sources.filter{card.sources?.contains($0.id)==true}) { src in
                             if let url=src.url.flatMap({URL(string:$0)}) {Link(src.label,destination:url).padding(.vertical,8)}
@@ -717,7 +672,10 @@ struct Options:View{
                 }.ascendPanel()
                 Text("Widżety").font(.title2.bold())
                 VStack(alignment:.leading,spacing:12){
-                    NavigationLink { WidgetGallery().toolbar(.visible,for:.navigationBar) } label:{
+                    NavigationLink { StudyHistory(preferences:true) } label:{
+                    Label("Nauka i preferencje",systemImage:"book")
+                }
+                NavigationLink { WidgetGallery().toolbar(.visible,for:.navigationBar) } label:{
                         Label("Podgląd widżetów",systemImage:"rectangle.grid.2x2").font(.headline).foregroundStyle(.orange)
                     }
                     Divider()

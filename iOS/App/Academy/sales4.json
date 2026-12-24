@@ -1,0 +1,224 @@
+{
+ "chapters": [
+  {
+   "id": "sales4-1",
+   "title": "Jedna prośba i cztery różne pytania",
+   "blocks": [
+    {
+     "id": "sales4-ae049bb82fd1",
+     "kind": "tekst",
+     "text": "Właścicielka szkoły językowej pyta o cenę programu do zapisów na zajęcia. Masz kilka planów, a każdy różni się limitem uczniów i sposobem obsługi płatności. Od czego zacząć, żeby za dziesięć minut oboje wiedzieć, czy w ogóle warto umawiać pokaz?"
+    },
+    {
+     "id": "sales4-fcd8411f1fee",
+     "kind": "tekst",
+     "text": "SPIN to model prowadzenia rozmowy sprzedażowej rozwijany przez Huthwaite. Nazwa odnosi się do czterech rodzajów pytań. Po polsku możesz zapamiętać je jako pytania o sytuację, problem, konsekwencje i wartość rozwiązania. To narzędzie biznesowe. Nie daje gwarancji sprzedaży ani podstaw do zakładania, że każdy rozmówca ma ukryty problem."
+    },
+    {
+     "id": "sales4-b3fd891fb1cc",
+     "kind": "tekst",
+     "text": "W przykładzie szkoły najpierw podaj znany zakres cen i wyjaśnij, od czego zależy ostateczna kwota. Zapytaj, czy właścicielka chce sprawdzić, który wariant odpowiada jej sposobowi pracy. Jeśli tak, rozpocznij od tego, czego jeszcze nie wiesz. Przygotuj kartkę z czterema polami, żeby zapisywać odpowiedzi nawet wtedy, gdy pojawią się w innej kolejności."
+    }
+   ]
+  },
+  {
+   "id": "sales4-2",
+   "title": "Sytuacja w jednym konkretnym dniu",
+   "blocks": [
+    {
+     "id": "sales4-06901548c1da",
+     "kind": "tekst",
+     "text": "„Jak wyglądał ostatni poniedziałek zapisów do nowych grup?” Tak sformułowane pytanie odsyła rozmówczynię do wydarzenia, które może odtworzyć po kolei. „Rodzice wypełniali formularz na stronie, a my kopiowaliśmy nazwiska do arkusza i odsyłaliśmy potwierdzenia. Wieczorem lektorzy dostali listy”. Znasz już kilka elementów procesu, które w ogólnym opisie mogłyby zniknąć pod słowem „online”."
+    },
+    {
+     "id": "sales4-50fcf08f38e7",
+     "kind": "Praktyka",
+     "text": "Wybierz jeden fakt potrzebny do dopasowania oferty. „Ile osób zapisało się w tym naborze?” Jeżeli znasz liczbę ze zgłoszenia, zapytaj tylko, czy pozostaje aktualna. Sprawdź również, jak dostawca programu definiuje aktywnego ucznia."
+    },
+    {
+     "id": "sales4-3e23e9c3b367",
+     "kind": "tekst",
+     "text": "Nadmiar pytań o fakty zmienia rozmowę w formularz. Przed każdym kolejnym spróbuj przewidzieć, jak dwie różne odpowiedzi wpłyną na dalszy przebieg. Jeśli po obu odpowiedziach planujesz identyczną prezentację, zastanów się, czy potrzebujesz tej informacji właśnie teraz."
+    }
+   ]
+  },
+  {
+   "id": "sales4-3",
+   "title": "Problem widziany oczami użytkownika",
+   "blocks": [
+    {
+     "id": "sales4-b8f713406ec9",
+     "kind": "tekst",
+     "text": "Ręczne kopiowanie wygląda na dobrego kandydata do automatyzacji. Zapytaj jednak, które miejsce procesu wymaga najwięcej uwagi. „Samo kopiowanie zajmuje chwilę. Najtrudniej jest, gdy dwie osoby przepisują uczniów między grupami w tym samym czasie. Mamy wtedy dwie wersje listy”. Pytanie otwarte ujawnia różnicę między twoją hipotezą a doświadczeniem szkoły."
+    },
+    {
+     "id": "sales4-2d54286b1d9f",
+     "kind": "tekst",
+     "text": "Poproś o ostatni przykład. Kto zgłosił zmianę, gdzie została zapisana, kiedy zauważono rozbieżność? Wybierz na początek tylko jedną z tych kwestii. Pozwól rozmówczyni opowiedzieć resztę. Jeżeli nazwy grup lub dane uczniów są zbędne, zaproponuj oznaczenia A i B oraz fikcyjne nazwisko na potrzeby przykładu."
+    },
+    {
+     "id": "sales4-23a73196fa6a",
+     "kind": "Błąd",
+     "text": "„Ile czasu tracicie na bezsensowne przepisywanie?” Takie pytanie przemyca ocenę pracy szkoły. Może też skierować całą rozmowę na czas, chociaż szkole bardziej zależy na poprawności list."
+    },
+    {
+     "id": "sales4-e74a05669ef1",
+     "kind": "tekst",
+     "text": "Zatrzymaj się przy odpowiedzi „to nam właściwie odpowiada”. Zapytaj wtedy, co skłoniło szkołę do szukania programu. Być może chce uruchomić nowy rodzaj kursów w następnym semestrze. W takiej sytuacji opłaca się zrozumieć przyszłą potrzebę zamiast doszukiwać się wad obecnego sposobu pracy."
+    }
+   ]
+  },
+  {
+   "id": "sales4-4",
+   "title": "Konsekwencje bez wyolbrzymiania",
+   "blocks": [
+    {
+     "id": "sales4-6b2ad63822b7",
+     "kind": "tekst",
+     "text": "„Co się wydarzyło po wysłaniu dwóch wersji listy?” Właścicielka opisuje telefon od lektora, który nie miał wolnego miejsca w grupie. Recepcja poświęciła kwadrans na ustalenie prawidłowej listy. Zanim pomnożysz kwadrans przez liczbę grup w szkole, sprawdź częstotliwość zdarzeń. Być może zdarzyło się to tylko raz."
+    },
+    {
+     "id": "sales4-28dda208a640",
+     "kind": "tekst",
+     "text": "Rozróżnij konsekwencje zaobserwowane i przewidywane. Telefon od lektora już był. Obawa, że rodzic w przyszłości wypisze dziecko, jest przewidywaniem. Zapisz je oddzielnie i nie przeliczaj tej obawy na wartość całego semestru. Podczas dalszej rozmowy powołuj się na opisane zdarzenie."
+    },
+    {
+     "id": "sales4-ad2f0635f3fc",
+     "kind": "Dialog",
+     "text": "„Jak często wracacie do takich korekt?” „We wrześniu prawie codziennie, potem sporadycznie”. „Czyli najbardziej zależy pani na opanowaniu wrześniowych zmian. Jak wygląda wtedy podział pracy na recepcji?”"
+    },
+    {
+     "id": "sales4-683ab7dc6dc7",
+     "kind": "tekst",
+     "text": "Sprawdź, czy rozwiązanie jest warte wysiłku. Jeśli pomyłka zajęła kwadrans raz w roku, kilkudniowe wdrożenie programu wyłącznie w tym celu może być trudne do uzasadnienia. Zapytaj, czy szkoła rozważa prostsze rozwiązanie, choćby zmianę sposobu udostępniania arkusza. Tak poznasz realną alternatywę i warunki, które musiałaby spełnić oferta."
+    }
+   ]
+  },
+  {
+   "id": "sales4-5",
+   "title": "Wartość rozwiązania i próba",
+   "blocks": [
+    {
+     "id": "sales4-0ed2c95120ca",
+     "kind": "tekst",
+     "text": "„Gdyby obie osoby widziały tę samą aktualną listę, co zmieniłoby się w dniu naboru?” Rozmówczyni może odpowiedzieć, że wreszcie mogłaby pozwolić pracownikom samodzielnie przesuwać uczniów między grupami. Wartość polegałaby wtedy na możliwości podziału obowiązków. Sama oszczędność kilku minut słabo oddawałaby oczekiwany rezultat."
+    },
+    {
+     "id": "sales4-492e0ba48418",
+     "kind": "tekst",
+     "text": "Zamień ten opis na kryterium demonstracji. Dwie osoby na osobnych kontach próbują przenieść ostatnie wolne miejsce w grupie. Sprawdzacie, czy druga osoba widzi zmianę i czy program zabezpiecza przed przekroczeniem limitu. Ustalcie wcześniej, czy potrzebne są dodatkowe licencje i czy obie funkcje działają w wycenionym planie. Jeżeli tego nie wiesz, zapisz to jako punkt do weryfikacji."
+    },
+    {
+     "id": "sales4-b508cccbbfd3",
+     "kind": "tekst",
+     "text": "Przygotuj wariant na nieudaną próbę. Gdy drugi użytkownik widzi zmianę dopiero po odświeżeniu strony, pokaż dokładnie ten moment. Zapytaj, czy ręczne odświeżenie jest akceptowalne w godzinach szczytu. Jeżeli prowadzi do tego samego ryzyka co obecny arkusz, nazwij ograniczenie i sprawdź, czy jest powód do dalszych rozmów."
+    },
+    {
+     "id": "sales4-1c84c4a128a7",
+     "kind": "tekst",
+     "text": "Zwróć uwagę, kto ocenia próbę. Właścicielka może obserwować działanie programu z boku i uznać, że wystarczy jedno kliknięcie. Osoba na recepcji w tym samym czasie odbiera telefon, odpowiada na pytanie rodzica i drukuje potwierdzenie. Zaproś ją do przeprowadzenia próby w tempie zbliżonym do zwykłego dnia. Ustalcie wcześniej, czy możecie na chwilę przerwać wprowadzanie danych i bezpiecznie wrócić do rozpoczętej zmiany. Jeżeli po powrocie program otwiera inną grupę, zanotujcie ten fakt. Może okazać się ważniejszy dla decyzji niż szybkość wykonania całej operacji w idealnej ciszy przy jednym biurku."
+    },
+    {
+     "id": "sales4-bf16838bda82",
+     "kind": "tekst",
+     "text": "Po pokazie wróć do czterech pól. Zapisz przebieg naboru, rozbieżność wersji listy, potwierdzony skutek i warunek użyteczności nowego rozwiązania. Przeczytaj notatkę klientce w dwóch zdaniach, pozostawiając miejsce na korektę. W kolejnej lekcji ten materiał posłuży do skonstruowania propozycji wartości z konkretnym dowodem."
+    },
+    {
+     "id": "sales4-875934e02316",
+     "kind": "tekst",
+     "text": "W notatce zachowaj także termin następnego naboru. Na jego podstawie zaplanujecie, do kiedy trzeba zakończyć próbę i ile czasu zostaje na przygotowanie recepcji."
+    },
+    {
+     "id": "sales4-b07b8d6486c0",
+     "kind": "tekst",
+     "text": "W codziennej pracy możesz zacząć w środku modelu. Jeśli klient już na wejściu podaje konsekwencję, choćby „przez te różnice muszę co wieczór sprawdzać listy”, wykorzystaj tę informację. Dopytaj o przyczynę rozbieżności, potem o oczekiwany standard i dopiero na końcu o brakujące dane do wyceny. Ważniejsze od kolejności liter jest to, czy odpowiedzi pozwalają wspólnie podjąć decyzję."
+    }
+   ]
+  }
+ ],
+ "summary": [
+  "Pytaj o jeden przebieg zdarzeń, który można odtworzyć.",
+  "Sprawdź częstotliwość i skutki przed liczeniem korzyści.",
+  "Poproś klienta o opis oczekiwanej zmiany i ustalcie sposób sprawdzenia."
+ ],
+ "quiz": [
+  {
+   "prompt": "Które pytanie bada konsekwencję?",
+   "options": [
+    "Co zrobił lektor po otrzymaniu błędnej listy?",
+    "Ile osób pracuje na recepcji?",
+    "Co dałby wspólny widok zmian?"
+   ],
+   "correct": [
+    0
+   ],
+   "explanation": "Pierwsze pytanie dotyczy skutku zdarzenia. Pozostałe badają sytuację i wartość rozwiązania.",
+   "chapter": 4
+  },
+  {
+   "prompt": "Szkoła chwali kopiowanie danych. Co dalej?",
+   "options": [
+    "Policz straty wynikające z przepisywania",
+    "Zapytaj, po co rozważa nowe narzędzie",
+    "Przejdź do demonstracji automatyzacji"
+   ],
+   "correct": [
+    1
+   ],
+   "explanation": "Hipoteza o kopiowaniu nie uzyskała potwierdzenia. Powód poszukiwań może dotyczyć przyszłości.",
+   "chapter": 3
+  },
+  {
+   "prompt": "Co najlepiej sprawdzi obsługę równoczesnych zmian?",
+   "options": [
+    "Próba ostatniego miejsca na dwóch kontach",
+    "Pokaz dodania grupy przez administratora",
+    "Przegląd przykładowego raportu zapisów"
+   ],
+   "correct": [
+    0
+   ],
+   "explanation": "Próba odtwarza warunki, w których szkoła doświadczyła problemu.",
+   "chapter": 5
+  },
+  {
+   "prompt": "Które dwa pytania badają konsekwencje problemu?",
+   "options": [
+    "Kto jeszcze czeka, gdy system staje?",
+    "Od kiedy używacie tej wersji?",
+    "Jak opóźnienie wpływa na termin wysyłki?",
+    "Co zyskalibyście dzięki automatyzacji?"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "explanation": "Czekający zespół i przesunięcie terminu są skutkami. Wersja opisuje sytuację, a automatyzacja otwiera rozmowę o wartości zmiany.",
+   "chapter": 4
+  }
+ ],
+ "task": {
+  "title": "Cztery pytania do właściciela",
+  "instructions": "Wyobraź sobie salon, w którym dwie osoby umawiają klientów w telefonach. Przygotuj po jednym pytaniu każdego typu. Następnie usuń pytanie, na które już znasz odpowiedź.",
+  "minutes": 7,
+  "criteria": "Czy każde pozostałe pytanie może zmienić propozycję? Wykreśl założenie o stratach, zanim potwierdzi je klient."
+ },
+ "sources": [
+  {
+   "id": "6dc09ebb9600",
+   "author": "Hayley Ramsey, Huthwaite International",
+   "title": "Exploring the power of SPIN Selling questions (with examples)",
+   "year": "2023",
+   "url": "https://www.huthwaiteinternational.com/blog/spin-selling-questions",
+   "kind": "model sprzedaży",
+   "checked": "2026-12-24",
+   "chapters": [
+    "sales4-1",
+    "sales4-2",
+    "sales4-3",
+    "sales4-4",
+    "sales4-5"
+   ]
+  }
+ ]
+}

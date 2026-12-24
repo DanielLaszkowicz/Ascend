@@ -1,0 +1,203 @@
+{
+ "chapters": [
+  {
+   "id": "lift2-1",
+   "title": "Które powtórzenie się liczy?",
+   "blocks": [
+    {
+     "id": "lift2-0989eec7c6b5",
+     "kind": "tekst",
+     "text": "Ola wstaje z krzesła pięć razy. Za pierwszym razem siada powoli, na końcu opada na siedzisko i od razu pomaga sobie rękami. Zapis „pięć razy” jest prawdziwy. Gubi jednak ważny szczegół. Gdy za tydzień Ola wykona pięć równych powtórzeń bez podpierania się, sama liczba nie pokaże poprawy."
+    },
+    {
+     "id": "lift2-70131a77e590",
+     "kind": "tekst",
+     "text": "Wybierz do obserwacji jeden ruch i opisz jego początek, najdalszy punkt oraz powrót. Do każdego etapu dopisz jedną rzecz, którą da się zauważyć bez aparatury. Przy wstawaniu sprawdzisz położenie stóp, wyprost po wstaniu i sposób siadania. Przy pompce przy ścianie zwrócisz uwagę na dłonie, pracę ramion i to, czy biodra wracają razem z barkami."
+    },
+    {
+     "id": "lift2-24d8444c9f27",
+     "kind": "tekst",
+     "text": "Dwa przykłady w tej lekcji opierają się na instrukcjach brytyjskiego NHS. Sposób zapisywania obserwacji jest propozycją do samodzielnej pracy. Nie służy do rozpoznawania wad postawy ani stawiania diagnozy na podstawie pojedynczego ruchu. Jeśli masz problemy z równowagą lub wracasz po urazie, dobierz bezpieczne warianty ze specjalistą, zanim spróbujesz ćwiczyć sam."
+    }
+   ]
+  },
+  {
+   "id": "lift2-2",
+   "title": "Wstawanie z krzesła",
+   "blocks": [
+    {
+     "id": "lift2-31949d110d54",
+     "kind": "tekst",
+     "text": "Zanim pomyślisz o stopach, obejrzyj krzesło. Obrotowe krzesło biurowe na kółkach odpada. Szukasz stabilnego siedziska bez podłokietników, które pozostaje w miejscu również wtedy, gdy przenosisz na nie ciężar. Po zajęciu miejsca całe stopy powinny spoczywać na podłodze, a kolana zginać się mniej więcej pod kątem prostym. Usuń z okolicy przedmioty, o które możesz zahaczyć."
+    },
+    {
+     "id": "lift2-76fb54f20260",
+     "kind": "tekst",
+     "text": "Po krótkiej rozgrzewce usiądź bliżej przedniej krawędzi. Ustaw stopy mniej więcej na szerokość bioder. Lekko pochyl tułów do przodu, spójrz przed siebie i spokojnie wstań, korzystając z pracy nóg. Gdy stoisz już prosto i stabilnie, powoli usiądź. Ręce mogą pomóc ci odnaleźć siedzisko. Użyj podparcia, jeśli tego potrzebujesz. Przerwij, gdy tracisz stabilność lub pojawia się ból."
+    },
+    {
+     "id": "lift2-74ba5874dd99",
+     "kind": "tekst",
+     "text": "Teraz przeanalizuj sam moment siadania. Czy kontrolujesz prędkość aż do zetknięcia z siedziskiem? Czy po pierwszym kontakcie ze skrajem krzesła musisz od razu poprawić pozycję? Zanim wstaniesz ponownie, zatrzymaj się na tyle długo, by sprawdzić stopy. Przesunięcie ich o kilka centymetrów może zmienić sposób wykonania kolejnego ruchu."
+    },
+    {
+     "id": "lift2-cfd340dd5631",
+     "kind": "Przykład",
+     "text": "„Pierwsze trzy razy siadam cicho. Przy kolejnym powtórzeniu słyszę uderzenie i łapię się krawędzi. Kończę próbę”. Taki opis pozwala wrócić po odpoczynku do krótszej serii. Nie musisz zgadywać, który mięsień zawinił."
+    },
+    {
+     "id": "lift2-2ea3d7d29e29",
+     "kind": "tekst",
+     "text": "Jeśli użyłeś rąk już na początku, zapisz, gdzie znajdowały się dłonie i jak mocno się na nich wspierałeś. W takim wariancie też można śledzić postępy. Spokojniejsze siadanie z takim samym podparciem to konkretna różnica. Porównanie wyniku z niskiej kanapy z wynikiem z wysokiego kuchennego krzesła wprowadziłoby dodatkową zmienną."
+    },
+    {
+     "id": "lift2-4dcf291174d5",
+     "kind": "tekst",
+     "text": "Jeżeli zapisujesz wysokość, mierz od podłogi do powierzchni siedziska. Zwróć uwagę, czy miękka poduszka zapada się pod ciężarem ciała."
+    }
+   ]
+  },
+  {
+   "id": "lift2-3",
+   "title": "Pompka przy ścianie",
+   "blocks": [
+    {
+     "id": "lift2-243da292383e",
+     "kind": "tekst",
+     "text": "Poszukaj suchej, stabilnej ściany bez szklanych paneli i podłogi dającej dobrą przyczepność. Stań mniej więcej na odległość wyciągniętych rąk. Oprzyj dłonie płasko na wysokości klatki piersiowej, palce skieruj w górę. Sprawdź najpierw, czy buty nie przesuwają się po podłodze. Zostaw sobie wolne miejsce z tyłu na spokojne odejście od ściany."
+    },
+    {
+     "id": "lift2-bd392a3c71d1",
+     "kind": "tekst",
+     "text": "Uginając łokcie, zbliż ciało do ściany w wygodnym zakresie. Zachowaj prostą linię tułowia, potem odepchnij się i wróć do początku. Oddychaj podczas całego ruchu. Możesz zrobić wydech podczas odpychania, a wdech w drodze do ściany. Rób to spokojnie, bez rozpędu. Kończ serię, gdy przestajesz panować nad ruchem."
+    },
+    {
+     "id": "lift2-fe6724ab4cac",
+     "kind": "tekst",
+     "text": "Wyobraź sobie, że twój nos znalazł się dziś bliżej ściany niż poprzednim razem. Czy łokcie zgięły się bardziej? A może przy tym samym ustawieniu ramion wysunąłeś głowę i tylko twarz zbliżyła się do powierzchni? Odległość nosa od ściany łatwo zaobserwować, lecz sama mówi niewiele o pracy ramion."
+    },
+    {
+     "id": "lift2-c783b32b1821",
+     "kind": "Błąd",
+     "text": "Podczas powrotu najpierw odsuwasz barki, a biodra zostają przy ścianie. Kiedy zauważysz to po kilku równych ruchach, zakończ serię i odpocznij. Jeśli od początku trudno ci utrzymać pozycję, poproś o pomoc w dobraniu łatwiejszego wariantu."
+    },
+    {
+     "id": "lift2-04070e3f3caa",
+     "kind": "tekst",
+     "text": "Możesz oznaczyć pozycję stóp względem krawędzi płytki i wybrać punkt na ścianie na wysokości dłoni. Następnym razem odtworzysz pozycję, nawet jeśli nie pamiętasz dokładnej odległości w centymetrach. Kiedy zmienisz miejsce ćwiczenia, opisz ustawienie od nowa. To istotne zwłaszcza przy przejściu od pionowej ściany do niższego podparcia."
+    },
+    {
+     "id": "lift2-b24170efe5b7",
+     "kind": "tekst",
+     "text": "Przy interpretacji nagrań znaczenie ma również tempo. Pierwszą pompkę wykonujesz powoli i zatrzymujesz się tuż przed zmianą kierunku. W ostatniej od razu odbijasz się od ściany. Nawet przy równym zakresie ruchu warto dopisać tę różnicę w dzienniku. Jeśli na kolejnej sesji od początku skupisz się na spokojnej zmianie kierunku, możesz uzyskać mniej powtórzeń niż poprzednio. W opisie uwzględnij, jak zmieniło się zadanie, zanim ocenisz wynik. Podczas nauki warto policzyć osobno ruchy wykonane zgodnie z przyjętym sposobem i próby przerwane w trakcie. Te drugie pozwalają zauważyć, kiedy należało skończyć serię."
+    }
+   ]
+  },
+  {
+   "id": "lift2-4",
+   "title": "Jak poprosić o użyteczną korektę",
+   "blocks": [
+    {
+     "id": "lift2-9ef7b8d8ceeb",
+     "kind": "tekst",
+     "text": "„Sprawdzisz, czy robię to dobrze?” często kończy się odpowiedzią „chyba tak”. Spróbuj poprosić o jeden konkretny opis. „Stań z boku i powiedz, czy przy odpychaniu barki i biodra ruszają razem”. Osoba obserwująca może opisać kolejność ruchu. Przy pytaniach o przyczynę bólu albo dobór obciążenia skorzystaj z pomocy osoby o odpowiednich kwalifikacjach."
+    },
+    {
+     "id": "lift2-924aa725dc57",
+     "kind": "tekst",
+     "text": "Jeżeli ćwiczysz sam, możesz nagrać krótką próbę w domu. Stabilnie oprzyj telefon poza miejscem ćwiczeń. Sprawdź, czy w kadrze mieścisz się od głowy do stóp i czy ujęcie nie obejmuje innych osób. Podczas ruchu patrz przed siebie. Obejrzyj materiał dopiero po zakończeniu. Z boku łatwiej prześledzić kolejność ruchu niż z perspektywy telefonu leżącego przy stopach."
+    },
+    {
+     "id": "lift2-8a04a4440df6",
+     "kind": "tekst",
+     "text": "Do analizy wybierz jeden szczegół na dziś. Przy wstawaniu mogą to być ostatnie centymetry siadania. Obejrzyj pierwszą i ostatnią próbę w zwykłym tempie. Zapisz obserwację językiem kamery. „W trzeciej próbie dłonie oparły się na udach” jest precyzyjniejsze od „mam za słabe nogi”. Drugie zdanie podaje przyczynę, której nagranie nie rozstrzyga."
+    },
+    {
+     "id": "lift2-062339395577",
+     "kind": "tekst",
+     "text": "Na następnej sesji zachowaj to samo ustawienie i sprawdź wybrany szczegół. Jeśli ruch jest powtarzalny, możesz zastanowić się, jak trudna była seria. To temat kolejnej lekcji. Kiedy nadal trudno ci samodzielnie ustawić pozycję, zabierz zapis na spotkanie z trenerem i przećwicz rozpoczęcie oraz bezpieczne zakończenie ćwiczenia pod jego okiem."
+    }
+   ]
+  }
+ ],
+ "summary": [
+  "Opisz początek, zmianę kierunku i powrót.",
+  "Ustal stałe położenie podpór przed porównaniem dwóch prób.",
+  "Oddziel widoczną zmianę ruchu od domysłów o jej przyczynie."
+ ],
+ "quiz": [
+  {
+   "prompt": "Co ułatwia porównanie sposobu siadania?",
+   "options": [
+    "To samo krzesło i położenie stóp",
+    "Tylko jednakowa liczba prób",
+    "Wymiana krzesła na niższe"
+   ],
+   "correct": [
+    0
+   ],
+   "explanation": "Wysokość siedziska i ustawienie stóp zmieniają warunki zadania.",
+   "chapter": 2
+  },
+  {
+   "prompt": "Twarz zbliżyła się do ściany. Co teraz porównasz?",
+   "options": [
+    "Zgięcie łokci i pozycję głowy",
+    "Wyłącznie odległość nosa",
+    "Czas trwania całej sesji"
+   ],
+   "correct": [
+    0
+   ],
+   "explanation": "Samo wysunięcie głowy może wyjaśnić zmianę odległości.",
+   "chapter": 3
+  },
+  {
+   "prompt": "Która uwaga opisuje to, co widać?",
+   "options": [
+    "Przy trzecim ruchu biodra ruszyły później",
+    "Barki wymagają dodatkowych ćwiczeń",
+    "Prawdopodobnie brakuje siły tułowia"
+   ],
+   "correct": [
+    0
+   ],
+   "explanation": "Kolejność ruchu możesz zobaczyć. Ustalenie przyczyny wymaga dalszych informacji.",
+   "chapter": 4
+  }
+ ],
+ "task": {
+  "title": "Oko obserwatora",
+  "instructions": "Wybierz wstawanie lub pompkę. Zapisz trzy punkty obserwacji i pytanie do osoby, która zobaczy ruch z boku.",
+  "minutes": 4,
+  "criteria": "Czy ktoś bez doświadczenia potrafiłby opisać to, o co pytasz?"
+ },
+ "sources": [
+  {
+   "id": "98233c71fe2e",
+   "author": "NHS",
+   "title": "Strength exercises",
+   "year": "b.d.",
+   "url": "https://www.nhs.uk/live-well/exercise/strength-exercises/",
+   "kind": "poradnik zdrowotny",
+   "checked": "2026-12-24",
+   "chapters": [
+    "lift2-2",
+    "lift2-3"
+   ]
+  },
+  {
+   "id": "c22db90a0e5d",
+   "author": "Mayo Clinic Staff",
+   "title": "Weight training: Do's and don'ts of proper technique",
+   "year": "2026",
+   "url": "https://www.mayoclinic.org/healthy-lifestyle/fitness/in-depth/weight-training/art-20045842",
+   "kind": "poradnik zdrowotny",
+   "checked": "2026-12-24",
+   "chapters": [
+    "lift2-1",
+    "lift2-4"
+   ]
+  }
+ ]
+}

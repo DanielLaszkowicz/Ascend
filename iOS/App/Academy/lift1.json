@@ -1,0 +1,208 @@
+{
+ "chapters": [
+  {
+   "id": "lift1-1",
+   "title": "Ile razy naprawdę dotrzesz na salę?",
+   "blocks": [
+    {
+     "id": "lift1-0384c10c5f21",
+     "kind": "tekst",
+     "text": "Masz w telefonie plan na pięć dni. W poniedziałek robisz klatkę i ramiona. We wtorek wypada dodatkowa zmiana, w środę masz zajęcia, w czwartek przypomina ci się o nogach. Zanim wrócisz do pierwszej strony rozpiski, kończy się tydzień. Które mięśnie ćwiczyłeś dwa razy? Czy któreś zupełnie pominąłeś?"
+    },
+    {
+     "id": "lift1-9d6802e9e74b",
+     "kind": "tekst",
+     "text": "Zacznij od kalendarza na najbliższe siedem dni. Wybierz dwa terminy, między którymi wypada przynajmniej jeden wolny dzień. Wlicz drogę, przebranie, rozgrzewkę i powrót. Gdy w środę masz tylko czterdzieści minut przed autobusem, a sam dojazd zabiera dwadzieścia, domowa sesja może dać ci więcej czasu na spokojne ćwiczenie. Sprawdź też godziny otwarcia klubu w weekend."
+    },
+    {
+     "id": "lift1-8864ae6a669d",
+     "kind": "tekst",
+     "text": "W wytycznych z 2026 roku American College of Sports Medicine zaleca zdrowym dorosłym angażowanie wszystkich głównych grup mięśni przynajmniej dwa razy w tygodniu. Jeśli masz dwa terminy, najprościej podczas obu spotkań pracować nad całym ciałem. Przy takim układzie każdy dzień zawiera też ćwiczenie nóg, nawet gdy zależy ci głównie na barkach."
+    },
+    {
+     "id": "lift1-64c187758921",
+     "kind": "Przykład",
+     "text": "Wtorek po śniadaniu w domu, piątek po pracy na siłowni. W niedzielę rano jest miejsce na przesunięcie piątkowego treningu. Jeśli niedziela wypadnie, wracasz do grafiku we wtorek. Nie dokładasz podwójnego zestawu na zapas."
+    }
+   ]
+  },
+  {
+   "id": "lift1-2",
+   "title": "Jak czytać rozpiskę",
+   "blocks": [
+    {
+     "id": "lift1-ade5473f9205",
+     "kind": "tekst",
+     "text": "W notatkach trenera widzisz „przyciąganie uchwytu siedząc, 1 × 12”. Jeden pełny ruch od pozycji wyjściowej przez przyciągnięcie do kontrolowanego powrotu to powtórzenie. Grupa kolejnych powtórzeń stanowi serię. Tutaj masz jedną serię złożoną z dwunastu powtórzeń. Przy zapisie „2 × 12” robisz przerwę między pierwszą dwunastką a drugą. Długość przerwy zapisz osobno."
+    },
+    {
+     "id": "lift1-e005e2da0fde",
+     "kind": "tekst",
+     "text": "Ciężar oznacza opór, z którym pracujesz. Na maszynie wybierasz go zwykle przez ustawienie bolca przy stosie obciążeń. Przy pompkach na ścianie część pracy wykonujesz przeciw ciężarowi własnego ciała. Zmiana pozycji stóp zmienia trudność. W dzienniku obu ćwiczeń potrzebujesz więc innych danych, żeby za kilka dni odtworzyć podobne warunki."
+    },
+    {
+     "id": "lift1-5d52e85761db",
+     "kind": "tekst",
+     "text": "Jeśli przeczytasz w planie „lekko”, dopytaj, po czym masz to poznać. Na pierwszej wizycie dobrym celem jest nauczyć się ruchu, zachować kontrolę i zakończyć serię z zapasem. W poradniku Mayo Clinic punktem wyjścia jest ciężar, z którym można swobodnie wykonać dwanaście do piętnastu powtórzeń. Przy nauce wymagającego ćwiczenia możesz zakończyć próbę wcześniej. Ból oznacza przerwanie ćwiczenia."
+    }
+   ]
+  },
+  {
+   "id": "lift1-3",
+   "title": "Sprawdź, co pracuje",
+   "blocks": [
+    {
+     "id": "lift1-335a5cf22dc6",
+     "kind": "tekst",
+     "text": "Rozłóż kartkę na dwie kolumny. Po lewej wypisz nogi i biodra, plecy, klatkę piersiową, barki, ramiona oraz brzuch. Obok każdej pozycji wpisz znany ci ruch, w którym dana okolica pracuje. Jeden ruch może pojawić się kilka razy. Pompka angażuje klatkę, ale też mięśnie prostujące łokieć. Nie musisz dobierać osobnej maszyny do każdego wiersza."
+    },
+    {
+     "id": "lift1-e78cb21b99b9",
+     "kind": "Przykład",
+     "text": "Na sali Marta ma do dyspozycji wypychanie nóg na suwnicy, uginanie nóg, wyciskanie na maszynie, przyciąganie uchwytów do tułowia i ćwiczenie stabilizacji tułowia na macie. Pokazuje tę listę trenerowi. Pyta, które części ciała angażuje w małym stopniu i co może zrobić, kiedy suwnica jest zajęta."
+    },
+    {
+     "id": "lift1-09aa93930353",
+     "kind": "tekst",
+     "text": "Trener sprawdza ustawienia urządzeń, pokazuje wariant pracy nad biodrami i dobiera ćwiczenie barków. Marta zapisuje tylko te ruchy, które potrafi samodzielnie rozpocząć i zakończyć. W domu na razie zna wyłącznie wstawanie z krzesła i pompkę przy ścianie. To przydatny początek, ale bez ruchu przyciągania trudno jej odtworzyć pracę pleców z sali. Umawia się na pokaz bezpiecznego ćwiczenia z gumą."
+    },
+    {
+     "id": "lift1-d0855c0e4fd0",
+     "kind": "Błąd",
+     "text": "Podmieniasz wiosłowanie na kolejne wyciskanie, bo obie maszyny stoją w strefie górnej części ciała. Wracając do swojej listy, zauważysz, że przybyło odpychania, a zniknęło jedyne przyciąganie."
+    }
+   ]
+  },
+  {
+   "id": "lift1-4",
+   "title": "Pierwsza wizyta krok po kroku",
+   "blocks": [
+    {
+     "id": "lift1-499cc87f3029",
+     "kind": "tekst",
+     "text": "Po wejściu zapytaj, kto pokaże ci ustawienia sprzętu. Powiedz, że zaczynasz i chcesz umieć bezpiecznie przerwać ruch. Sprawdź, gdzie odkłada się akcesoria, jak reguluje siedzisko i gdzie można zrobić rozgrzewkę. Przydatne pytanie brzmi „Czy mogę teraz ustawić wszystko sam, a pan sprawdzi, czy dobrze zapamiętałem?”. Sam pokaz łatwo pomylić z umiejętnością obsługi."
+    },
+    {
+     "id": "lift1-db98cf788af2",
+     "kind": "tekst",
+     "text": "Zacznij od pięciu do dziesięciu minut energicznego marszu lub podobnej aktywności, zgodnie ze wskazówkami Mayo Clinic. Na pierwszym stanowisku przejdź przez ruch z małym oporem pod okiem instruktora. Oddychaj swobodnie. Ćwicz też spokojny powrót do pozycji początkowej. Kiedy nie kontrolujesz opuszczania ciężaru, poproś o zmniejszenie oporu lub prostszy wariant."
+    },
+    {
+     "id": "lift1-943dc7028837",
+     "kind": "tekst",
+     "text": "Na naukę możesz przeznaczyć po jednej krótkiej serii znanych ćwiczeń. Daj sobie czas na odpoczynek, zmianę stanowiska i sprawdzenie ustawień. Jeżeli po połowie planu kończy ci się czas, odnotuj pominięte ruchy. Zamiast ścigać się z zegarem, sprawdź, ile czasu naprawdę zajęła obsługa każdej maszyny. Z czasem możesz pracować intensywniej, zachowując technikę."
+    },
+    {
+     "id": "lift1-a6fe2a535cef",
+     "kind": "tekst",
+     "text": "Gdy ogranicza cię uraz, masz objawy podczas wysiłku lub zalecono ci ograniczenia aktywności, skonsultuj dobór treningu z odpowiednim specjalistą. Przykład w tej lekcji dotyczy zdrowej osoby dorosłej. Indywidualne zalecenia po zabiegu czy w trakcie leczenia mają pierwszeństwo."
+    }
+   ]
+  },
+  {
+   "id": "lift1-5",
+   "title": "Co zabrać na drugi trening",
+   "blocks": [
+    {
+     "id": "lift1-b8ba908986e8",
+     "kind": "tekst",
+     "text": "W drodze do domu dopisz trzy rzeczy. Ile minut trwała całość? Przy którym ćwiczeniu musiałeś prosić o pomoc? Który ruch dało się wykonać pewnie w całym poznanym zakresie? Pierwsza odpowiedź zmienia kalendarz, druga wskazuje pytanie do instruktora, trzecia pomaga wybrać punkt odniesienia na kolejne spotkanie."
+    },
+    {
+     "id": "lift1-50877c4d6edb",
+     "kind": "Przykład",
+     "text": "„Wtorek, 46 minut. Wyciskanie siedząc, siedzisko na czwórce, pierwsza płytka, dwanaście równych powtórzeń. Przy uginaniu nóg nie pamiętam ustawienia wałka. Zostały plecy. W piątek zaczynam od sprawdzenia wałka z trenerem i rezerwuję pięćdziesiąt pięć minut”."
+    },
+    {
+     "id": "lift1-71aa503067ab",
+     "kind": "tekst",
+     "text": "Spróbuj teraz odtworzyć z pamięci pierwsze dwie czynności po wejściu na salę. Jeśli utkniesz na nazwie urządzenia, dopisz punkt orientacyjny lub poproś obsługę o instrukcję. Na kolejnym etapie nauczysz się rozpoznawać powtarzalny ruch na przykładzie krzesła i ściany. Te proste warianty pozwolą ci ćwiczyć obserwację także poza klubem."
+    },
+    {
+     "id": "lift1-33d49fa4c126",
+     "kind": "tekst",
+     "text": "Spójrz jeszcze na plan od strony kosztu. Jeśli pojedyncze wejście kosztuje więcej, ale obejmuje instruktaż, porównaj je z karnetem wymagającym osobnej opłaty za pokaz urządzeń. Zapytaj, ile czasu trwa wprowadzenie i czy można umówić je na godzinę, o której zwykle będziesz ćwiczyć. Dzięki temu od razu poznasz ruch na sali w swoim rzeczywistym terminie. Zorientujesz się też, przy których maszynach zwykle są kolejki i co możesz zrobić w czasie oczekiwania."
+    }
+   ]
+  }
+ ],
+ "summary": [
+  "Wpisz do kalendarza dwa realne terminy z przerwą między sesjami.",
+  "Sprawdź, które grupy mięśni angażuje cały zestaw.",
+  "Zapisuj ustawienia sprzętu i pytania, które chcesz zadać przed kolejną próbą."
+ ],
+ "quiz": [
+  {
+   "prompt": "Masz tylko wtorek i piątek. Jak objąć wszystkie główne grupy dwa razy?",
+   "options": [
+    "Całe ciało w oba dni",
+    "Dwie sesje nóg we wtorek i góra w piątek",
+    "We wtorek góra, w piątek dół"
+   ],
+   "correct": [
+    0
+   ],
+   "explanation": "Dwa spotkania obejmujące całość dają każdej grupie dwa osobne dni pracy.",
+   "chapter": 1
+  },
+  {
+   "prompt": "Co oznacza zapis 2 × 12?",
+   "options": [
+    "Dwie serie po dwanaście ruchów",
+    "Dwa ruchy z dwunastoma kilogramami",
+    "Dwanaście serii po dwa ruchy"
+   ],
+   "correct": [
+    0
+   ],
+   "explanation": "Pierwsza liczba to liczba serii, druga dotyczy powtórzeń.",
+   "chapter": 2
+  },
+  {
+   "prompt": "Masz trzy wyciskania i zgubiłeś jedyne wiosłowanie. Czego szukasz?",
+   "options": [
+    "Innego uchwytu do wyciskania",
+    "Kolejnego ćwiczenia klatki",
+    "Znanej wersji przyciągania"
+   ],
+   "correct": [
+    2
+   ],
+   "explanation": "Przyciąganie przywraca pracę pleców, którą pominięto.",
+   "chapter": 3
+  }
+ ],
+ "task": {
+  "title": "Mój tydzień",
+  "instructions": "Wpisz dwa terminy, dojazdy i termin rezerwowy. Wypisz znane ćwiczenia oraz brakującą grupę mięśni.",
+  "minutes": 6,
+  "criteria": "Czy rozpoznasz stanowiska i wiesz, kogo poprosić o pomoc przy brakującym ruchu?"
+ },
+ "sources": [
+  {
+   "id": "4670646e07f0",
+   "author": "American College of Sports Medicine",
+   "title": "ACSM Unveils Landmark 2026 Resistance Training Guidelines",
+   "year": "2026",
+   "url": "https://acsm.org/resistance-training-guidelines-update-2026/",
+   "kind": "zalecenia organizacji",
+   "checked": "2026-12-24",
+   "chapters": [
+    "lift1-1"
+   ]
+  },
+  {
+   "id": "c22db90a0e5d",
+   "author": "Mayo Clinic Staff",
+   "title": "Weight training: Do's and don'ts of proper technique",
+   "year": "2026",
+   "url": "https://www.mayoclinic.org/healthy-lifestyle/fitness/in-depth/weight-training/art-20045842",
+   "kind": "poradnik zdrowotny",
+   "checked": "2026-12-24",
+   "chapters": [
+    "lift1-2",
+    "lift1-4"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+One UTF-8 .txt file per course in learning/, named sales1.txt, hair1.txt, style1.txt, talk1.txt, lift1.txt etc. EXACT syntax (no markup or pipes inside fields, no empty lines required):
+Title|short description|art-id
+# Chapter title
+Multiple paragraphs one per line. Optional special blocks prefixed with e.g.
+Przykład|body
+Błąd|body
+# Next chapter
+...
+! takeaway one
+! takeaway two
+! takeaway three
+* task title|instructions|minutes|self-assessment criteria
+? question|correct answer|wrong|wrong|explanation|chapter number starting at 1
+? ...
+? ...
+@ author|title|year or b.d.|https://...

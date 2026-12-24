@@ -1,0 +1,200 @@
+{
+ "chapters": [
+  {
+   "id": "sales3-1",
+   "title": "Usłysz całą wypowiedź",
+   "blocks": [
+    {
+     "id": "sales3-2eab8a00f27b",
+     "kind": "tekst",
+     "text": "„Zależy mi na lepszym telefonie, bo przy tym, który mam, już kilka razy o mało nie straciłam klienta”. W głowie przewijasz modele z mocniejszą baterią. Tymczasem właścicielka kwiaciarni chce ci opowiedzieć o zamówieniach przyjmowanych przez komunikator. Zanim skończy pierwsze zdanie, już zaczynasz szukać rozwiązania."
+    },
+    {
+     "id": "sales3-ba2469316a0f",
+     "kind": "tekst",
+     "text": "Poczekaj chwilę i zapytaj, co wydarzyło się ostatnim razem. „Dostałam zdjęcia bukietu do odtworzenia na ślub. Zobaczyłam wiadomość dopiero wieczorem, gdy otworzyłam aplikację. Panna młoda zdążyła już zamówić kwiaty gdzie indziej”. Znasz skutek i objaw. Nadal nie wiesz, czy zmiana telefonu cokolwiek poprawi."
+    },
+    {
+     "id": "sales3-c98cceaef534",
+     "kind": "tekst",
+     "text": "Podczas słuchania odróżniaj to, co rozmówca zaobserwował, od jego wyjaśnienia przyczyny. Właścicielka wiąże opóźnienie ze starym urządzeniem. Może mieć rację, ale w rozmowie nie padła jeszcze informacja o ustawieniach powiadomień ani o tym, czy problem dotyczy innych aplikacji. Zacznij od tej różnicy."
+    },
+    {
+     "id": "sales3-51e3e8b34b55",
+     "kind": "Błąd",
+     "text": "„Czyli telefon jest już za słaby”. To zdanie wygląda jak podsumowanie, choć zawiera nową diagnozę. Klientka może ją przyjąć tylko dlatego, że wypowiada ją sprzedawca urządzeń."
+    }
+   ]
+  },
+  {
+   "id": "sales3-2",
+   "title": "Trzy ruchy aktywnego słuchania",
+   "blocks": [
+    {
+     "id": "sales3-b8e42b25977c",
+     "kind": "tekst",
+     "text": "W materiałach Program on Negotiation na Harvardzie znajdziesz trzy praktyki aktywnego słuchania. Możesz własnymi słowami odtworzyć sens wypowiedzi, dopytać o szczegóły i uznać perspektywę drugiej osoby. Potraktuj je jak opcje. Kolejność zależy od tego, czego w rozmowie najbardziej brakuje."
+    },
+    {
+     "id": "sales3-58ac45109324",
+     "kind": "tekst",
+     "text": "Parafraza ma umożliwić korektę. „Wiadomość zobaczyła pani dopiero po wejściu do aplikacji. Dobrze rozumiem?” Zachowujesz chronologię i omijasz kwestię przyczyny. Jeżeli klientka odpowie, że wcześniejsze powiadomienie widziała, tylko bez zdjęcia, masz inną sytuację do sprawdzenia."
+    },
+    {
+     "id": "sales3-2eb9c6b375d5",
+     "kind": "tekst",
+     "text": "Dopytanie zawęża pole. „Czy w tym czasie pojawiały się powiadomienia z innych aplikacji?” Wybieraj pytanie, którego odpowiedź zmieni dalsze działanie. Pytanie o liczbę sprzedawanych bukietów mogłoby prowadzić do ciekawej rozmowy o biznesie, ale na razie oddala was od powodu wizyty."
+    },
+    {
+     "id": "sales3-a64e46c677aa",
+     "kind": "tekst",
+     "text": "Uznanie perspektywy pokazuje, że zauważasz konsekwencję. „Rozumiem, dlaczego chce pani mieć pewność, że zobaczy kolejne zamówienie na czas”. Możesz uznać obawę nawet wtedy, gdy nadal sprawdzasz techniczną przyczynę zdarzenia. Uważaj na nazywanie emocji za klientkę. Ktoś może czuć złość, a usłyszeć od sprzedawcy, że na pewno się boi."
+    },
+    {
+     "id": "sales3-f94d05dd50b5",
+     "kind": "Dialog",
+     "text": "„Już dwa razy mówiłam o tym na infolinii”. „Chciałaby pani uniknąć opowiadania od początku. Zobaczę, co mamy w notatkach. Czy mogę potem dopytać tylko o brakujące szczegóły?”"
+    }
+   ]
+  },
+  {
+   "id": "sales3-3",
+   "title": "Zapisz to, co zmienia rekomendację",
+   "blocks": [
+    {
+     "id": "sales3-393c7d35a2c6",
+     "kind": "tekst",
+     "text": "Na telefonie łatwo zgubić ważne słowo podczas klikania w formularzu. Zamiast próbować zapisać każde zdanie, przygotuj trzy krótkie pola. W pierwszym umieść konkretną sytuację, w drugim jej wpływ na klienta, w trzecim pytanie pozostające bez odpowiedzi. Ćwicz na fikcyjnych danych i korzystaj z narzędzi dopuszczonych w swojej pracy."
+    },
+    {
+     "id": "sales3-795ccd1a8e17",
+     "kind": "tekst",
+     "text": "W przykładzie kwiaciarni pierwsze pole brzmi „zdjęcie zauważone dopiero po otwarciu komunikatora”. Drugie to „zlecenie trafiło do innego wykonawcy”. Trzecie to „czy podobnie zachowują się inne powiadomienia?”. Nie potrzebujesz nazwiska klientki kwiaciarni, zdjęcia ani kwoty zamówienia, żeby ustalić kolejny krok diagnostyczny."
+    },
+    {
+     "id": "sales3-09a69b65ca4d",
+     "kind": "tekst",
+     "text": "Warto zachować dokładne określenie częstotliwości. „Zdarzyło się kilka razy” łatwo po chwili zamienić w „ciągle”. Gdy częstość ma wpływ na wybór rozwiązania, poproś o konkretny przedział. „Ile razy zauważyła pani taki problem w ostatnim tygodniu?” Jeśli rozmówczyni nie pamięta, zostaw tę informację jako nieustaloną."
+    },
+    {
+     "id": "sales3-0bc03be67ee1",
+     "kind": "tekst",
+     "text": "Przy dłuższym sprawdzaniu danych uprzedź o ciszy. „Potrzebuję chwili, żeby odczytać poprzednie zgłoszenie”. Po powrocie powiedz, co znalazłeś. W ten sposób klient rozumie, dlaczego przez chwilę słyszał tylko klawiaturę. Jeśli wpisu nie ma, powiedz o tym od razu i poproś o minimalny potrzebny zakres informacji."
+    }
+   ]
+  },
+  {
+   "id": "sales3-4",
+   "title": "Co zrobić, kiedy źle zrozumiesz",
+   "blocks": [
+    {
+     "id": "sales3-4569ad60c355",
+     "kind": "tekst",
+     "text": "Doradca podsumowuje rozmowę z właścicielem firmy remontowej. „Potrzebuje pan więcej internetu do przesyłania filmów”. Klient prostuje, że limit danych wystarcza, a chodzi o czas wysyłania dużych plików z budowy. W tym momencie najważniejsza jest zmiana kierunku rozmowy. Podziękuj za sprostowanie i doprecyzuj, w jakich miejscach problem występuje."
+    },
+    {
+     "id": "sales3-3b0437447631",
+     "kind": "tekst",
+     "text": "Krótka naprawa brzmi tak. „Dzięki, pomyliłem ilość danych z szybkością wysyłania. Czy długi czas przesyłania dotyczy jednej budowy, czy różnych miejsc?” Klient słyszy, że poprawka wpłynęła na twoje pytanie. Samo „rozumiem” połączone z kolejną propozycją większego pakietu danych podważyłoby sens całej wymiany."
+    },
+    {
+     "id": "sales3-af01d3d0629c",
+     "kind": "tekst",
+     "text": "Zdarza się też, że druga osoba zaprzeczy temu, co wcześniej powiedziała. Zamiast wyciągać sprzeczność jak dowód, podaj oba fragmenty i poproś o rozdzielenie sytuacji. „W biurze wszystko działa szybko, a po południu pojawiają się opóźnienia. Gdzie wtedy pracuje ekipa?” Może chodzić o dwie lokalizacje, dwa urządzenia lub dwie różne osoby."
+    },
+    {
+     "id": "sales3-de3e76feb82c",
+     "kind": "tekst",
+     "text": "Wróć do kwiaciarni. Jeżeli po sprawdzeniu podstawowych ustawień klientka nadal chce wymienić telefon ze względu na stan ekranu i baterii, zapisz to jako osobny cel. Możesz pomóc jej wybrać urządzenie, jednocześnie jasno zaznaczając, że kwestia powiadomień pozostaje do sprawdzenia. Uczciwa granica wiedzy pozwala rozmawiać o zakupie bez dokładania obietnicy, której nie potrafisz spełnić."
+    },
+    {
+     "id": "sales3-83927fc28e5d",
+     "kind": "tekst",
+     "text": "Zwróć uwagę na osoby mówiące w liczbie mnogiej. „Potrzebujemy łatwiejszego programu” może opisywać doświadczenie właściciela, całego zespołu albo jednej nowo zatrudnionej osoby. Zapytaj, kto wykonał ostatnią kłopotliwą operację. Następnie poproś o odtworzenie kolejności czynności. To pozwala oddzielić relację z pierwszej ręki od zasłyszanej oceny."
+    },
+    {
+     "id": "sales3-d6836705c70d",
+     "kind": "tekst",
+     "text": "Wyobraź sobie, że właściciel sklepu twierdzi, iż pracownicy nie radzą sobie z raportami. Po chwili okazuje się, że tylko on ma uprawnienia do eksportu. Gdy go nie ma, pracownicy przepisują wartości ręcznie, choć doskonale znają obsługę programu. Przed zaproponowaniem szkolenia warto więc ustalić, czy firma chce i może zmienić zakresy uprawnień, a także kto jest odpowiedzialny za ich nadawanie. Jeśli rozmówca tego nie wie, poproś go o sprawdzenie z administratorem. Dopiero wtedy oceńcie, czy dodatkowe szkolenie w ogóle rozwiąże problem zespołu."
+    },
+    {
+     "id": "sales3-301959efbe09",
+     "kind": "tekst",
+     "text": "Na końcu poproś o potwierdzenie planu działania. „Najpierw sprawdzimy powiadomienia z pomocą techniczną. Osobno porównamy dwa modele pod kątem baterii i czytelności ekranu. Co chciałaby pani zrobić w pierwszej kolejności?” Jeżeli klientka przyszła tylko po pomoc, zrezygnuj z drugiego wątku. W następnym kursie wykorzystasz usłyszane fakty do budowania sekwencji pytań o potrzebę."
+    },
+    {
+     "id": "sales3-85645a98d9ef",
+     "kind": "tekst",
+     "text": "Dla wprawy przejrzyj dwa własne podsumowania. Podkreśl słowa opisujące przyczyny. Przy każdym wskaż wypowiedź, z której tę przyczynę znasz, albo zaznacz, że wymaga potwierdzenia na kolejnym etapie."
+    }
+   ]
+  }
+ ],
+ "summary": [
+  "Rozdziel obserwację, jej skutek i hipotezę o przyczynie.",
+  "Parafrazuj tak, żeby rozmówca mógł łatwo cię poprawić.",
+  "Po sprostowaniu zmień pytanie lub proponowany krok."
+ ],
+ "quiz": [
+  {
+   "prompt": "„Zobaczyłam zdjęcie dopiero w aplikacji”. Która parafraza zachowuje sens?",
+   "options": [
+    "Telefon nie wyświetlił żadnego powiadomienia?",
+    "Aplikacja pobrała plik dopiero po otwarciu?",
+    "Zauważyła pani zdjęcie po otwarciu aplikacji?"
+   ],
+   "correct": [
+    2
+   ],
+   "explanation": "Moment zauważenia wiadomości jest znany. Moment pobrania i powiadomienie wymagają sprawdzenia.",
+   "chapter": 2
+  },
+  {
+   "prompt": "Co wpiszesz jako skutek problemu w kwiaciarni?",
+   "options": [
+    "Zlecenie przejął inny wykonawca",
+    "Telefon wymaga wymiany",
+    "Komunikator źle działa w tle"
+   ],
+   "correct": [
+    0
+   ],
+   "explanation": "Utracone zamówienie to konsekwencja podana przez rozmówczynię. Pozostałe odpowiedzi są hipotezami.",
+   "chapter": 3
+  },
+  {
+   "prompt": "Klient prostuje, że chodzi o czas wysyłki, a limit mu wystarcza. O co zapytasz?",
+   "options": [
+    "Do kiedy obowiązuje limit miesięczny?",
+    "W jakich miejscach wysyłanie trwa długo?",
+    "Jaką wielkość pakietu pan rozważa?"
+   ],
+   "correct": [
+    1
+   ],
+   "explanation": "Pytanie o miejsce uwzględnia nowe dane i może pomóc ustalić zakres trudności.",
+   "chapter": 4
+  }
+ ],
+ "task": {
+  "title": "Popraw parafrazę",
+  "instructions": "Napisz zdanie klienta o opóźnionych wiadomościach. Przygotuj parafrazę, pytanie o fakt i zdanie uznające perspektywę. Poproś drugą osobę o korektę jednego szczegółu i zareaguj.",
+  "minutes": 6,
+  "criteria": "Czy po korekcie pytasz o coś innego? Wykreśl z parafrazy niepotwierdzoną przyczynę."
+ },
+ "sources": [
+  {
+   "id": "8b5649ebe550",
+   "author": "Program on Negotiation, Harvard Law School",
+   "title": "Negotiation Skills for Win-Win Negotiations",
+   "year": "2026",
+   "url": "https://www.pon.harvard.edu/daily/negotiation-skills-daily/listening-skills-for-maximum-success/",
+   "kind": "materiał uzupełniający",
+   "checked": "2026-12-24",
+   "chapters": [
+    "sales3-2",
+    "sales3-4"
+   ]
+  }
+ ]
+}
