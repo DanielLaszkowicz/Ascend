@@ -1,0 +1,3 @@
+seconds 0.06329596042633057 items 74 cards 89 assigned 81
+["featured": 22, "standard": 59, "text": 8]
+Unused ["forma-bidon", "forma-mata", "forma-okulary", "forma-rakieta", "forma-rekawica", "forma-rower", "forma-ryz", "forma-skakanka", "forma-sluchawki", "forma-talerz", "forma-torba", "kariera-budzik", "kariera-ksiazki", "kariera-lampa", "kariera-laptop", "kariera-maszyna", "kariera-megafon", "kariera-negocjacje", "kariera-stoper", "kariera-strategia", "styl-marynarka", "styl-mokasyn", "styl-okulary", "styl-pasek", "styl-spinki", "styl-sweter", "styl-szalik", "styl-sztyblet", "styl-teczka", "styl-zegarek", "wyglad-grzebien", "wyglad-okulary", "wyglad-pedzel", "wyglad-pomada", "wyglad-recznik"]

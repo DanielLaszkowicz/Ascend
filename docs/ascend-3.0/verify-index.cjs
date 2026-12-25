@@ -1,0 +1,21 @@
+const assert=require('node:assert')
+;(async()=>{
+let b=await require('playwright').chromium.launch({channel:'chrome',args:['--disable-gpu']})
+try{
+const p=await b.newPage({viewport:{width:1440,height:960}}),errors=[]
+p.on('pageerror',e=>errors.push(String(e)))
+await p.goto(require('url').pathToFileURL(process.cwd()+'/index.html').href)
+await p.click('text=Architektura')
+assert.equal(await p.locator('article div').count(),136)
+await p.screenshot({path:'architecture.png',fullPage:true})
+await p.locator('input').first().uncheck()
+assert.ok(await p.locator('article div').count()<136)
+await p.click('text=Backlog')
+assert.equal(await p.locator('details').count(),30)
+await p.click('#t20 summary')
+await p.locator('#t20 button').first().click()
+assert.equal(await p.locator('details[open]').count(),2)
+await p.click('text=Dokumentacja')
+assert.ok(await p.locator('.doc a').count()>=34)
+assert.deepEqual(errors,[])
+}finally{await b.close()}})()

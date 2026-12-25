@@ -1,0 +1,9 @@
+schemaVersion: 1
+sentryDisabled: true
+enabledWorkflows: [simulator, ui-automation, debugging, project-discovery]
+sessionDefaults:
+  projectPath: iOS/Ascend.xcodeproj
+  scheme: Ascend
+  configuration: Debug
+  simulatorName: "iPhone 16 Pro Max – Ascend"
+  simulatorPlatform: iOS Simulator

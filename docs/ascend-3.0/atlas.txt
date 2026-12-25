@@ -1,0 +1,3 @@
+Graph 94 74 relations 107 art 63 topics 78 missions 234 courses 30
+Camera, semantic zoom, focus and hit areas OK
+Progress, compatibility, filters and practice deduplication OK

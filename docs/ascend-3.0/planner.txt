@@ -1,0 +1,5 @@
+OK · ukończenie propozycji na 5 minut nie zmienia pozostałych zadań
+OK 2.1.1 · pozycja i postęp, restart, rekomendacje, propozycja, liczniki, plan, praktyka, quiz, ścieżka, priorytet
+OK 2.1.1 · cele, zainteresowania, stałe materiały dnia, rotacja misji i artykułów
+OK · migracja 2.0, zmiana nocna, wyjątkowe terminy misji, Na dziś, limity 5/15/30/60 i stany po lekturze
+OK · daty, DST, kalendarz, 6 reguł, wyjątki, zakres edycji, zapis, ćwiczenia, priorytet, czas, tryby, refleksje

@@ -1,0 +1,171 @@
+{
+  "version": "3.0-draft",
+  "color": {
+    "background": "#050505",
+    "surface": "#101012",
+    "hero": "#161618",
+    "elevated": "#1B1B1F",
+    "interactive": "#212126",
+    "primary": "#F6F2EA",
+    "secondary": "#B8B8C0",
+    "muted": "#96969F",
+    "accent": "#F59D43",
+    "pressed": "#DD8734",
+    "success": "#8CB39A",
+    "warning": "#E9B969",
+    "error": "#F38F8F",
+    "information": "#91B9DA",
+    "disabled": "#777780",
+    "category": {
+      "Wygląd": "#B39BC5",
+      "Styl": "#83B3A4",
+      "Kariera": "#D4A55C",
+      "Relacje": "#C68D79",
+      "Forma": "#83A7C6",
+      "Zdrowie": "#8CB39A",
+      "Osobiste": "#B8B8C0"
+    },
+    "ink": "#050505",
+    "divider": "#FFFFFF14",
+    "overlay": "#00000099"
+  },
+  "type": {
+    "Display": {
+      "size": 40,
+      "line": 46,
+      "weight": "bold",
+      "relativeTo": "largeTitle",
+      "design": "default",
+      "usage": "Wynik końcowy"
+    },
+    "Large_Title": {
+      "size": 34,
+      "line": 41,
+      "weight": "bold",
+      "relativeTo": "largeTitle",
+      "design": "default",
+      "usage": "Nazwa zakładki"
+    },
+    "Title_1": {
+      "size": 28,
+      "line": 34,
+      "weight": "semibold",
+      "relativeTo": "title",
+      "design": "default",
+      "usage": "Priorytet dnia"
+    },
+    "Title_2": {
+      "size": 22,
+      "line": 28,
+      "weight": "semibold",
+      "relativeTo": "title2",
+      "design": "default",
+      "usage": "Sekcja"
+    },
+    "Title_3": {
+      "size": 20,
+      "line": 25,
+      "weight": "semibold",
+      "relativeTo": "title3",
+      "design": "default",
+      "usage": "Karta"
+    },
+    "Headline": {
+      "size": 17,
+      "line": 22,
+      "weight": "semibold",
+      "relativeTo": "headline",
+      "design": "default",
+      "usage": "Główna akcja"
+    },
+    "Body": {
+      "size": 17,
+      "line": 22,
+      "weight": "regular",
+      "relativeTo": "body",
+      "design": "default",
+      "usage": "Treść wiersza"
+    },
+    "Callout": {
+      "size": 16,
+      "line": 21,
+      "weight": "regular",
+      "relativeTo": "callout",
+      "design": "default",
+      "usage": "Objaśnienie"
+    },
+    "Subheadline": {
+      "size": 15,
+      "line": 20,
+      "weight": "medium",
+      "relativeTo": "subheadline",
+      "design": "default",
+      "usage": "Drugi poziom"
+    },
+    "Footnote": {
+      "size": 13,
+      "line": 18,
+      "weight": "regular",
+      "relativeTo": "footnote",
+      "design": "default",
+      "usage": "Źródło i data"
+    },
+    "Caption": {
+      "size": 12,
+      "line": 16,
+      "weight": "semibold",
+      "relativeTo": "caption",
+      "design": "default",
+      "usage": "Krótki podpis"
+    },
+    "Editorial_Heading": {
+      "size": 26,
+      "line": 33,
+      "weight": "semibold",
+      "relativeTo": "title",
+      "design": "serif",
+      "usage": "Rozdział"
+    },
+    "Reading_Body": {
+      "size": 19,
+      "line": 29,
+      "weight": "regular",
+      "relativeTo": "body",
+      "design": "default",
+      "usage": "Lektura"
+    },
+    "Numerical_Statistics": {
+      "size": 32,
+      "line": 38,
+      "weight": "bold",
+      "relativeTo": "largeTitle",
+      "design": "rounded",
+      "usage": "Licznik z monospacedDigit"
+    }
+  },
+  "space": {
+    "meta": 4,
+    "icon": 8,
+    "controls": 12,
+    "gap": 16,
+    "inset": 18,
+    "padding": 20,
+    "sections": 24,
+    "reader": 24,
+    "buttonX": 16,
+    "buttonY": 12
+  },
+  "radius": {
+    "card": 22,
+    "hero": 24
+  },
+  "hit": 44,
+  "motionMs": {
+    "press": 160,
+    "layout": 200,
+    "fit": 360,
+    "settle": 160,
+    "feedback": 180,
+    "completion": 280
+  }
+}

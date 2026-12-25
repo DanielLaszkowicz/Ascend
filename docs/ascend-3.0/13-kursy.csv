@@ -1,0 +1,31 @@
+id,ścieżka,tytuł,wersja,minuty,rozdziały,pytania,praktyka,źródła,kompetencje
+hair1,hair,Jak układają się włosy?,20410cf49233,5,4,3,Mapa trzech stref,2,texture direction
+hair2,hair,Fryzura a proporcje,f0475ba945bb,5,4,3,Trzy ujęcia,1,cut
+hair3,hair,Rozmowa z fryzjerem,a8e87c7f7876,5,4,3,Minuta na konsultację,1,barber
+hair4,hair,Jak suszyć włosy?,f20ea2fb84e6,12,8,4,Próba bez produktu,2,dry
+hair5,hair,"Pasta, krem czy pomada?",1951e28b3a06,5,4,3,Etykieta i próba,2,cosmetics
+style1,style,Jak leży koszula?,0085ff7fa4b7,5,4,3,Przymiarka przy biurku,2,fit shirt
+style2,style,Długość spodni,e29488f7a16b,5,4,3,Próba z dwiema parami,1,ratio pants
+style3,style,Kolory i faktury,a52c7ac47835,5,4,3,"Jeden sweter, dwa zestawy",1,colors fabric
+style4,style,Garderoba do pracy,a708ae9f0d80,12,8,4,Próba pięciu zmian,2,work capsule
+style5,style,Warstwy pod płaszczem,1885cc937cd9,5,4,3,Trzy ruchy w płaszczu,1,knit casual
+sales1,sales,Jak klient wybiera?,37266612f2ff,5,4,3,Cztery pola decyzji,1,needs b2b
+sales2,sales,Pierwsze 15 sekund,363ebfe378c2,5,4,4,Dwa wejścia,1,opening voice
+sales3,sales,Słuchanie w praktyce,a48b9d516f76,5,4,3,Popraw parafrazę,1,needs listen paraphrase
+sales4,sales,Pytania SPIN,e5825b558807,5,5,4,Cztery pytania do właściciela,1,needs spin questions
+sales5,sales,Wartość w liczbach,48a89ae832dd,5,5,3,Przelicz inny tydzień,1,value price argue
+sales6,sales,Pokaż różnicę,fa816bc81021,5,5,3,Demonstracja bez katalogu,1,value price argue
+sales7,sales,„Za drogo”. Co dalej?,01d69e372385,12,8,5,Trzy wersje obiekcji,2,price
+sales8,sales,Czy to już decyzja?,ec9c4b4cfc2c,5,5,3,Napraw niejasne „tak”,1,close agreement
+sales9,sales,Kiedy warto dopłacić?,2954bc93853c,5,5,3,Dwie uczciwe rekomendacje,1,cross upsell
+sales10,sales,Warsztat rozmowy,7616c6d011dc,6,5,3,Powtórz dwadzieścia sekund,1,close
+talk1,talk,Początek rozmowy,f2b67252f16d,5,5,3,Druga kwestia,2,opening smalltalk invite
+talk2,talk,Słuchanie bez zgadywania,f4d6e0f3e2ba,5,5,3,Dwie interpretacje,1,listen paraphrase questions empathy
+talk3,talk,Odmowa bez wymówek,64d1acd99dcd,5,5,3,Trzy odpowiedzi na prośbę,1,assertive boundaries
+talk4,talk,Rozmowa po konflikcie,635c0701964e,12,8,4,Odtwórz konflikt o wyjazd,2,agreement regulate conflict
+talk5,talk,Informacja zwrotna,e2902e59e99d,5,5,3,Popraw ogólną uwagę,1,opinion conflict
+lift1,lift,Pierwszy tydzień,cb2ab27b90b8,5,5,3,Mój tydzień,2,strength plan
+lift2,lift,Ruch pod kontrolą,1fc0eaea9ce7,5,4,3,Oko obserwatora,2,technique mobility
+lift3,lift,Jaki ciężar wybrać?,42534e6e5723,5,5,3,Dwie serie na papierze,3,load
+lift4,lift,Kiedy dołożyć ciężar?,bd1e84ca9716,12,8,4,Audyt czterech prób,3,load
+lift5,lift,Bilans miesiąca,cf55ca553382,5,5,3,Przegląd kalendarza,2,plan fatigue
