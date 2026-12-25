@@ -6,6 +6,7 @@ final class AscendFlow: XCTestCase {
         #if targetEnvironment(simulator)
         let app=XCUIApplication()
         app.launchArguments=["-AppleLanguages","(pl)","-AppleLocale","pl_PL"]
+        app.launchEnvironment["ASCEND_TEST_SESSION"]=UUID().uuidString
         app.launch()
         continueAfterFailure=false
         func capture(_ name:String) {
@@ -35,23 +36,50 @@ final class AscendFlow: XCTestCase {
         app.launch()
         XCTAssertTrue(first.waitForExistence(timeout:15))
         XCTAssertEqual(first.label,"Cofnij wykonanie")
+        // The completed group can be under the floating tab bar.
+        if first.frame.maxY >= app.tabBars.firstMatch.frame.minY || !first.isHittable {
+            let from=app.coordinate(withNormalizedOffset:CGVector(dx:0.72,dy:0.71))
+            from.press(forDuration:0.05,thenDragTo:app.coordinate(withNormalizedOffset:CGVector(dx:0.72,dy:0.40)),withVelocity:.slow,thenHoldForDuration:0.2)
+        }
+        XCTAssertTrue(first.isHittable)
         first.tap()
+        XCTAssertEqual(first.label,"Zalicz krok")
         app.tabBars.buttons["Ascend"].tap()
         let node=app.buttons["star-1"]
         XCTAssertTrue(app.buttons["node-career"].waitForExistence(timeout:8))
+        let camera=app.buttons["node-career"].frame
         capture("Mapa")
         app.buttons["atlas-layers"].tap()
-        app.swipeUp()
-        app.buttons["Wszystkie tematy"].firstMatch.tap()
+        let topics=app.buttons["Wszystkie tematy"].firstMatch
+        XCTAssertTrue(app.navigationBars["Warstwy"].waitForExistence(timeout:8))
+        for _ in 0..<3 {
+            if topics.exists && topics.isHittable {break}
+            app.swipeUp(velocity:.slow)
+        }
+        XCTAssertTrue(topics.exists && topics.isHittable)
+        topics.tap()
         XCTAssertTrue(app.navigationBars["Drzewo rozwoju"].waitForExistence(timeout:8))
         capture("Drzewo")
         XCTAssertTrue(node.waitForExistence(timeout:8))
         node.tap()
         XCTAssertTrue(app.buttons["Śledź misję"].waitForExistence(timeout:5))
+        XCTAssertTrue(app.navigationBars["Tydzień 1"].exists)
+        XCTAssertTrue(app.staticTexts["Kadry bazowe"].exists)
         capture("Misja")
+        let progress=app.staticTexts["topic-progress-1"].label
+        XCTAssertTrue(progress.contains("0 z 3"),progress)
+        app.buttons["Śledź misję"].tap()
+        XCTAssertTrue(app.buttons["Przestań śledzić"].waitForExistence(timeout:5))
+        app.buttons["Przestań śledzić"].tap()
+        XCTAssertTrue(app.buttons["Śledź misję"].waitForExistence(timeout:5))
         app.navigationBars.buttons.firstMatch.tap()
+        XCTAssertTrue(app.navigationBars["Drzewo rozwoju"].waitForExistence(timeout:5))
         app.navigationBars.buttons.firstMatch.tap()
+        XCTAssertTrue(app.buttons["Wszystkie tematy"].firstMatch.waitForExistence(timeout:5))
+        capture("Warstwy po powrocie")
         app.buttons["atlas-close"].tap()
+        XCTAssertTrue(app.buttons["node-career"].waitForExistence(timeout:8))
+        XCTAssertEqual(app.buttons["node-career"].frame,camera)
         app.tabBars.buttons["Profil"].tap()
         capture("Profil")
         app.buttons["Podgląd widżetów"].tap()
@@ -601,6 +629,144 @@ extension AscendFlow {
         XCUIDevice.shared.press(.home)
         app.activate()
         XCTAssertTrue(app.buttons["node-career"].waitForExistence(timeout:6))
+    }
+
+    // XCUIApplication.open launches a new process and cannot exercise a live draft.
+    @MainActor private func openSystemLink(_ route:String) {
+        XCUIDevice.shared.system.open(URL(string:"ascend://"+route)!)
+        let springboard=XCUIApplication(bundleIdentifier:"com.apple.springboard")
+        let confirm=springboard.alerts.buttons.matching(NSPredicate(format:"label IN %@",["Open","Otwórz"])).firstMatch
+        if confirm.waitForExistence(timeout:2) { confirm.tap() }
+    }
+
+    @MainActor
+    func testExternalRoutesAndDraft() throws {
+        continueAfterFailure=false
+        let app=XCUIApplication()
+        let session=UUID().uuidString
+        app.launchEnvironment["ASCEND_TEST_SESSION"]=session
+        app.launchArguments=["-AppleLanguages","(pl)","-AppleLocale","pl_PL"]
+        app.launch()
+        func open(_ route:String) { openSystemLink(route) }
+        func tap(_ id:String){
+            let button=app.buttons[id].firstMatch
+            XCTAssertTrue(button.waitForExistence(timeout:10),id)
+            button.tap()
+        }
+        tap("Dodaj zadanie")
+        let title=app.textFields["task-title"].exists ? app.textFields["task-title"].firstMatch : app.textViews.firstMatch
+        XCTAssertTrue(title.wait(for:\.isHittable,toEqual:true,timeout:8))
+        title.tap()
+        if !app.keyboards.firstMatch.waitForExistence(timeout:3) {title.tap()}
+        title.typeText("Plan QA")
+        open("topic/1")
+        open("course/sales3")
+        tap("Anuluj")
+        tap("Wróć do edycji")
+        XCTAssertEqual(title.value as? String,"Plan QA")
+        tap("save-task")
+        XCTAssertTrue(app.staticTexts["reader-sales3"].waitForExistence(timeout:12))
+        open("topic/1")
+        XCTAssertTrue(app.buttons["Śledź misję"].waitForExistence(timeout:10))
+        open("topic/1")
+        XCTAssertTrue(app.navigationBars["Tydzień 1"].waitForExistence(timeout:8))
+        app.navigationBars.buttons.firstMatch.tap()
+        XCTAssertTrue(app.buttons["atlas-layers"].waitForExistence(timeout:8))
+        open("today")
+        XCTAssertTrue(app.buttons["Dodaj zadanie"].waitForExistence(timeout:10))
+        open("topic/xyz")
+        XCTAssertTrue(app.staticTexts["Nieprawidłowy adres. Sprawdź link."].waitForExistence(timeout:8))
+        tap("OK")
+        open("practice/practice-absent")
+        XCTAssertTrue(app.staticTexts["Nie znaleziono tematu lub ćwiczenia."].waitForExistence(timeout:8))
+        tap("OK")
+    }
+
+    @MainActor
+    func testUnreadableJournal() {
+        let app=XCUIApplication()
+        let session=UUID().uuidString
+        app.launchEnvironment["ASCEND_TEST_SESSION"]=session
+        app.launchArguments=["-AppleLanguages","(pl)","-ascend.learning.v1."+session,"broken"]
+        app.launch()
+        continueAfterFailure=false
+        XCTAssertTrue(app.staticTexts["journal-warning"].firstMatch.waitForExistence(timeout:15))
+        app.buttons["Dodaj zadanie"].tap()
+        let field=app.textFields["task-title"].exists ? app.textFields["task-title"].firstMatch : app.textViews.firstMatch
+        field.tap()
+        field.typeText("Szkic")
+        app.buttons["save-task"].tap()
+        XCTAssertTrue(app.buttons["save-task"].exists)
+        XCTAssertEqual(field.value as? String,"Szkic")
+        app.terminate()
+        app.launch()
+        XCTAssertTrue(app.staticTexts["journal-warning"].firstMatch.waitForExistence(timeout:15))
+    }
+
+    @MainActor
+    func testColdRoutes() throws {
+        let app=XCUIApplication()
+        continueAfterFailure=false
+        app.launchEnvironment["ASCEND_TEST_SESSION"]=UUID().uuidString
+        app.launchEnvironment["ASCEND_DAY_PREVIEW"]="Read"
+        app.launchArguments=["-AppleLanguages","(pl)","-AppleLocale","pl_PL"]
+        func cold(_ route:String) {
+            if app.state != .notRunning {app.terminate()}
+            app.open(URL(string:"ascend://"+route)!)
+        }
+        cold("course/style1")
+        let add=app.buttons["Dodaj do Dzisiaj"].firstMatch
+        XCTAssertTrue(add.waitForExistence(timeout:12))
+        add.tap()
+        app.buttons["Jutro"].tap()
+        app.buttons["save-task"].tap()
+        XCTAssertTrue(app.buttons["planned-style1"].waitForExistence(timeout:8))
+        cold("practice/practice-style1")
+        XCTAssertTrue(app.navigationBars["Szczegóły"].waitForExistence(timeout:12))
+        // The tab behind the sheet also has the label Dzisiaj.
+        let dates=app.buttons.matching(identifier:"Dzisiaj").allElementsBoundByIndex
+        try XCTUnwrap(dates.first(where:{$0.isHittable})).tap()
+        app.buttons["save-task"].tap()
+        XCTAssertTrue(app.navigationBars["Szczegóły"].waitForNonExistence(timeout:8))
+        cold("today")
+        let row=app.buttons["check-practice-style1"].firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout:12))
+        XCTAssertEqual(row.label,"Zalicz krok")
+        row.tap()
+        XCTAssertEqual(row.label,"Cofnij wykonanie")
+        cold("topic/1")
+        XCTAssertTrue(app.staticTexts["Kadry bazowe"].waitForExistence(timeout:12))
+        openSystemLink("today")
+        XCTAssertTrue(row.waitForExistence(timeout:12))
+        XCTAssertEqual(row.label,"Cofnij wykonanie")
+    }
+
+    @MainActor
+    func testPracticeLinkAfterMove() {
+        let app=XCUIApplication()
+        continueAfterFailure=false
+        app.launchEnvironment["ASCEND_TEST_SESSION"]=UUID().uuidString
+        app.launchEnvironment["ASCEND_DAY_PREVIEW"]="Read"
+        app.launchArguments=["-DiscoverPreview","-AppleLanguages","(pl)","-AppleLocale","pl_PL"]
+        func tap(_ id:String){
+            let b=app.buttons[id].firstMatch
+            XCTAssertTrue(b.waitForExistence(timeout:10),id)
+            b.tap()
+        }
+        app.launch()
+        tap("course-style1")
+        tap("Dodaj do Dzisiaj")
+        tap("Jutro")
+        tap("save-task")
+        XCTAssertTrue(app.buttons["planned-style1"].waitForExistence(timeout:8))
+        XCUIDevice.shared.press(.home)
+        openSystemLink("practice/practice-style1")
+        XCTAssertTrue(app.navigationBars["Szczegóły"].waitForExistence(timeout:10))
+        tap("Anuluj")
+        XCTAssertTrue(app.buttons["edit-practice-style1"].waitForExistence(timeout:8))
+        openSystemLink("today")
+        XCTAssertTrue(app.buttons["Dodaj zadanie"].waitForExistence(timeout:8))
+        XCTAssertTrue(app.buttons["edit-practice-style1"].waitForNonExistence(timeout:6))
     }
 }
 #endif

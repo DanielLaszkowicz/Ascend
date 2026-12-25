@@ -179,7 +179,7 @@ struct SkillAtlasView: View {
         DispatchQueue.main.async { follow() }
       }
       .onChange(of: player.skillTarget) { _, _ in follow() }
-      .onReceive(school.$journal) {
+      .onReceive(school.$committed) {
         if model.visible { model.update($0, player.data, school.catalog) }
       }
       .onReceive(player.$data) {
@@ -190,7 +190,7 @@ struct SkillAtlasView: View {
         model.canvas?.stop()
       }
       .onChange(of: phase) { _, v in if v != .active { model.canvas?.settle() } }
-      .sheet(item: $model.sheet) { item in
+      .routedSheet(item: $model.sheet) { item in
         NavigationStack {
           Group {
             switch item {
@@ -205,7 +205,6 @@ struct SkillAtlasView: View {
             }
           }
         }.presentationDragIndicator(.visible)
-          .onChange(of: player.path) { _, path in if !path.isEmpty { model.sheet = nil } }
       }
   }
   private var areaCount: String {

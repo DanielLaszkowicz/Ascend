@@ -15,9 +15,16 @@ struct CheckMission: AppIntent {
         self.day=ProgressData.key(date)
     }
     func perform() async throws -> some IntentResult {
-        let now=Date()
-        _ = try Disk.run { $0.checkFromWidget(step,value:value,day:day,atlas:.live,now:now) }
-        WidgetCenter.shared.reloadAllTimelines()
+        defer { WidgetCenter.shared.reloadAllTimelines() }
+        _ = try Disk.run {
+            guard $0.checkFromWidget(step,value:value,day:day,atlas:.live,now:Date()) else {
+                throw OutdatedMission()
+            }
+        }
         return .result()
     }
+}
+
+private struct OutdatedMission: LocalizedError {
+    var errorDescription: String? { "Misja jest nieaktualna. Sprawdź Dzisiaj." }
 }

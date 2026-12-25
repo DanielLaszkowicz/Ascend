@@ -67,8 +67,14 @@ struct ProgressData: Codable {
         if let target { visit(target) }
         return path
     }
+    func hasMissingMissions(_ day:String, atlas:Atlas) -> Bool {
+        agenda[day]?.contains { atlas.parent($0) == nil } == true
+    }
     func tasks(_ a:Atlas,_ date:Date)->[Mission] {
-        if let ids=agenda[Self.key(date)] { return ids.compactMap{id in a.parent(id)?.steps.first{$0.id==id}} }
+        if let ids=agenda[Self.key(date)] {
+            var seen=Set<String>()
+            return ids.filter{seen.insert($0).inserted}.compactMap{id in a.parent(id)?.steps.first{$0.id==id}}
+        }
         let w=week(date)
         let pool=a.topics.filter{!completed($0) && ready($0,a)}
         let ordered=pool.filter{$0.week==w}+pool.filter{$0.week<w}
@@ -95,7 +101,7 @@ struct ProgressData: Codable {
         if agenda[today]==nil { agenda[today]=tasks(atlas,date).map{$0.id} }
     }
     mutating func mark(_ id:String, _ value:Bool,_ a:Atlas,_ date:Date){
-        guard let topic=a.parent(id) else{return}
+        guard let topic=a.parent(id), (done[id] != nil) != value else{return}
         freeze(a,date)
         if value {
             guard ready(topic,a),topic.steps.first(where:{done[$0.id]==nil})?.id==id else{return}
@@ -131,13 +137,19 @@ enum Disk {
     }
     #if os(iOS)
     static func run(_ update:(inout ProgressData)throws->Void = {_ in})throws->ProgressData{
+        var account="local-v1"
+        #if DEBUG && targetEnvironment(simulator)
+        if let session = ProcessInfo.processInfo.environment["ASCEND_TEST_SESSION"] {
+            account += ".test."+session
+        }
+        #endif
         let query:[String:Any] = [
             kSecClass as String:kSecClassGenericPassword,
             kSecAttrService as String:"pl.danny.ascending947.progress",
-            kSecAttrAccount as String:"local-v1",
+            kSecAttrAccount as String:account,
             kSecAttrAccessGroup as String:"7SZL2RW8J2.pl.danny.ascending947.shared"
         ]
-        for _ in 0..<4 {
+        return try retryRevision {
             var read=query
             read[kSecReturnData as String]=true
             read[kSecReturnAttributes as String]=true
@@ -172,10 +184,18 @@ enum Disk {
             if saved != errSecDuplicateItem && saved != errSecItemNotFound {
                 throw NSError(domain:NSOSStatusErrorDomain,code:Int(saved))
             }
+            return nil
+        }
+    }
+    #endif
+
+    // Only a revision conflict permits another full read, edit and conditional save.
+    static func retryRevision(_ attempt: () throws -> ProgressData?) throws -> ProgressData {
+        for _ in 0..<4 {
+            if let result=try attempt() {return result}
         }
         throw CocoaError(.fileWriteUnknown)
     }
-    #endif
 }
 
 struct Activity {
@@ -197,9 +217,12 @@ struct Activity {
     }
 }
 extension ProgressData {
-    mutating func checkFromWidget(_ id:String, value:Bool, day:String, atlas:Atlas, now:Date) {
-        guard day == Self.key(now), tasks(atlas,now).contains(where:{$0.id == id}) else {return}
+    @discardableResult
+    mutating func checkFromWidget(_ id:String, value:Bool, day:String, atlas:Atlas, now:Date) -> Bool {
+        guard day == Self.key(now), tasks(atlas,now).contains(where:{$0.id == id}),
+              done[id] == nil || done[id] == day else {return false}
         mark(id,value,atlas,now)
+        return (done[id] != nil) == value
     }
 }
 
@@ -223,5 +246,40 @@ extension Atlas {
             remaining.subtract(ready.map(\.id))
         }
         return rows
+    }
+}
+
+// A widget sees Atlas progress only. Journal entries never participate in these counts.
+struct MissionSummary {
+    enum State { case unavailable, empty, active, complete }
+    let state: State
+    let rows: [Mission]
+    let next: Mission?
+    let goal: Topic?
+    let goalStep: Mission?
+    let lockTopic: Int?
+
+    init(_ progress: ProgressData, _ atlas: Atlas, _ date: Date, error: Bool = false) {
+        let invalid = error || atlas.topics.isEmpty || progress.hasMissingMissions(ProgressData.key(date),atlas:atlas)
+        rows = invalid ? [] : progress.tasks(atlas,date)
+        next = rows.first { progress.done[$0.id] == nil }
+        state = invalid ? .unavailable : rows.isEmpty ? .empty : next == nil ? .complete : .active
+        goal = invalid ? nil : progress.focus(atlas,date)
+        goalStep = goal?.steps.first { progress.done[$0.id] == nil }
+        lockTopic = next.flatMap { atlas.parent($0.id)?.id }
+    }
+
+    var title: String {
+        switch state {
+        case .unavailable: return "Otwórz Ascend i sprawdź dostęp do danych."
+        case .empty: return "Brak misji na dziś"
+        case .active: return "Misje na dziś"
+        case .complete: return "Misje na dziś wykonane"
+        }
+    }
+    var goalAction: String { goalStep?.title ?? "Otwórz Dzisiaj" }
+    func destination(goalPanel: Bool, rectangular: Bool) -> String {
+        if let id = goalPanel ? goal?.id : rectangular ? lockTopic : nil { return "ascend://topic/\(id)" }
+        return "ascend://today"
     }
 }

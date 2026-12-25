@@ -3,6 +3,7 @@ import UserNotifications
 
 extension Academy {
     func rescheduleAlerts(request:Bool=false){
+        guard message == nil else { return }
         #if DEBUG && targetEnvironment(simulator)
         if ProcessInfo.processInfo.environment["ASCEND_DAY_PREVIEW"] != nil || ProcessInfo.processInfo.environment["ASCEND_TEST_SESSION"] != nil {return}
         #endif
@@ -55,6 +56,7 @@ struct TaskEditor:View {
     @State var t:DayItem
     @State private var range=EditRange.one
     @State private var advanced=false
+    @State private var confirmDiscard=false
     let existing:Bool
     let removed:(DayItem)->Void
     let original:DayItem
@@ -85,7 +87,7 @@ struct TaskEditor:View {
         }
         if t.courseStep != nil {t.minutes=j.book.entries[t.id]?.minutes ?? t.minutes}
         j.book.put(t,scope:range)
-        school.journal=j
+        guard school.commit(j) else { return }
         school.rescheduleAlerts(request:t.reminder)
         dismiss()
     }
@@ -122,13 +124,16 @@ struct TaskEditor:View {
                         }
                         if existing {
                             if t.courseStep==nil {Button(t.done ? "Cofnij wykonanie":"Oznacz jako wykonane"){
-                                if let m=t.mission {player.change{$0.mark(m,!original.done,.live,Date())}}
-                                else {school.journal.toggle(original,now:Date())}
+                                if let m=t.mission {
+                                    player.change{$0.mark(m,!original.done,.live,Date())}
+                                    guard player.progressAvailable, (player.data.done[m] != nil) != original.done else {return}
+                                }
+                                else if !school.mutate({$0.toggle(original,now:Date())}) {return}
                                 school.rescheduleAlerts();dismiss()
                             }}
-                            Button("Ustaw jako priorytet"){school.journal.book.pin(t.id,original.day);dismiss()}
+                            Button("Ustaw jako priorytet"){if school.mutate({$0.book.pin(t.id,original.day)}) {dismiss()}}
                         }
-                    }
+                    }.disabled(t != original)
                 }
                 if t.series != nil {
                     Picker("Zakres zmian",selection:$range){ForEach(EditRange.allCases,id:\.self){Text($0.rawValue)}}
@@ -164,24 +169,32 @@ struct TaskEditor:View {
                                 j.book.dismiss(original.id,original.day)
                             } else {j.book.skip(original)}
                             if t.exercise {j.records[t.course]?.assigned=false}
-                            school.journal=j
+                            guard school.commit(j) else { return }
                             removed(original);school.rescheduleAlerts();dismiss()
                         }
                         if let series=t.series {
                             Button("Zakończ rutynę po tym dniu"){
-                                school.journal.book.routines[series]?.until=LocalDay.add(1,original.original ?? original.day)
+                                guard school.mutate({$0.book.routines[series]?.until=LocalDay.add(1,original.original ?? original.day)}) else {return}
                                 school.rescheduleAlerts();dismiss()
                             }
                         }
-                    }
+                    }.disabled(t != original)
                 }
-            }.navigationTitle(existing ? "Szczegóły":t.exercise ? "Zaplanuj ćwiczenie":"Nowe zadanie")
+            }.safeAreaInset(edge:.top){JournalNotice()}.navigationTitle(existing ? "Szczegóły":t.exercise ? "Zaplanuj ćwiczenie":"Nowe zadanie")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar{
-                ToolbarItem(placement:.cancellationAction){Button("Anuluj"){dismiss()}}
+                ToolbarItem(placement:.cancellationAction){Button("Anuluj"){if t != original {confirmDiscard=true} else {dismiss()}}}
                 ToolbarItem(placement:.confirmationAction){Button("Zapisz",action:save).disabled(!valid).accessibilityIdentifier("save-task")}
             }
         }.environment(\.locale,Locale(identifier:"pl_PL"))
+        .interactiveDismissDisabled(t != original)
+        .alert("Odrzucić zmiany?",isPresented:$confirmDiscard) {
+            Button("Odrzuć zmiany",role:.destructive){dismiss()}
+            Button("Wróć do edycji",role:.cancel){}
+        }
+        .safeAreaInset(edge:.bottom){
+            if player.pending != nil { Text("Link otworzy się po zamknięciu formularza.").font(.footnote) }
+        }
     }
 }
 struct CoursePicker:View {

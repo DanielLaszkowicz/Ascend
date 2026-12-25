@@ -71,7 +71,7 @@ struct HealthHub:View {
                 }.id(group).scrollDismissesKeyboard(.immediately)
             }
         }.toolbar(.hidden,for:.navigationBar)
-        .sheet(item:$selected){entry in HealthDetail(item:entry,saved:$saved)}
+        .routedSheet(item:$selected){entry in HealthDetail(item:entry,saved:$saved)}
     }
 }
 struct HealthDetail:View {

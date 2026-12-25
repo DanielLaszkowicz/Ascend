@@ -30,6 +30,11 @@ enum DayStyle:String,Codable,CaseIterable {case light="Lekki",standard="Standard
 enum Frequency:String,Codable,CaseIterable {
     case once="Jednorazowo",daily="Codziennie",weekdays="Wybrane dni tygodnia",weekly="Kilka razy w tygodniu",interval="Co kilka dni",work="Dni pracy",off="Dni wolne"
 }
+// Never persisted. A moved routine keeps its original occurrence key.
+enum OccurrenceID: Hashable {
+    case practice(String), mission(String), task(String)
+}
+
 struct DayItem:Identifiable,Codable,Equatable {
     var id=UUID().uuidString
     var title=""
@@ -51,6 +56,11 @@ struct DayItem:Identifiable,Codable,Equatable {
     var mission:String?
     var courseStep:String?
     var skillID:String?
+    var occurrenceID: OccurrenceID {
+        if let mission { return .mission(mission) }
+        if exercise && !course.isEmpty { return .practice(course) }
+        return .task(id)
+    }
     var suggestion:Bool {id.hasPrefix("study-")}
     var duration:String {minutes>0 ? "\(minutes) min":"Czas nieokreślony"}
     var displayName:String {
@@ -70,11 +80,11 @@ struct DayItem:Identifiable,Codable,Equatable {
         return ["Forma":"forma-hantel","Wygląd":"wyglad-lusterko","Styl":"styl-wieszak","Relacje":"relacje-rozmowa","Kariera":"kariera-telefon","Zdrowie":"forma-jablko"][category] ?? "kariera-notatnik"
     }
 }
-struct DayReview:Codable {
+struct DayReview:Codable,Equatable {
     var good="", hard="", next="", course="", goal=""
     var edited:Date?
 }
-struct DayState:Codable {
+struct DayState:Codable,Equatable {
     var mode=DayStyle.standard
     var budget:Int?
     var focus:String?
@@ -87,7 +97,7 @@ struct DayState:Codable {
     var skill=""
     var zone=TimeZone.current.identifier
 }
-struct Schedule:Codable {
+struct Schedule:Codable,Equatable {
     var morning=5,day=12,evening=18,night=23
     var work=Set(0...4)
     var suggestions=false
@@ -110,7 +120,7 @@ struct Schedule:Codable {
     }
 }
 enum EditRange:String,CaseIterable {case one="Tylko to wystąpienie",future="To i kolejne",all="Cała rutyna"}
-struct DayBook:Codable {
+struct DayBook:Codable,Equatable {
     var profile="Daniel"
     var schedule=Schedule()
     var days=[String:DayState]()
@@ -141,12 +151,19 @@ struct DayBook:Codable {
         return t
     }
     func items(_ d:String)->[DayItem] {
-        var list=entries.values.filter{$0.day==d && !$0.skipped}
+        var list = entries.values.filter { item in
+            guard item.day == d, !item.skipped else { return false }
+            // Prefer the canonical entry even when a legacy alias is on another day.
+            if item.exercise, let canonical = entries["practice-"+item.course],
+               canonical.exercise, canonical.course == item.course { return item.id == canonical.id }
+            return true
+        }
         for r in routines.values where occurs(r,d) {
             let item=occurrence(r,d)
             if entries[item.id]==nil {list.append(item)}
         }
-        return list
+        var seen = Set<OccurrenceID>()
+        return list.sorted{$0.id < $1.id}.filter{seen.insert($0.occurrenceID).inserted}
     }
     func sorted(_ list:[DayItem],_ d:String)->[DayItem] {
         let order=days[d]?.order ?? []
@@ -246,13 +263,18 @@ extension Journal {
         ["face":"Wygląd","hard":"Wygląd","body":"Forma","style":"Styl","sales":"Kariera","social":"Relacje","dating":"Relacje"][area] ?? "Osobiste"
     }
     mutating func toggle(_ t:DayItem,now:Date){
+        setCompleted(t, value: !t.done, now: now)
+    }
+    mutating func setCompleted(_ t:DayItem, value:Bool, now:Date){
+        guard t.mission == nil, let current = book.items(t.day).first(where:{$0.id == t.id}),
+              current.occurrenceID == t.occurrenceID, row(current,ProgressData()).done != value else {return}
         if t.courseStep != nil {return}
         if t.exercise {
-            records[t.course,default:Record()].practiced = !t.done
-            records[t.course]?.practiceDate=t.done ? nil:now
+            records[t.course,default:Record()].practiced = value
+            records[t.course]?.practiceDate=value ? now:nil
         } else if t.mission==nil {
-            var changed=t
-            changed.completed=t.done ? nil:now
+            var changed=current
+            changed.completed=value ? now:nil
             book.entries[t.id]=changed
         }
     }
@@ -276,7 +298,15 @@ extension Academy {
         }
         var j=journal
         if day != from {j.book.dismiss("study-"+c.id,from)}
-        if let existing=j.book.entries[item.id],!existing.skipped {item=existing;item.day=day}
+        if let existing=j.book.entries[item.id] {
+            item=existing
+            item.skipped=false
+            item.day=day
+        }
+        if item.exercise { j.records[c.id,default:Record()].assigned=true }
+        if day == from, j.book.entries[item.id] == item,
+           j.book.days[day]?.focus == item.id, j.book.days[day]?.manual == true,
+           j.records[c.id]?.assigned == journal.records[c.id]?.assigned { return }
         j.book.put(item)
         j.book.pin(item.id,day)
         journal=j
@@ -304,8 +334,10 @@ struct DaySnapshot {
     let focus:DayItem?
     let continuation:Course?
     let insights:[Resource]
-    var allDone:Bool {!list.isEmpty && pending.isEmpty}
+    let incomplete:Bool
+    var allDone:Bool {!incomplete && !list.isEmpty && pending.isEmpty}
     var summary:String {
+        if incomplete {return "Plan może być niepełny"}
         let n=pending.count
         if n==0 {return list.isEmpty ? "Zaplanuj swój dzień":"Plan dnia ukończony ✓"}
         let noun=n==1 ? "zadanie":(2...4).contains(n%10) && !(12...14).contains(n%100) ? "zadania":"zadań"
@@ -460,7 +492,7 @@ extension Academy {
         let planned=Set(rows.filter{!$0.done && ($0.exercise || $0.courseStep != nil)}.map(\.course))
         let course=isToday ? journal.latest(catalog.courses.filter{!planned.contains($0.id)}):nil
         let insights=state.insights.compactMap{id in Atlas.live.cards.first{$0.id==id}}
-        return DaySnapshot(day:d,list:rows,pending:rows.filter{!$0.done},completed:rows.filter(\.done),state:state,part:journal.book.schedule.part(LocalDay.calendar.component(.hour,from:date)),now:isToday,focus:focus,continuation:course?.id==focus?.course && focus?.done != true ? nil:course,insights:insights)
+        return DaySnapshot(day:d,list:rows,pending:rows.filter{!$0.done},completed:rows.filter(\.done),state:state,part:journal.book.schedule.part(LocalDay.calendar.component(.hour,from:date)),now:isToday,focus:focus,continuation:course?.id==focus?.course && focus?.done != true ? nil:course,insights:insights,incomplete:warning || p.hasMissingMissions(d,atlas:.live))
     }
     func suggestions(_ s:DaySnapshot,budget:Int)->[DayItem] {
         func score(_ t:DayItem)->Int {
@@ -524,3 +556,51 @@ extension Journal {
     }
 }
 #endif
+
+enum AppRoute: Equatable {
+    case today, topic(Int), course(String), practice(String)
+
+    init?(_ url: URL) {
+        guard url.absoluteString.utf8.count <= 512,
+              let parts = URLComponents(url:url,resolvingAgainstBaseURL:false),
+              parts.scheme?.lowercased() == "ascend", let host = parts.host?.lowercased(),
+              parts.user == nil, parts.password == nil, parts.port == nil,
+              parts.query == nil, parts.fragment == nil,
+              url.absoluteString.lowercased() == "ascend://" + host + parts.percentEncodedPath.lowercased()
+        else { return nil }
+        let path = parts.percentEncodedPath
+        if host == "today", path.isEmpty || path == "/" {self = .today; return}
+        guard path.hasPrefix("/"), let id = String(path.dropFirst()).removingPercentEncoding,
+              !id.isEmpty, id.utf8.count <= 128,
+              id.allSatisfy({$0.isASCII && ($0.isLetter || $0.isNumber || $0 == "-" || $0 == "_")})
+        else { return nil }
+        switch host {
+        case "topic":
+            guard let number=Int(id), number > 0 else {return nil}
+            self = .topic(number)
+        case "course": self = .course(id)
+        case "practice": self = .practice(id)
+        default: return nil
+        }
+    }
+
+    enum Destination {
+        case today, topic(Int), course(Course), practice(DayItem)
+        case unavailable(library:Bool)
+    }
+    func resolve(atlas:Atlas, catalog:Catalog, journal:Journal) -> Destination {
+        switch self {
+        case .today: return .today
+        case .topic(let id):
+            return atlas.topic(id) == nil ? .unavailable(library:false) : .topic(id)
+        case .course(let id):
+            guard let course=catalog.courses.first(where:{$0.id==id}) else {return .unavailable(library:true)}
+            return .course(course)
+        case .practice(let id):
+            guard let item=journal.book.entries[id], item.id == id, item.exercise,
+                  !item.skipped, id == "practice-"+item.course, !item.course.isEmpty,
+                  LocalDay.key(LocalDay.date(item.day)) == item.day else {return .unavailable(library:false)}
+            return .practice(item)
+        }
+    }
+}

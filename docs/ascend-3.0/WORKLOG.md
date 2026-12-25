@@ -27,3 +27,9 @@ Utworzono [ASCEND — Product Design 3.0](https://www.figma.com/design/BGSRr6hU3
 [Prototyp](https://www.figma.com/proto/BGSRr6hU3o411n0bq4TYoz/ASCEND?node-id=3-44&scaling=contain) • [Wszystkie węzły i zakres kontroli](32-FIGMA-INDEX.md). Potwierdzono prywatność, 38 sekcji, 147 ramek telefonu, 9 widżetów, edycję i powiązania przycisku oraz 253 cele głównych przejść. Zastąpiono liniową mapę świata układem promienistym. Nie zmieniano Swift.
 
 Pozostaje odbiór właściciela 01–02, decyzje D02–D04. W Brave przeszedłem przyciskami wszystkie 8 głównych ścieżek od indeksu do indeksu (49 kroków). W planie dnia sprawdziłem również zadanie, pauzę, wznowienie na tym samym kroku i dwukrotny powrót. Pozostaje odbiór właściciela oraz test pobocznych interakcji. W 3.1 po zgodzie zacząć od zabezpieczenia zapisów i odtworzenia błędu nawigacji.
+
+## 3.1 • Phase 1 • 25.12.2026
+
+Lokalna implementacja 03–06 i 08 na bazie 6ccbdbe. Zabezpieczono Journal, tożsamość wystąpień i obsługę tras. Naprawiono wejście z drzewa do Kadrów bazowych oraz opisy i adresy widżetów. Bez zmian projektu Figmy, formatu danych i wersji aplikacji.
+
+[Raport](../ascend-3.1/01-PHASE-1-REPORT.md) · [Próby i ograniczenia](../ascend-3.1/04-REGRESSION-RESULTS.md). Debug i Release z widżetami, iPhone 16 Pro Max, iOS Simulator 27.3. Cztery skrypty projektu, testy postępu i Phase 1 zaliczone. 14 scenariuszy UI zaliczonych w kilku przebiegach po poprawkach. Odbiór wydania pozostaje otwarty. Nie rozpoczęto Phase 2.

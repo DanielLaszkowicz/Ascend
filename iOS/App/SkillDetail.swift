@@ -88,9 +88,7 @@ struct AtlasLayers: View {
         }
         NavigationLink("Lista kompetencji") { SkillSearch(model: model, parent: "") }
         NavigationLink("Wszystkie tematy") {
-          World().navigationDestination(for: Int.self) { i in
-            if let topic = Atlas.live.topic(i) { TopicScreen(topic: topic) }
-          }
+          World()
         }
         NavigationLink("Postęp nauki") { StudyHistory() }
         Button("Przywróć ustawienia") { model.layers = MapLayers() }
@@ -211,7 +209,7 @@ struct SkillDetail: View {
     }.navigationTitle(g[n.domain].title + " · " + g[n.parent].title).navigationBarTitleDisplayMode(
       .inline
     )
-    .sheet(item: $draft) { item in
+    .routedSheet(item: $draft) { item in
       TaskEditor(item: item, existing: school.journal.book.entries[item.id]?.skipped == false)
     }
   }

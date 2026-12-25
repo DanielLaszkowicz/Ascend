@@ -46,10 +46,10 @@ struct DayTools:View {
                         }
                     }.navigationTitle("Do przeglądu").onAppear{loadBacklog()}
                 }
-            }.navigationBarTitleDisplayMode(.inline).toolbar{
-                ToolbarItem(placement:.cancellationAction){Button("Zamknij"){dismiss()}}
+            }.safeAreaInset(edge:.top){JournalNotice()}.navigationBarTitleDisplayMode(.inline).toolbar{
+                if target != .review && target != .settings { ToolbarItem(placement:.cancellationAction){Button("Zamknij"){dismiss()}} }
             }
-        }.sheet(item:$editor,onDismiss:{if target == .backlog {loadBacklog()}else{dismiss()}}){TaskEditor(item:$0,existing:true)}
+        }.routedSheet(item:$editor,onDismiss:{if target == .backlog {loadBacklog()}else{dismiss()}}){TaskEditor(item:$0,existing:true)}
     }
     private var modeView:some View {
         Form{
@@ -103,23 +103,30 @@ struct DayTools:View {
         List {
             if !s.pending.isEmpty {
                 Section("Wybierz z planu"){
-                    ForEach(s.pending){t in Button{school.journal.book.pin(t.id,s.day);dismiss()}label:{option(t)}}
+                    ForEach(s.pending){t in Button{if school.mutate({$0.book.pin(t.id,s.day)}) {dismiss()}}label:{option(t)}}
                 }
             }
             Section("Wybierz z kursów"){
                 ForEach(school.catalog.courses.filter{!school.journal.complete($0)}){c in
-                    Button{school.journal.book.pin("study-"+c.id,s.day);dismiss()}label:{Text(c.title)}
+                    Button{if school.mutate({$0.book.pin("study-"+c.id,s.day)}) {dismiss()}}label:{Text(c.title)}
                 }
             }
         }.navigationTitle("Wybierz priorytet")
     }
 }
 struct DaySettings:View {
+    @Environment(\.dismiss) private var dismiss
+    @State private var draft:String?
+    @State private var discard=false
+    private func saveName(_ name:String) {
+        draft = school.mutate({$0.book.profile=name}) ? nil:name
+    }
     @EnvironmentObject var school:Academy
     var body:some View {
         Form{
             Section("Profil"){
-                TextField("Imię",text:$school.journal.book.profile)
+                TextField("Imię",text:Binding(get:{draft ?? school.journal.book.profile},set:saveName))
+                if let draft { Button("Ponów zapis"){saveName(draft)} }
             }
             Section("Początek pory dnia"){
                 hour("Rano",$school.journal.book.schedule.morning)
@@ -139,6 +146,16 @@ struct DaySettings:View {
             Section("Zwykłe dni pracy"){WeekChoice(days:$school.journal.book.schedule.work)}
             Section{Toggle("Podpowiedzi na podstawie refleksji",isOn:$school.journal.book.schedule.suggestions)}
         }.navigationTitle("Harmonogram").onDisappear{school.rescheduleAlerts()}
+        .interactiveDismissDisabled(draft != nil)
+        .toolbar {
+            ToolbarItem(placement:.cancellationAction) {
+                Button("Zamknij"){if draft != nil {discard=true} else {dismiss()}}
+            }
+        }
+        .alert("Odrzucić zmiany?",isPresented:$discard) {
+            Button("Odrzuć zmiany",role:.destructive){dismiss()}
+            Button("Wróć do edycji",role:.cancel){}
+        }
     }
     func hour(_ label:String,_ value:Binding<Int>)->some View {
         Picker(label,selection:value){ForEach(0..<24,id:\.self){i in Text(LocalDay.time(i*60)).tag(i)}}
@@ -164,6 +181,7 @@ struct ReviewForm:View {
     @EnvironmentObject var school:Academy
     @Environment(\.dismiss) var dismiss
     @State var entry=DayReview()
+    @State private var discard=false
     @State var task:DayItem?
     @State var saved=false
     var body:some View {
@@ -185,8 +203,7 @@ struct ReviewForm:View {
             }
             Button("Zapisz refleksję"){
                 entry.edited=Date()
-                school.journal.book.days[s.day,default:DayState()].review=entry
-                dismiss()
+                if school.mutate({$0.book.days[s.day,default:DayState()].review=entry}) {dismiss()}
             }
             Section{
                 Toggle("Lokalne podpowiedzi",isOn:$school.journal.book.schedule.suggestions)
@@ -197,6 +214,18 @@ struct ReviewForm:View {
                 }
             }
         }.navigationTitle("Jak minął Twój dzień?").onAppear{if !saved {entry=s.state.review;saved=true}}
-        .sheet(item:$task){TaskEditor(item:$0)}
+        .interactiveDismissDisabled(entry != s.state.review)
+        .toolbar {
+            ToolbarItem(placement:.cancellationAction) {
+                Button("Zamknij"){
+                    if entry != s.state.review {discard=true} else {dismiss()}
+                }
+            }
+        }
+        .alert("Odrzucić refleksję?",isPresented:$discard) {
+            Button("Odrzuć zmiany",role:.destructive){dismiss()}
+            Button("Wróć do edycji",role:.cancel){}
+        }
+        .routedSheet(item:$task){TaskEditor(item:$0)}
     }
 }

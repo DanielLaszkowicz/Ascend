@@ -24,16 +24,83 @@ struct AscendApp: App {
         tab=1
     }
     @Published var data=ProgressData()
+    @Published private(set) var progressAvailable=false
     @Published var issue:String?
     #if DEBUG
     @Published var tab=ProcessInfo.processInfo.arguments.contains("-AtlasPreview") ? 1:ProcessInfo.processInfo.arguments.contains("-DiscoverPreview") ? 3:0
     #else
     @Published var tab=0
     #endif
-    @Published var path=[Int]()
+    @Published var path = [TopicRoute]()
+    @Published var libraryPath = [LibraryRoute]()
+    enum LibraryRoute: Hashable { case catalog(saved:Bool), lesson(Course) }
+    @Published var dayPath = NavigationPath()
+    @Published var dayRequest: DayRequest?
+    @Published private(set) var pending: AppRoute?
+    @Published private(set) var sheets: [UUID] = []
+    private var ready = false
+    private var editors = [UUID:String]()
+    @Published var readingCourse: String?
+
+    struct TopicRoute: Hashable { let id: Int }
+    struct DayRequest: Identifiable {
+        let id = UUID()
+        let item: DayItem?
+    }
+
+    func presented(_ id:UUID, item:DayItem?) {
+        editors[id]=item?.id
+        if !sheets.contains(id) { sheets.append(id) }
+    }
+    func dismissed(_ id:UUID) {
+        editors[id]=nil
+        sheets.removeAll{$0 == id}
+    }
+    func startRouting() { ready=true }
+    func receive(_ url:URL) {
+        guard url.scheme?.lowercased()=="ascend" else {return}
+        guard let route=AppRoute(url) else {
+            issue="Nieprawidłowy adres. Sprawdź link."
+            return
+        }
+        if case .practice(let id)=route, let token=sheets.last, editors[token]==id {
+            pending=nil
+            return
+        }
+        pending=route
+    }
+    func presentNext(_ school:Academy) {
+        guard ready, sheets.isEmpty, let route=pending else {return}
+        if let id=readingCourse, school.answerDrafts[id] != nil {return}
+        pending=nil
+        switch route.resolve(atlas:.live,catalog:school.catalog,journal:school.journal) {
+        case .topic(let id): show(id)
+        case .course(let course):
+            tab=3
+            if libraryPath.last != .lesson(course) || readingCourse != course.id {
+                libraryPath = libraryPath.filter {
+                    if case .catalog = $0 { return true }
+                    return false
+                } + [.lesson(course)]
+            }
+        case .practice(let item): openDay(school.journal.row(item,data))
+        case .today: openDay(nil)
+        case .unavailable(let library):
+            if library {tab=3;libraryPath=[.catalog(saved:false)]}
+            else {openDay(nil)}
+            issue=library ? "Ten kurs jest niedostępny." : "Nie znaleziono tematu lub ćwiczenia."
+        }
+    }
+    private func openDay(_ item:DayItem?) {
+        dayPath=NavigationPath()
+        dayRequest=DayRequest(item:item)
+        tab=0
+    }
+
     func change(_ work:(inout ProgressData)throws->Void = {_ in}, notify:Bool=true){
         #if DEBUG && targetEnvironment(simulator)
         if ProcessInfo.processInfo.environment["ASCEND_DAY_PREVIEW"] != nil {
+            progressAvailable=true
             try? work(&data)
             data.agenda[LocalDay.key(Date())]=[]
             return
@@ -41,13 +108,14 @@ struct AscendApp: App {
         #endif
         do {
             data=try Disk.run(work)
+            progressAvailable = !Atlas.live.topics.isEmpty
             if Atlas.live.topics.isEmpty {issue="Brakuje bazy tematów."}
             if notify {WidgetCenter.shared.reloadAllTimelines()}
-        }catch{issue="Nie udało się odczytać danych. Odblokuj telefon i sprawdź format importu."}
+        }catch{progressAvailable=false;issue="Nie udało się odczytać danych. Odblokuj telefon i sprawdź format importu."}
     }
     func show(_ id:Int){
         tab=1
-        path=[id]
+        if path.last?.id != id { path=[TopicRoute(id:id)] }
     }
 }
 let sections=[("face","Facecard"),("body","Sylwetka"),("style","Styl"),("hard","Hardmaxxing"),("social","Social media"),("dating","Dating"),("sales","Sales")]
@@ -56,28 +124,40 @@ struct Root:View {
     @StateObject private var player=Player()
     @Environment(\.scenePhase) var phase
     var body:some View {
-        TabView(selection:$player.tab){
-            NavigationStack{TodayScreen()}.tag(0).tabItem{Label("Dzisiaj",systemImage:"house")}
-            NavigationStack{Discover()}.tag(3).tabItem{Label("Odkrywaj",systemImage:"safari")}
-            NavigationStack(path:$player.path){
-                SkillAtlasView().navigationDestination(for:Int.self){ id in
-                    if let topic=Atlas.live.topic(id){TopicScreen(topic:topic)}
-                }
-            }.tag(1).tabItem{Label("Ascend",systemImage:"mountain.2")}
-            NavigationStack{HealthHub()}.tag(4).tabItem{Label("Zdrowie",systemImage:"heart.text.square")}
-            NavigationStack{Options()}.tag(2).tabItem{Label("Profil",systemImage:"person.circle")}
+        VStack(spacing:0) {
+            JournalNotice()
+            TabView(selection:$player.tab){
+                NavigationStack(path:$player.dayPath){TodayScreen()}.tag(0).tabItem{Label("Dzisiaj",systemImage:"house")}
+                NavigationStack(path:$player.libraryPath){
+                    Discover().navigationDestination(for:Player.LibraryRoute.self){ route in
+                        switch route {
+                        case .catalog(let saved): CourseLibrary(saved:saved)
+                        case .lesson(let course): CourseReader(c:course,resume:true)
+                        }
+                    }
+                }.tag(3).tabItem{Label("Odkrywaj",systemImage:"safari")}
+                NavigationStack(path:$player.path){
+                    SkillAtlasView().navigationDestination(for:Player.TopicRoute.self){ route in
+                        if let topic=Atlas.live.topic(route.id){TopicScreen(topic:topic)}
+                    }
+                }.tag(1).tabItem{Label("Ascend",systemImage:"mountain.2")}
+                NavigationStack{HealthHub()}.tag(4).tabItem{Label("Zdrowie",systemImage:"heart.text.square")}
+                NavigationStack{Options()}.tag(2).tabItem{Label("Profil",systemImage:"person.circle")}
+            }
+            .toolbarBackground(.black,for:.tabBar).toolbarBackground(.visible,for:.tabBar)
         }.environmentObject(player).environmentObject(school)
-        .toolbarBackground(.black,for:.tabBar).toolbarBackground(.visible,for:.tabBar)
-        .safeAreaInset(edge:.top){if school.warning {Text("Nie udało się odczytać historii. Zapis nauki jest wstrzymany.").foregroundStyle(.orange)}}
-        .onAppear{player.change(notify:false);school.migrateExercises(Date());school.rescheduleAlerts()}
+        .onAppear{player.change(notify:false);school.migrateExercises(Date());school.rescheduleAlerts()
+            player.startRouting()
+            player.presentNext(school)}
         .onChange(of:phase){_,new in if new == .active {player.change(notify:false)}}
         .onReceive(NotificationCenter.default.publisher(for:.NSCalendarDayChanged)){_ in player.change()}
-        .onOpenURL{url in
-            guard url.scheme=="ascend" else{return}
-            player.change(notify:false)
-            if url.host=="topic",let id=Int(url.lastPathComponent),Atlas.live.topic(id) != nil {player.show(id)}
-            else{player.tab=0}
+        .onOpenURL { url in
+            player.receive(url)
+            player.presentNext(school)
         }
+        .onChange(of:school.answerDrafts.keys.sorted()) { _,_ in player.presentNext(school) }
+        .onChange(of:player.readingCourse) { _,_ in player.presentNext(school) }
+        .onChange(of:player.sheets) { _,_ in player.presentNext(school) }
         .alert("Danny Ascending",isPresented:Binding(get:{player.issue != nil},set:{if !$0{player.issue=nil}})){
             Button("OK"){player.issue=nil}
         }message:{Text(player.issue ?? "")}
@@ -312,7 +392,7 @@ struct Shelf:View {
                 }.plannerScrollEdge().id(filter).scrollDismissesKeyboard(.immediately)
             }
         }.background(.black).navigationTitle("Biblioteka").navigationBarTitleDisplayMode(.inline)
-        .sheet(item:$selection){Reader(card:$0)}
+        .routedSheet(item:$selection){Reader(card:$0)}
     }
 }
 private struct StarPositions: PreferenceKey {
@@ -331,7 +411,7 @@ private struct Star: View {
         let color:Color = complete || ready ? .orange : .gray
         let count = topic.steps.filter{data.done[$0.id] != nil}.count
         let status = complete ? "Ukończono" : ready ? "Dostępne" : "Zablokowane"
-        NavigationLink(value:topic.id) {
+        NavigationLink { TopicScreen(topic:topic) } label: {
             VStack(spacing:7) {
                 ZStack {
                     Circle().fill(Color(white:0.065))
@@ -417,7 +497,7 @@ struct World:View {
                 ScrollView {
                     VStack(spacing:26) {
                         if let next=data.focus(.live,Date()) {
-                            NavigationLink(value:next.id) {
+                            NavigationLink { TopicScreen(topic:next) } label: {
                                 HStack {
                                     Image(systemName:"scope")
                                     VStack(alignment:.leading,spacing:4) {
@@ -453,7 +533,7 @@ struct World:View {
 struct TopicLink:View {
     let topic:Topic
     var body:some View{
-        NavigationLink(value:topic.id){
+        NavigationLink { TopicScreen(topic:topic) } label:{
             HStack{
                 Text(topic.title).font(.headline).multilineTextAlignment(.leading).foregroundStyle(.white)
                 Spacer()
@@ -477,6 +557,7 @@ struct TopicScreen:View{
                     Text(topic.title).font(.system(.largeTitle,weight:.bold))
                     ProgressView(value:Double(count),total:Double(max(1,topic.steps.count)))
                     Text("Ukończono \(count) z \(topic.steps.count)  ·  \(topic.mins) min").font(.subheadline).foregroundStyle(.secondary)
+                        .accessibilityIdentifier("topic-progress-\(topic.id)")
                     if !d.completed(topic){
                         Button(d.target==topic.id ? "Przestań śledzić":"Śledź misję"){
                             player.change{$0.target = d.target==topic.id ? nil : topic.id}
@@ -528,7 +609,7 @@ struct TopicScreen:View{
                     ForEach(children){child in TopicLink(topic:child)}
                 }
             }.padding(.horizontal,20).padding(.bottom,50)
-        }.sheet(item:$selection){Reader(card:$0)}.toolbar(.visible,for:.navigationBar).navigationTitle("Tydzień \(topic.week)").navigationBarTitleDisplayMode(.inline)
+        }.routedSheet(item:$selection){Reader(card:$0)}.toolbar(.visible,for:.navigationBar).navigationTitle("Tydzień \(topic.week)").navigationBarTitleDisplayMode(.inline)
     }
 }
 struct Options:View{
@@ -591,7 +672,7 @@ struct Options:View{
 struct WidgetGallery:View {
     @EnvironmentObject var player:Player
     private func sample(_ mode:Panel,_ family:WidgetFamily) -> some View {
-        Dashboard(snap:Snapshot(date:Date(),progress:player.data),panel:mode,previewSize:family)
+        Dashboard(snap:Snapshot(date:Date(),progress:player.data,error:!player.progressAvailable),panel:mode,previewSize:family)
             .content.padding(16)
             .frame(maxWidth:.infinity,minHeight:family == .systemLarge ? 354 : 174)
             .background(LinearGradient(colors:[Color(white:0.17),Color(white:0.055)],startPoint:.topTrailing,endPoint:.bottomLeading),in:RoundedRectangle(cornerRadius:24))
@@ -602,15 +683,61 @@ struct WidgetGallery:View {
         ScrollView {
             VStack(alignment:.leading,spacing:16) {
                 Text("Poziom i cel").font(.title2.bold())
-                Text("Podgląd z Twoim postępem. Dodaj Ascend na ekranie początkowym, aby odhaczać zadania.").foregroundStyle(.secondary)
+                Text("Podgląd z Twoim postępem. Dodaj Ascend na ekranie początkowym, aby odhaczać kroki misji.").foregroundStyle(.secondary)
                 HStack(spacing:14) {
                     sample(.rank,.systemSmall)
                     sample(.goal,.systemSmall)
                 }
-                Text("Plan dnia").font(.title2.bold())
+                Text("Misje na dziś").font(.title2.bold())
                 sample(.daily,.systemMedium)
                 sample(.daily,.systemLarge)
             }.padding(.horizontal,20).padding(.bottom,60)
         }.navigationTitle("Widżety").navigationBarTitleDisplayMode(.inline)
+    }
+}
+
+struct JournalNotice: View {
+    @EnvironmentObject var school: Academy
+    var body: some View {
+        if let message = school.message {
+            VStack {
+                Text(message).font(.callout).fixedSize(horizontal:false,vertical:true)
+                    .accessibilityIdentifier("journal-warning")
+                if school.warning {
+                    Button("Ponów odczyt") { school.reload() }
+                }
+            }.foregroundStyle(DS.warning).padding(.horizontal)
+                .frame(maxWidth:.infinity).background(DS.background)
+        }
+    }
+}
+
+// A sheet owns its dismissal. Drain only after the actual onDismiss callback,
+// including when an editor is presented over another sheet.
+private struct RoutedSheet<Item:Identifiable, Panel:View>: ViewModifier {
+    @EnvironmentObject var player: Player
+    @Binding var item: Item?
+    @State private var token=UUID()
+    let onDismiss: (() -> Void)?
+    let panel: (Item) -> Panel
+
+    func body(content:Content) -> some View {
+        content.sheet(item:$item,onDismiss:{
+            onDismiss?()
+            player.dismissed(token)
+        }) { value in
+            panel(value)
+                .onAppear { player.presented(token,item:value as? DayItem) }
+                .onChange(of:player.pending != nil && player.sheets.last == token, initial:true) { _, shouldClose in
+                    guard shouldClose, !(value is DayItem), (value as? DaySheet) != .review, (value as? DaySheet) != .settings else {return}
+                    item=nil
+                }
+        }
+    }
+}
+extension View {
+    func routedSheet<Item:Identifiable,Panel:View>(item:Binding<Item?>,onDismiss:(() -> Void)?=nil,
+        @ViewBuilder content:@escaping (Item)->Panel) -> some View {
+        modifier(RoutedSheet(item:item,onDismiss:onDismiss,panel:content))
     }
 }

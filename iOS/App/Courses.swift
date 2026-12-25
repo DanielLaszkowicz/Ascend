@@ -87,8 +87,8 @@ struct CourseTile:View {
                 .editorialSurface(feature ? DS.secondary:DS.surface)
         }.buttonStyle(PressStyle()).accessibilityIdentifier("course-"+c.id)
         .contextMenu {
-            Button("Więcej takich materiałów"){school.journal.votes[c.id]=1;school.journal.interests.insert(c.track)}
-            Button("Mniej takich materiałów"){school.journal.votes[c.id] = -1;school.journal.interests.remove(c.track)}
+            Button("Więcej takich materiałów"){school.mutate{$0.votes[c.id]=1;$0.interests.insert(c.track)}}
+            Button("Mniej takich materiałów"){school.mutate{$0.votes[c.id] = -1;$0.interests.remove(c.track)}}
             Button("Już to wiem"){school.journal.votes[c.id] = -2}
             Button("Nie interesuje mnie ten temat"){school.journal.votes[c.id] = -3}
         }.overlay(alignment:.topTrailing){SaveLesson(course:c).padding(6)}
@@ -173,8 +173,8 @@ struct Discover:View {
         let reviews=list.filter{$0 != current && school.journal.records[$0.id]?.readingCompleted==true && (school.journal.votes[$0.id] ?? 0) >= 0}
         VStack(spacing:10){
             PageHeader(title:"Odkrywaj",magazine:true){
-                NavigationLink{CourseLibrary()}label:{Image(systemName:"magnifyingglass").headerIcon()}.accessibilityLabel("Szukaj")
-                NavigationLink{CourseLibrary(saved:true)}label:{Image(systemName:"bookmark").headerIcon()}.accessibilityLabel("Zakładki")
+                NavigationLink(value:Player.LibraryRoute.catalog(saved:false)) {Image(systemName:"magnifyingglass").headerIcon()}.accessibilityLabel("Szukaj")
+                NavigationLink(value:Player.LibraryRoute.catalog(saved:true)) {Image(systemName:"bookmark").headerIcon()}.accessibilityLabel("Zakładki")
             }
             ScrollViewReader{proxy in
                 CategoryBar(names:["Dla Ciebie"]+tracks.map(\.category),group:$group)
@@ -251,7 +251,7 @@ struct ShortReads:View{
             LazyVStack(spacing:16){
                 ForEach(cards){card in EditorialBlock(c:card){selected=card}}
             }.padding(17)
-        }.safeAreaPadding(.bottom,16).plannerScrollEdge().navigationTitle("Krótkie lekcje").sheet(item:$selected){Reader(card:$0)}
+        }.safeAreaPadding(.bottom,16).plannerScrollEdge().navigationTitle("Krótkie lekcje").routedSheet(item:$selected){Reader(card:$0)}
     }
 }
 struct StudyHistory:View {

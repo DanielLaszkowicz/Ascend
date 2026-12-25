@@ -71,6 +71,7 @@ private struct ReadingPage:View {
             else {ProgressView()}
         }.navigationBarTitleDisplayMode(.inline).toolbar(.hidden,for:.tabBar)
         .onAppear{
+            player.readingCourse=c.id
             if lesson==nil {lesson=Catalog.load(c.id)}
             failed=lesson==nil
             guard !failed else{return}
@@ -78,7 +79,12 @@ private struct ReadingPage:View {
             location=school.journal.records[c.id]?.location ?? BookmarkPosition()
             handle.seen=school.journal.records[c.id]?.seen ?? []
             visited=school.journal.records[c.id]?.chapters ?? []
-        }.onDisappear{save();ready=false;school.rescheduleAlerts()}
+        }.onDisappear{
+            save()
+            ready=false
+            if player.readingCourse==c.id {player.readingCourse=nil}
+            school.rescheduleAlerts()
+        }
         .sensoryFeedback(.selection,trigger:lesson != nil)
         .onChange(of:phase){_,p in if p != .active {save()}}
     }
@@ -137,7 +143,8 @@ private struct ReadingPage:View {
     private func page(_ l:Lesson)->some View {
         ScrollViewReader{proxy in
             VStack(spacing:0){
-                ProgressView(value:max(school.journal.records[c.id]?.readingProgress ?? 0,min(0.99,location.progress))).animation(reduceMotion ? nil:.easeOut(duration:0.16),value:location.progress).tint(.orange).accessibilityLabel("Postęp czytania")
+                let saved=school.journal.records[c.id]?.readingProgress ?? 0
+                ProgressView(value:school.message == nil ? max(saved,min(0.99,location.progress)):saved).animation(reduceMotion ? nil:.easeOut(duration:0.16),value:location.progress).tint(.orange).accessibilityLabel("Postęp czytania")
                 ScrollView {
                     VStack(alignment:.leading,spacing:22){
                         intro.measured("intro")
@@ -183,9 +190,9 @@ private struct ReadingPage:View {
             }.alert("Zacząć kurs od nowa?",isPresented:$confirmRestart){
                 Button("Anuluj",role:.cancel){}
                 Button("Zacznij od nowa",role:.destructive){
+                    guard school.update(c, {$0.restart()}) else {return}
                     ready=false;handle.pause?.cancel()
                     visited=[];handle.seen=[];location=BookmarkPosition()
-                    school.update(c){$0.restart()}
                     proxy.scrollTo("intro",anchor:.top)
                     DispatchQueue.main.async{ready=true}
                 }
@@ -210,7 +217,7 @@ private struct ReadingPage:View {
         VStack(alignment:.leading,spacing:12){
             Plate(name:c.art,size:128)
             Text((school.catalog.path(c)?.category ?? "").uppercased()+" · "+c.level).font(.subheadline.bold()).foregroundStyle(.orange)
-            Text(c.title).font(.largeTitle.bold())
+            Text(c.title).font(.largeTitle.bold()).accessibilityIdentifier("reader-"+c.id)
             Text("\(c.minutes) min · \(c.count) rozdz. · ćwiczenie \(c.practice) min").font(.subheadline).foregroundStyle(.secondary)
             Text(c.goal).font(.title3).lineSpacing(5)
             Divider()
@@ -271,7 +278,12 @@ struct PracticePanel:View {
             Text("Ćwiczenie · \(task.minutes) min").font(.subheadline).foregroundStyle(.orange)
             Text(task.title).font(.title2.bold())
             Text(task.instructions).lineSpacing(5)
-            TextField("Twoja odpowiedź",text:Binding(get:{school.journal.records[c.id]?.notes ?? ""},set:{v in school.update(c){$0.notes=v}}),axis:.vertical).textFieldStyle(.roundedBorder)
+            TextField("Twoja odpowiedź",text:Binding(get:{school.answerDrafts[c.id] ?? school.journal.records[c.id]?.notes ?? ""},set:{v in school.saveAnswer(v,for:c)}),axis:.vertical).textFieldStyle(.roundedBorder)
+            if let draft=school.answerDrafts[c.id] {
+                Text("Odpowiedź pozostaje w szkicu do zamknięcia aplikacji.")
+                Button("Ponów zapis"){school.saveAnswer(draft,for:c)}
+                Button("Odrzuć szkic",role:.destructive){school.answerDrafts[c.id]=nil}
+            }
             DisclosureGroup("Jak ocenić swoją próbę?"){Text(task.criteria).padding(.top,8)}
             let existing=school.journal.book.entries["practice-"+c.id]
             if let item=existing,!item.skipped {
@@ -282,10 +294,9 @@ struct PracticePanel:View {
                 Button("Dodaj do Dzisiaj"){planning=school.exercise(c,task,LocalDay.key(Date()))}
             }
             Button(r.practiced ? "Cofnij wykonanie ćwiczenia":"Oznacz jako wykonane"){
-                school.update(c){$0.practiced.toggle();$0.practiceDate=$0.practiced ? Date():nil}
-                school.rescheduleAlerts()
+                if school.setPractice(!r.practiced,for:c,now:Date()) {school.rescheduleAlerts()}
             }.buttonStyle(.bordered).sensoryFeedback(.selection,trigger:r.practiced)
-        }.ascendPanel().sheet(item:$planning){t in
+        }.ascendPanel().routedSheet(item:$planning){t in
             TaskEditor(item:t,existing:school.journal.book.entries[t.id]?.skipped==false)
         }
     }
@@ -328,9 +339,11 @@ private struct QuizPanel:View {
                     Button(index+1==l.quiz.count ? "Zobacz wynik":"Kolejne pytanie"){index+=1;chosen=[];checked=false}
                 } else {
                     Button("Sprawdź odpowiedź"){
+                        guard !checked else {return}
+                        let result = score + (q.matches(chosen) ? 1:0)
+                        if index+1 == l.quiz.count && !school.update(c, {$0.attempts.append(result)}) {return}
+                        score=result
                         checked=true
-                        if q.matches(chosen) {score+=1}
-                        if index+1==l.quiz.count {school.update(c){$0.attempts.append(score)}}
                     }.disabled(chosen.isEmpty)
                 }
             } else {

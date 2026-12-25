@@ -155,6 +155,16 @@ struct TodayScreen:View {
         school.prepare(selected,player.data,date)
         model=school.snapshot(selected,player.data,date)
     }
+    func consumeDayRequest() {
+        guard let request=player.dayRequest else {return}
+        guard active else {course=nil;return}
+        player.dayRequest=nil
+        course=nil
+        date=Date()
+        selected=request.item?.day ?? today
+        refresh()
+        if let item=request.item { edit(item) }
+    }
     func resetClock(){
         let wasToday=selected==today
         date=Date()
@@ -169,7 +179,7 @@ struct TodayScreen:View {
     func toggle(_ t:DayItem){
         if t.courseStep != nil {launch(t);return}
         if let m=t.mission {player.change{$0.mark(m,!t.done,.live,Date())}}
-        else {school.journal.toggle(t,now:Date());school.rescheduleAlerts()}
+        else if school.mutate({$0.toggle(t,now:Date())}) {school.rescheduleAlerts()}
         refresh()
     }
     func edit(_ t:DayItem){var item=t;item.title=t.displayName;editor=item}
@@ -179,7 +189,10 @@ struct TodayScreen:View {
         } else {
             var item=t
             item.title=t.displayName
-            if !item.done {item.started=true;school.journal.book.put(item)}
+            if !item.done {
+                item.started=true
+                if !school.mutate({$0.book.put(item)}) {item.started=t.started}
+            }
             editor=item
         }
     }
@@ -232,7 +245,7 @@ struct TodayScreen:View {
     var body:some View {
         content.plannerScrollEdge().background(DS.background).toolbar(.hidden,for:.navigationBar).toolbarBackground(.visible,for:.tabBar)
         .onAppear{
-            active=true;school.migrateExercises(Date());resetClock()
+            active=true;school.migrateExercises(Date());resetClock();consumeDayRequest()
             #if DEBUG && targetEnvironment(simulator)
             switch ProcessInfo.processInfo.environment["ASCEND_DAY_PREVIEW"] {
             case "TaskEditor":add(today)
@@ -245,10 +258,11 @@ struct TodayScreen:View {
             #endif
         }
         .onDisappear{active=false}
+        .onChange(of:player.dayRequest?.id){_,_ in consumeDayRequest()}
         .onChange(of:selected){_,_ in expanded=false;collapsed=[];refresh()}
         .onChange(of:player.data.done){_,_ in refresh()}
         .onChange(of:player.data.agenda){_,_ in refresh()}
-        .onReceive(school.$journal.dropFirst().receive(on:RunLoop.main)){_ in refresh()}
+        .onReceive(school.$committed.dropFirst().receive(on:RunLoop.main)){_ in refresh()}
         .onChange(of:phase){_,p in if p == .active {resetClock()}}
         .onReceive(NotificationCenter.default.publisher(for:UIApplication.significantTimeChangeNotification)){_ in resetClock()}
         .onReceive(NotificationCenter.default.publisher(for:.NSCalendarDayChanged)){_ in resetClock()}
@@ -257,11 +271,11 @@ struct TodayScreen:View {
         .sensoryFeedback(.selection,trigger:collapsed)
         .sensoryFeedback(.selection,trigger:model?.state.focus)
         .onChange(of:selected){_,_ in removed=nil}
-        .sheet(item:$editor){t in TaskEditor(item:t,existing:model?.list.contains{$0.id==t.id} == true,removed:{removed=$0})}
-        .sheet(item:$sheet){target in
+        .routedSheet(item:$editor){t in TaskEditor(item:t,existing:model?.list.contains{$0.id==t.id} == true,removed:{removed=$0})}
+        .routedSheet(item:$sheet){target in
             if let s=model {DayTools(target:target,s:s)}
         }
-        .sheet(item:$article){Reader(card:$0)}
+        .routedSheet(item:$article){Reader(card:$0)}
         .navigationDestination(item:$course){CourseReader(c:$0,resume:true)}
     }
     private func header(_ s:DaySnapshot)->some View {
@@ -277,7 +291,7 @@ struct TodayScreen:View {
                 Button{player.tab=2}label:{Monogram(name:book.profile.isEmpty ? "A":book.profile)}.accessibilityLabel("Profil")
             }
             HStack{
-                Text(s.summary).font(.subheadline).foregroundStyle(s.allDone ? DS.success:DS.detail).fixedSize(horizontal:false,vertical:true)
+                Text(school.warning || !player.progressAvailable ? "Plan może być niepełny":s.summary).font(.subheadline).foregroundStyle(s.allDone && player.progressAvailable && !school.warning ? DS.success:DS.detail).fixedSize(horizontal:false,vertical:true)
                 Spacer()
                 if !s.now {Button("Dzisiaj"){selected=today}}
                 Menu{
@@ -308,7 +322,10 @@ struct TodayScreen:View {
                 HStack{
                     Text("Usunięto z planu").font(.subheadline)
                     Spacer()
-                    Button("Cofnij"){school.journal.book.put(removed);if removed.exercise {school.journal.records[removed.course]?.assigned=true};self.removed=nil;school.rescheduleAlerts()}
+                    Button("Cofnij"){if school.mutate({ j in
+                        j.book.put(removed)
+                        if removed.exercise {j.records[removed.course]?.assigned=true}
+                    }) {self.removed=nil;school.rescheduleAlerts()}}
                 }.padding(.vertical,8)
             }
             if s.list.isEmpty {

@@ -21,8 +21,8 @@ struct DayWidget: Widget {
         StaticConfiguration(kind:"pl.danny.ascending.daily",provider:ClockProvider()) { entry in
             Dashboard(snap:entry,panel:.daily)
         }
-        .configurationDisplayName("Plan dnia")
-        .description("Odznaczaj kroki i sprawdzaj serię ostatnich siedmiu dni.")
+        .configurationDisplayName("Misje na dziś")
+        .description("Odznaczaj kroki misji i sprawdzaj serię ostatnich siedmiu dni.")
         .supportedFamilies([.systemMedium,.systemLarge,.accessoryRectangular])
     }
 }

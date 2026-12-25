@@ -58,7 +58,7 @@ struct BookmarkPosition: Codable, Equatable {
     var chapter = "", block = ""
     var fraction = 0.0, progress = 0.0
 }
-struct Record: Codable {
+struct Record: Codable, Equatable {
     var version = ""
     var start = Date(), opened = Date()
     var location = BookmarkPosition()
@@ -108,7 +108,7 @@ struct Record: Codable {
 struct RecommendationWeights {
     var goal=30, active=25, interest=20, history=10, fit=10, explore=5, feedback=20
 }
-struct Journal: Codable {
+struct Journal: Codable, Equatable {
     var planning:DayBook?
     var impressions:[String:[Date]]?
     var articlesRead:Set<String>?
@@ -166,46 +166,138 @@ struct Journal: Codable {
 }
 @MainActor final class Academy: ObservableObject {
     let catalog: Catalog
-    private let defaults: UserDefaults
+
     private var shown=Set<String>()
     func impression(_ id:String){
-        guard shown.insert(id).inserted else{return}
+        guard !warning, !shown.contains(id) else{return}
         var history=journal.impressions ?? [:]
         history[id]=Array(((history[id] ?? [])+[Date()]).suffix(3))
-        journal.impressions=history
+        if mutate({$0.impressions=history}) { shown.insert(id) }
     }
     let related: [String:String] = Catalog.load("links") ?? [:]
     private var key = "ascend.learning.v1"
-    @Published var warning = false
-    @Published var journal = Journal() {
-        didSet {
-            guard !warning, let bytes = try? JSONEncoder().encode(journal) else {return}
-            defaults.set(bytes,forKey:key)
+    enum StorageState { case missing, loaded, unreadable, unavailable, encodingFailed, writeFailed }
+    @Published private(set) var storage: StorageState = .missing
+    @Published private(set) var committed = Journal()
+    private var original: Data?
+    private var sawObject=false
+    private let encode: (Journal) throws -> Data
+    private let write: (Data, String) throws -> Void
+    private let read: (String) throws -> Any?
+
+    var warning: Bool { storage == .unreadable || storage == .unavailable }
+    var message: String? {
+        switch storage {
+        case .unreadable: return "Nie udało się odczytać historii. Zapis nauki i planu jest wstrzymany."
+        case .unavailable: return "Historia jest niedostępna. Ponów odczyt przed zapisem."
+        case .encodingFailed, .writeFailed: return "Nie zapisano zmiany. Spróbuj ponownie."
+        case .loaded, .missing: return nil
         }
     }
-    init(defaults:UserDefaults = .standard, catalog:Catalog? = nil){
-        self.defaults=defaults
-        self.catalog=catalog ?? Catalog.load("index") ?? Catalog(tracks:[],courses:[],insights:[])
+
+    // Existing SwiftUI key-path bindings also go through the commit boundary.
+    var journal: Journal {
+        get { committed }
+        set { commit(newValue) }
+    }
+
+    init(defaults: UserDefaults = .standard, catalog: Catalog? = nil,
+         encode: @escaping (Journal) throws -> Data = { try JSONEncoder().encode($0) },
+         read: ((String) throws -> Any?)? = nil,
+         write: ((Data, String) throws -> Void)? = nil) {
+        self.encode = encode
+        self.read = read ?? { defaults.object(forKey:$0) }
+        self.write = write ?? { defaults.set($0,forKey:$1) }
+        self.catalog = catalog ?? Catalog.load("index") ?? Catalog(tracks:[],courses:[],insights:[])
         #if DEBUG && targetEnvironment(simulator)
-        if let scenario=ProcessInfo.processInfo.environment["ASCEND_DAY_PREVIEW"] {
-            key+=".preview."+(ProcessInfo.processInfo.environment["ASCEND_TEST_SESSION"] ?? "isolated")
-            if ProcessInfo.processInfo.environment["ASCEND_TEST_SESSION"]==nil || defaults.data(forKey:key)==nil {
-                journal=Journal.preview(scenario)
+        let env = ProcessInfo.processInfo.environment
+        if let scenario = env["ASCEND_DAY_PREVIEW"] {
+            key += ".preview." + (env["ASCEND_TEST_SESSION"] ?? "isolated")
+            if defaults.object(forKey:key) == nil {
+                committed = Journal.preview(scenario)
                 return
             }
-        }
-        else if let suite=ProcessInfo.processInfo.environment["ASCEND_TEST_SESSION"] {key+="."+suite}
+        } else if let suite = env["ASCEND_TEST_SESSION"] { key += "." + suite }
         #endif
-        if let bytes = defaults.data(forKey:key) {
-            if let value = try? JSONDecoder().decode(Journal.self,from:bytes){journal = value}
-            else {warning = true}
+        reload()
+    }
+
+    func reload() {
+        let object: Any?
+        do { object = try read(key) }
+        catch { storage = .unavailable; return }
+        guard let object else {
+            if sawObject { storage = .unavailable }
+            else { storage = .missing }
+            return
+        }
+        sawObject=true
+        guard let data = object as? Data else { storage = .unreadable; return }
+        do {
+            let value = try JSONDecoder().decode(Journal.self,from:data)
+            original = data
+            storage = .loaded
+            committed = value
+        } catch { storage = .unreadable }
+    }
+
+    @discardableResult
+    func commit(_ candidate: Journal) -> Bool {
+        guard !warning else { return false }
+        do {
+            let current = try read(key)
+            guard current == nil ? original == nil : (current is Data && current as? Data == original) else {
+                storage = .unavailable
+                return false
+            }
+        } catch { storage = .unavailable; return false }
+        if storage == .loaded && candidate == committed {return true}
+        let bytes: Data
+        do { bytes = try encode(candidate) }
+        catch { storage = .encodingFailed; return false }
+        do {
+            try write(bytes,key)
+            // Detect observable refusal only. Defaults caches writes asynchronously.
+            guard try read(key) as? Data == bytes else { storage = .writeFailed; return false }
+        } catch { storage = .writeFailed; return false }
+        sawObject=true
+        original = bytes
+        if storage != .loaded { storage = .loaded }
+        committed = candidate
+        return true
+    }
+
+    @discardableResult
+    func mutate(_ edit: (inout Journal) -> Void) -> Bool {
+        guard !warning else { return false }
+        var candidate = committed
+        edit(&candidate)
+        return commit(candidate)
+    }
+
+    @discardableResult
+    func update(_ c: Course, _ edit: (inout Record)->Void) -> Bool {
+        mutate { candidate in
+            var record = candidate.records[c.id] ?? Record()
+            record.migrate(to:c)
+            edit(&record)
+            candidate.records[c.id] = record
         }
     }
-    func update(_ c: Course, _ edit: (inout Record)->Void) {
-        var record = journal.records[c.id] ?? Record()
-        record.migrate(to:c)
-        edit(&record)
-        journal.records[c.id] = record
+    @Published var answerDrafts = [String:String]()
+    @discardableResult
+    func setPractice(_ value:Bool, for course:Course, now:Date) -> Bool {
+        guard journal.records[course.id]?.practiced != value else {return false}
+        return update(course) {
+            $0.practiced=value
+            $0.practiceDate=value ? now:nil
+        }
+    }
+
+    func saveAnswer(_ text:String, for course:Course) {
+        if update(course, {$0.notes=text}) {
+            if answerDrafts[course.id] != nil {answerDrafts[course.id]=nil}
+        } else { answerDrafts[course.id]=text }
     }
     func done(_ t:Track) -> Int { catalog.list(t.id).filter(journal.complete).count }
     func next(_ c:Course) -> Course? {
